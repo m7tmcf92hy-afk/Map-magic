@@ -570,7 +570,6 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
  #room .it .price{font-size:13px;padding:2px 8px 2px 3px}
  #room .sw{width:38px;height:38px}
  #room .nav{display:none}
-#den .nav .tip{visibility:hidden}
 #studio .sec p{display:none}
 }
 .it .tag{display:none}
@@ -617,6 +616,33 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 #bbBtn.spin{animation:bbspin .9s ease-in-out!important}
 @keyframes bbspin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+/* taps on the bottom bar: only the guide's face re-reads instructions, never the empty space around it */
+.nav .tip{pointer-events:none}.nav .tip svg{pointer-events:auto}
+.page{overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:780px) and (min-width:601px){.phbig{font-size:clamp(64px,13vh,110px);padding:2px 34px 10px}.phw{font-size:30px;padding:6px 16px 10px;min-height:54px}.phrule{font-size:18px;margin:6px 0}.ad .prompt{margin:0 0 6px}.pbtns{margin-top:6px}}
+@media (max-height:640px) and (min-width:601px){.phbig{font-size:60px}.phw{font-size:24px;min-height:46px}}
+#den .tip{visibility:hidden}
+/* heart words + story quiz */
+.hwrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:8px 0}
+.hwb{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hwh{position:relative;display:inline-grid;place-items:center;width:clamp(110px,15vw,150px);aspect-ratio:10/9}
+.hwh.big{width:clamp(130px,19vw,190px)}.hwh.sm{width:clamp(70px,9vw,92px)}
+.hwh svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hwh svg path{fill:#ff6a8a;stroke:#c8325a;stroke-width:4;filter:drop-shadow(0 5px 0 #b02a50)}
+.hwh i{position:relative;font:900 clamp(30px,4.6vw,46px)/1 Andika,Nunito,sans-serif;font-style:normal;color:#fff;margin-top:-10%;text-shadow:0 2px 0 #b02a50}
+.hwh.big i{font-size:clamp(38px,5.8vw,58px)}.hwh.sm i{font-size:clamp(20px,2.8vw,28px)}
+.hwh i b{color:#ffe27a}
+.hwb.on .hwh svg path{fill:#ff8aa8}.hwb.ok .hwh svg path,.hwb.hint .hwh svg path{fill:#4ac080;stroke:#2a8a50}
+.hwb.no{animation:wob .4s}
+.hwsent,.rcsent{font:800 clamp(22px,3vw,32px)/1.5 Andika,Nunito,sans-serif;color:#2a1b5e;text-align:center;margin:4px auto 8px;max-width:900px}
+.hwgap{display:inline-block;vertical-align:middle}
+.rcl .rcp{width:min(30%,300px)!important;padding:6px}.rcl .rcp svg{width:100%;height:auto;border-radius:12px}
+@media (max-width:600px){.rcl .rcp{width:calc(50% - 10px)!important}}
+.text .w.hw{color:#d8325a;background:linear-gradient(transparent 70%,#ffd0dc 70%);border-radius:4px}
+.text .w.hw::after{content:"♥";font-size:.5em;vertical-align:super;color:#ff6a8a;margin-left:1px}
+.hwb,.hwb:active,.hwb.on{background:none!important;box-shadow:none!important;border:0!important;min-height:0!important;padding:0!important}
+.rcl.two .rcp{width:min(42%,380px)!important}
+.hwh i b{color:#fff36a;text-decoration:underline 3px;text-underline-offset:5px}
+.psec.lit{border-color:#b8d8f8;background:#f6fbff}.lsum{font:700 15px/1.45 Nunito,sans-serif;margin:0 0 6px}.psec.lit h5{margin:10px 0 4px;font:900 15px Nunito,sans-serif}.lgood,.lwork{margin:0;padding-left:20px;font:600 14px/1.45 Nunito,sans-serif}.lwork li{margin-bottom:6px}.lwork b{display:block;font-weight:800}.lwork span{color:#5a6a7a}.lcopy{margin-top:10px;border:0;border-radius:12px;background:#2a1b5e;color:#ffe27a;font:800 14px Nunito,sans-serif;padding:9px 14px}
 </style>
 
 <!-- shared drawings -->
@@ -1131,6 +1157,7 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
    <button class="gc" type="button" data-g="hop"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M6 64 H114" stroke="#c9a872" stroke-width="5"/><circle cx="14" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="14" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">8</text><circle cx="38" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="38" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">7</text><circle cx="62" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="62" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">6</text><circle cx="86" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="86" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">5</text><circle cx="110" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="110" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">4</text><path d="M86 46 Q74 20 62 46" stroke="#e89a1c" stroke-width="4" fill="none" stroke-dasharray="5 4"/><circle cx="86" cy="40" r="8" fill="#ffcf4a"/></svg><b>Number Hop</b><span>Hop on the line</span></button>
    <button class="gc" type="button" data-g="memory"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="12" width="46" height="34" rx="8" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><text x="31" y="36" font-family="Nunito" font-weight="900" font-size="16" text-anchor="middle" fill="#5a2a00">3+4</text><rect x="66" y="12" width="46" height="34" rx="8" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><text x="89" y="37" font-family="Nunito" font-weight="900" font-size="20" text-anchor="middle" fill="#5a2a00">7</text><rect x="8" y="52" width="46" height="30" rx="8" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4"/><rect x="66" y="52" width="46" height="30" rx="8" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4"/></svg><b>Memory Match</b><span>Find the pairs</span></button>
    <button class="gc" type="button" data-g="pop"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="34" cy="44" r="26" fill="#bfe6ff" stroke="#7cc0ea" stroke-width="3"/><circle cx="86" cy="38" r="22" fill="#bfe6ff" stroke="#7cc0ea" stroke-width="3"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="80" cy="30" r="4" fill="#fff"/><text x="34" y="51" font-family="Andika,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#1d2f5a">cat</text><text x="86" y="45" font-family="Andika,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#1d2f5a">hat</text></svg><b>Bubble Pop</b><span>Listen and pop</span></button>
+   <button class="gc" type="button" data-g="heart"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 84 C30 62 14 46 14 28 C14 14 24 6 36 6 C46 6 52 12 60 20 C68 12 74 6 84 6 C96 6 106 14 106 28 C106 46 90 62 60 84Z" fill="#ff6a8a" stroke="#c8325a" stroke-width="4"/><text x="60" y="46" text-anchor="middle" font-family="Andika,Nunito,sans-serif" font-weight="900" font-size="26" fill="#fff">the</text></svg><b>Heart Words</b><span>Words to know by heart</span></button>
    <button class="gc" type="button" data-g="trace"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="6" width="100" height="78" rx="14" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><path d="M40 70 L60 18 L80 70 M48 52 H72" fill="none" stroke="#e8dcc6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 70 L60 18 L72 50" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="70" r="7" fill="#4ac080"/></svg><b>Trace It</b><span>Letters and numbers</span></button>
    <button class="gc" type="button" data-g="build"><svg viewBox="0 0 120 90" aria-hidden="true"><g font-family="Andika,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#2b1640"><rect x="6" y="30" width="44" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="28.0" y="50">Max</text><rect x="46" y="30" width="34" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="63.0" y="50">is</text><rect x="74" y="30" width="34" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="91.0" y="50">in</text></g><rect x="20" y="66" width="80" height="6" rx="3" fill="#7cc47a"/></svg><b>Sentence Builder</b><span>Words in order</span></button>
   </div>
@@ -1642,7 +1669,7 @@ function readGame(pg){
   pg.querySelectorAll('.rp').forEach(b=>b.onclick=()=>{
    if(b.dataset.o===o&&b.dataset.r===rel){
     b.classList.add('ok');const rc=b.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,14);chime([784,988,1175]);
-    $('tip').textContent='Yes! You read that perfectly!';pg.querySelectorAll('.rp').forEach(x=>x.onclick=null);r++;noteStat('rd',0,miss===0);
+    $('tip').textContent='Yes! You read that perfectly!';pg.querySelectorAll('.rp').forEach(x=>x.onclick=null);r++;noteStat('rd',0,miss===0);noteStat('lit','sentences',miss===0);
     if(r<R)later(round,1400);
     else later(()=>{coinRain(14);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;$('tip').textContent=LL.readWin||'Super reading! Tap Next.'},1200);
    } else {
@@ -1771,7 +1798,7 @@ function popGame(pg){
   $('tip').textContent=r===0?'Listen carefully, then pop the bubble with that word!':'Listen... which word is it?';
   $('hearw').onclick=()=>say(t,.7,true);later(()=>say(t,.7,true,true),r===0?2600:400);
   pg.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{
-   if(b.dataset.w===t){noteWord(t,miss>0);okFx(b);b.classList.add('popd');pg.querySelectorAll('.bub').forEach(x=>x.onclick=null);r++;$('tip').textContent=`Pop! That says ${t}!`;if(r<R)later(round,1300);else gWin(LL.readWin||'Super reading! Tap Next.','read',tm)}
+   if(b.dataset.w===t){noteWord(t,miss>0);noteStat('lit',LL.review?'review':'words',miss===0);okFx(b);b.classList.add('popd');pg.querySelectorAll('.bub').forEach(x=>x.onclick=null);r++;$('tip').textContent=`Pop! That says ${t}!`;if(r<R)later(round,1300);else gWin(LL.readWin||'Super reading! Tap Next.','read',tm)}
    else{miss++;tm++;noFx(b);$('tip').textContent=`That one says ${b.dataset.w}. Listen again!`;say(t,.7,true,true);if(miss>=2)pg.querySelector(`.bub[data-w="${t}"]`).classList.add('hint')}
   });
  };
@@ -1852,7 +1879,7 @@ function potionGame(pg){
  round();
 }
 const ALT={add:['add','hop','memory','potion'],read:['read','build','pop'],name:['name','dmatch']};
-function vary(P){if(cur==='p')return P;if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;const g=A[(n+cur+s++)%A.length];return Object.assign({},p,{game:g})})}
+function vary(P){if(cur==='p')return P;if(!P.some(p=>p.game==='heart')){const gi=P.findIndex(p=>p.game);P=gi>=0?[...P.slice(0,gi+1),{game:'heart'},...P.slice(gi+1)]:[...P,{game:'heart'}];if(RON()&&P.filter(p=>p.t&&p.a&&!p.game&&!p.fact).length>=2)P=[...P,{game:'recall'}]}if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;const g=A[(n+cur+s++)%A.length];return Object.assign({},p,{game:g})})}
 
 // Bobbin: a cheeky cotton reel who chatters in the dress-up room and design studio
 (function(){
@@ -1886,7 +1913,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const always=new Set(['nile','royal','said','says','was','were','what','where','who','one','once','come','some','their','there','water','people','great','laugh','could','would','should','again','many','any','eyes','does','done','gone','buries','pushes','knocks','roses','horses','something','happening']);
 function syl(w){w=w.toLowerCase();if(w.length<=3)return 1;w=w.replace(/([^aeiouytd])ed$/,'$1').replace(/(?:[^laeiouy]es|[^laeiouy]e)$/,'').replace(/^y/,'').replace(/qu/g,'q');return (w.match(/[aeiouy]+/g)||[]).length}
 const hl=tok=>{const P=LVL().phon,e=esc(tok);return P&&!(P.skip&&new RegExp(P.skip,'i').test(tok))?e.replace(new RegExp(P.pat,'i'),m=>`<span class="ph">${m}</span>`):e};
-const words=t=>t.split(' ').map(tok=>{const w=tok.replace(/[^A-Za-z']/g,'');return (syl(w)>=2||always.has(w.toLowerCase())||(RON()&&w.length>=4)||(((save.set&&save.set.tapAll)||(save.ease&&save.ease.read>=1))&&w))?`<span class="w tricky" data-w="${esc(w)}">${hl(tok)}</span>`:`<span>${hl(tok)}</span>`}).join(' ');
+const words=t=>t.split(' ').map(tok=>{const w=tok.replace(/[^A-Za-z']/g,'');if(w&&w!=='a'&&w!=='I'&&hwList().includes(w.toLowerCase())&&hwSeen(w.toLowerCase()))return `<span class="w hw" data-w="${esc(w)}">${hl(tok)}</span>`;return (syl(w)>=2||always.has(w.toLowerCase())||(RON()&&w.length>=4)||(((save.set&&save.set.tapAll)||(save.ease&&save.ease.read>=1))&&w))?`<span class="w tricky" data-w="${esc(w)}">${hl(tok)}</span>`:`<span>${hl(tok)}</span>`}).join(' ');
 
 const STARP='M50 4 L62 38 L97 38 L68 59 L79 94 L50 73 L21 94 L32 59 L3 38 L38 38Z';
 function pieceSvg(st,n,empty){
@@ -2079,13 +2106,13 @@ const SPECIES={
  skulk:{n:'Cave creature',kind:'figure',col:'#c8c0b0',size:.6,skulk:1},
  rider:{n:'Shadow rider',kind:'figure',col:'#2a2a38',size:.95,rider:1},
  gilddragon:{n:'Golden dragon',kind:'dragon',col:'#e8b84a',size:.7,smallHead:1,dwing:1,dhorn:1},
- warg:{n:'Giant wolf',kind:'quad',col:'#6a6a72',size:.8,slim:1}
+ warg:{n:'Giant wolf',kind:'quad',col:'#7a7a84',size:.82,wolf:1},direwolf:{n:'Dire wolf',kind:'quad',col:'#4e4e5a',size:.9,wolf:1,fangs:1},shadowwolf:{n:'Shadow wolf',kind:'quad',col:'#262636',size:.95,wolf:1,fangs:1,glow:1},jaguar:{n:'Jaguar',kind:'quad',col:'#d89a3a',size:.88,spots:1},panther:{n:'Black panther',kind:'quad',col:'#24242c',size:1,glow:1},titanhatzeg:{n:'Titan robo Hatzegopteryx',kind:'ptero',col:'#3a4a6a',size:1.06,bighead:1,longneck:1,crest:'tall',robo:1},cosmicquetz:{n:'Cosmic robo Quetzalcoatlus',kind:'ptero',col:'#7a4ad8',size:.98,crest:'tall',longneck:1,robo:1},jeweldragon:{n:'Jewel dragon',kind:'dragon',col:'#8a4ad8',size:.9},dragonking:{n:'Dragon king',kind:'dragon',col:'#2c2c3c',size:1.15,fire:1}
 };
 let dUid=0;
 function drawDino(sp,cu={}){
  const S=SPECIES[sp],k=S.kind,col=cu.color||S.col,dk=shade(col,-.32),dd=shade(col,-.5),lt=shade(col,.55),id='dc'+(++dUid),BONE='#efe4c8',HORN='#e8dcc0',BEAK='#5a4636';
  const toes=x=>`<path d="M${x-15} 205 q5 -9 10 0 q5 -9 10 0 q5 -9 10 0Z" fill="${BONE}"/>`;
- const leg=(x,top,w,c)=>`<path d="M${x-w/2} ${top} Q${x-w/2-3} ${top+30} ${x-w/2+1} 200 L${x+w/2-1} 200 Q${x+w/2+3} ${top+30} ${x+w/2} ${top}Z" fill="${c}"/>`+toes(x);
+ const leg=(x,top,w,c)=>{const l=x-w/2,r=x+w/2,mid=top+(200-top)*.45;return `<path d="M${l} ${top} C${l-6} ${top+14} ${l-5} ${mid} ${l+3} ${mid+12} Q${l+4} 190 ${l-1} 200 L${r+5} 200 Q${r+4} 193 ${r-2} 188 C${r+1} ${mid+10} ${r+7} ${top+16} ${r} ${top}Z" fill="${c}"/><path d="M${l+3} ${mid+6} q${w*.3} 5 ${w*.55} 0" stroke="${shade(c,-.3)}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/>`+toes(x)};
  const grad=`<linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${col}"/></linearGradient>`;
  let body,back='',front='',head='',A,tex=[];
  if(k==='dragon'){const sc=(cu.size||1)*(S.size||1);return `<g transform="translate(150 205) scale(${sc}) translate(-150 -205)">${DRAG(160,170,.5,!!cu.sleep,col,{baby:S.baby,wyvern:S.wyvern,fire:S.fire&&!cu.sleep,nosmoke:!S.fire,scary:cu.eyes==='scary',bigTeeth:cu.teeth==='big',pattern:cu.pattern,spikeCol:cu.spikeCol})}</g>`}
@@ -2220,8 +2247,8 @@ function drawDino(sp,cu={}){
   tex=[];
  } else if(k==='quad'){
   const LC=S.panda?'#2a2a2a':col,LD=S.panda?'#1a1a1a':dk;
-  body=S.giraffe?'M90 100 Q100 70 160 70 Q216 72 222 100 Q216 124 160 126 Q100 126 90 100Z':S.hippo?'M50 140 Q56 96 150 92 Q236 94 244 140 Q238 172 150 174 Q60 172 50 140Z':S.slim?'M70 130 Q82 104 150 102 Q214 104 226 128 Q218 148 150 150 Q86 150 70 130Z':'M60 134 Q70 96 150 94 Q226 96 236 134 Q228 164 150 166 Q74 166 60 134Z';
-  back=(S.ele?'':`<path d="M${S.giraffe?92:64} ${S.giraffe?96:124} Q40 ${S.giraffe?110:140} 34 ${S.giraffe?150:170}" stroke="${dk}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="34" cy="${S.giraffe?152:172}" r="${S.mane?8:4}" fill="${S.mane?'#a8642a':dk}"/>`)+leg(S.giraffe?110:96,S.giraffe?110:150,S.hippo||S.ele?30:20,LD)+leg(S.giraffe?196:200,S.giraffe?110:150,S.hippo||S.ele?30:20,LD);
+  body=S.giraffe?'M90 100 Q100 70 160 70 Q216 72 222 100 Q216 124 160 126 Q100 126 90 100Z':S.hippo?'M50 140 Q56 96 150 92 Q236 94 244 140 Q238 172 150 174 Q60 172 50 140Z':S.wolf?'M70 132 Q80 104 150 102 Q206 100 222 112 Q234 130 218 146 Q150 154 86 150 Q70 146 70 132Z':S.slim?'M70 130 Q82 104 150 102 Q214 104 226 128 Q218 148 150 150 Q86 150 70 130Z':'M60 134 Q70 96 150 94 Q226 96 236 134 Q228 164 150 166 Q74 166 60 134Z';
+  back=(S.ele?'':S.wolf?`<path d="M76 122 Q34 104 16 132 Q8 154 26 156 Q30 144 44 140 Q60 136 78 140Z" fill="${col}"/><path d="M24 136 Q14 148 22 154 Q26 146 34 142Z" fill="${shade(col,.3)}"/><path d="M150 102 l6 -12 l6 10 l7 -13 l5 13 l8 -10 l3 14Z M100 106 l5 -9 l5 8 l6 -10 l4 10Z" fill="${dk}"/>`:`<path d="M${S.giraffe?92:64} ${S.giraffe?96:124} Q40 ${S.giraffe?110:140} 34 ${S.giraffe?150:170}" stroke="${dk}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="34" cy="${S.giraffe?152:172}" r="${S.mane?8:4}" fill="${S.mane?'#a8642a':dk}"/>`)+leg(S.giraffe?110:96,S.giraffe?110:150,S.hippo||S.ele?30:20,LD)+leg(S.giraffe?196:200,S.giraffe?110:150,S.hippo||S.ele?30:20,LD);
   front=leg(S.giraffe?126:118,S.giraffe?112:152,S.hippo||S.ele?30:20,LC)+leg(S.giraffe?212:220,S.giraffe?110:150,S.hippo||S.ele?30:20,LC)
    +(S.stripes||S.zebra?`<g clip-path="url(#${id})" fill="${S.zebra?'#222':'#2a1a10'}">${[80,100,120,140,160,180,200,220].map(x=>`<path d="M${x} 90 q8 30 -2 70 l8 0 q8 -40 0 -70Z"/>`).join('')}</g>`:'')
    +(S.spots||S.giraffe?`<g clip-path="url(#${id})" fill="${S.giraffe?'#a8642a':'#3a2a1a'}">${(S.giraffe?[[110,84],[140,80],[170,82],[200,88],[126,104],[160,106],[192,106]]:[[90,116],[110,108],[130,120],[150,110],[170,122],[190,112],[210,124],[120,136],[160,138],[196,136]]).map(([x,y])=>S.giraffe?`<rect x="${x-9}" y="${y-7}" width="18" height="14" rx="4"/>`:`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`:'')
@@ -2229,8 +2256,12 @@ function drawDino(sp,cu={}){
   if(S.ele){head=`<ellipse cx="236" cy="${S.baby?110:104}" rx="36" ry="34" fill="${col}"/><path d="M258 114 Q284 140 270 196 Q262 200 258 194 Q268 150 244 128Z" fill="${col}"/><path d="M224 82 Q170 70 180 130 Q196 150 226 128Z" fill="${shade(col,-.12)}"/>${S.baby?'':`<path d="M256 128 Q276 140 290 132" stroke="#fffaf0" stroke-width="7" fill="none" stroke-linecap="round"/>`}`;A={top:[236,70],mouth:[[248,130],[262,130]],eye:[248,98]}}
   else if(S.giraffe){head=`<path d="M200 90 L240 14 L258 22 L224 100Z" fill="${col}"/>${[[230,40],[238,60],[222,74]].map(([x,y])=>`<rect x="${x-6}" y="${y-5}" width="12" height="10" rx="3" fill="#a8642a"/>`).join('')}<ellipse cx="258" cy="14" rx="22" ry="12" fill="${col}"/><path d="M246 2 l-2 -12 M256 2 l2 -12" stroke="#a8642a" stroke-width="4" stroke-linecap="round"/><circle cx="244" cy="-10" r="3.5" fill="#a8642a"/><circle cx="258" cy="-10" r="3.5" fill="#a8642a"/>`;A={top:[256,0],mouth:[[268,20],[278,18]],eye:[262,10]}}
   else if(S.hippo){head=`<path d="M220 108 Q270 100 296 124 Q300 156 268 160 Q232 160 220 140Z" fill="${col}"/><circle cx="236" cy="104" r="9" fill="${col}"/><circle cx="252" cy="102" r="9" fill="${col}"/><ellipse cx="282" cy="126" rx="4" ry="3" fill="${dd}"/>`;A={top:[244,94],mouth:[[244,148],[292,146]],eye:[244,110]}}
+  else if(S.wolf){const fg=S.fangs?`<path d="M272 131 l3 9 l3 -9Z M286 129 l3 8 l3 -8Z" fill="#fff"/>`:`<path d="M276 131 l2 5 l2 -5Z" fill="#fff"/>`;
+   head=`<path d="M212 142 l-10 12 l16 -5 l-4 13 l14 -10 l2 10 l8 -14Z" fill="${col}"/><path d="M222 98 L224 58 L246 90Z M242 92 L258 54 L264 98Z" fill="${col}"/><path d="M227 92 L228 70 L240 90Z M248 92 L257 66 L260 94Z" fill="${S.glow?'#7a3a8a':'#c88a8a'}" opacity=".7"/><path d="M206 120 Q212 92 240 90 Q262 92 270 108 L300 117 Q308 123 301 130 L268 138 Q240 148 216 140Z" fill="${col}"/><path d="M268 134 Q284 136 300 128" stroke="${dd}" stroke-width="2.5" fill="none" stroke-linecap="round"/>${fg}<ellipse cx="301" cy="121" rx="5.5" ry="4.5" fill="#15151c"/><path d="M244 102 Q254 96 264 104" stroke="${dd}" stroke-width="4" fill="none" stroke-linecap="round"/>`+(S.glow?`<circle cx="254" cy="110" r="12" fill="#8af0ff" opacity=".35"/>`:'');
+   A={top:[244,90],mouth:[[268,133],[298,128]],eye:[254,110]}}
   else{const hc=S.slim?'M218 118 Q244 98 272 112 Q284 124 270 134 Q244 140 222 132Z':'M216 116 Q246 92 278 110 Q290 126 274 140 Q246 148 220 136Z';
    head=(S.mane?`<circle cx="244" cy="118" r="40" fill="#a8642a"/>`:'')+`<path d="${hc}" fill="${col}"/><circle cx="232" cy="102" r="9" fill="${col}"/><circle cx="256" cy="100" r="9" fill="${col}"/>`+(S.panda?`<circle cx="232" cy="102" r="9" fill="#222"/><circle cx="256" cy="100" r="9" fill="#222"/><ellipse cx="254" cy="118" rx="8" ry="6" fill="#222"/>`:'')+(S.horn?`<path d="M268 116 L290 84 L282 120Z" fill="#efe4c8"/>`:'')+(S.antler?`<path d="M234 96 Q226 60 206 50 M230 76 L214 70 M252 94 Q262 58 284 50 M258 74 L274 66" stroke="#8a6a3a" stroke-width="5" fill="none" stroke-linecap="round"/>`:'')+(S.zebra?`<path d="M216 116 Q210 90 230 92" stroke="#222" stroke-width="8" fill="none"/>`:'')+`<ellipse cx="276" cy="124" rx="5" ry="4" fill="${dd}"/>`+(S.cheetah||S.slim?`<path d="M256 120 Q258 132 270 136" stroke="#2a1a10" stroke-width="2.5" fill="none"/>`:'');
+   if(S.glow)head+=`<circle cx="258" cy="116" r="11" fill="#b8ff6a" opacity=".4"/>`;
    A={top:[246,96],mouth:[[256,136],[274,134]],eye:[258,116]}}
   Object.assign(A,{back:[[100,98],[130,94],[160,94],[190,96]],feet:S.giraffe?[110,126,196,212]:[96,118,200,220],belly:S.giraffe?'M100 108 Q160 130 216 108 Q200 124 160 126 Q110 126 100 108Z':'M80 150 Q150 172 220 150 Q200 164 150 166 Q100 166 80 150Z'});
   tex=[];
@@ -2362,12 +2393,16 @@ function drawDino(sp,cu={}){
  const pat=cu.pattern==='stripes'?`<g clip-path="url(#${id})" fill="${dd}" opacity=".45">${[50,78,106,134,162,190,218].map(x=>`<path d="M${x} 60 l12 0 l-8 120 l-12 0Z"/>`).join('')}</g>`:cu.pattern==='spots'?`<g clip-path="url(#${id})" fill="${dd}" opacity=".45">${[[80,100,9],[110,130,7],[140,95,10],[170,128,8],[195,104,7],[100,84,5],[150,150,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`:'';
  const [tx,ty]=A.top,hn=cu.horns==='one'?`<path d="M${tx-7} ${ty+6} L${tx+4} ${ty-34} L${tx+9} ${ty+6}Z" fill="${BONE}"/>`:cu.horns==='three'?[-16,0,16].map((d,i)=>`<path d="M${tx+d-6} ${ty+6} L${tx+d} ${ty-(i===1?30:20)} L${tx+d+6} ${ty+6}Z" fill="${BONE}"/>`).join(''):cu.horns==='lots'?[-22,-11,0,11,22].map(d=>`<path d="M${tx+d-5} ${ty+6} L${tx+d} ${ty-14} L${tx+d+5} ${ty+6}Z" fill="${BONE}"/>`).join(''):'';
  const [ex,ey]=A.eye,brow=A.brow?`<path d="M${ex-9} ${ey-9} Q${ex} ${ey-13} ${ex+9} ${ey-8}" stroke="${dd}" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
- const eye=cu.eyes==='scary'?`<ellipse cx="${ex}" cy="${ey}" rx="7" ry="6" fill="#ffd34a"/><rect x="${ex-1.6}" y="${ey-5}" width="3.2" height="10" rx="1.6" fill="#c0392b"/><path d="M${ex-11} ${ey-12} L${ex+9} ${ey-5}" stroke="${shade(col,-.6)}" stroke-width="4" stroke-linecap="round"/>`:`<circle cx="${ex}" cy="${ey}" r="6.5" fill="#fff"/><circle cx="${ex+1.2}" cy="${ey}" r="3.8" fill="#2a1a10"/><circle cx="${ex+2.6}" cy="${ey-1.8}" r="1.4" fill="#fff"/>${brow}`;
+ const OL=shade(col,-.5),iris=S.sea?'#2a8ac8':S.robo?'#3ad0ff':'#c07a1a';
+ const eye=cu.eyes==='scary'?`<ellipse cx="${ex}" cy="${ey}" rx="8.5" ry="7" fill="#ffd34a" stroke="${OL}" stroke-width="1.6"/><rect x="${ex-1.8}" y="${ey-5.5}" width="3.6" height="11" rx="1.8" fill="#c0392b"/><circle cx="${ex+2.6}" cy="${ey-2.6}" r="1.5" fill="#fff"/><path d="M${ex-12} ${ey-13} L${ex+10} ${ey-5}" stroke="${shade(col,-.6)}" stroke-width="4.5" stroke-linecap="round"/>`:`<circle cx="${ex}" cy="${ey}" r="8.6" fill="#fff" stroke="${OL}" stroke-width="1.6"/><circle cx="${ex+1.6}" cy="${ey+.3}" r="5.4" fill="${iris}"/><circle cx="${ex+1.9}" cy="${ey+.4}" r="3.1" fill="#160c06"/><circle cx="${ex+3.6}" cy="${ey-2.2}" r="1.9" fill="#fff"/><circle cx="${ex-.4}" cy="${ey+2.6}" r=".95" fill="#fff"/><path d="M${ex-10} ${ey-10} Q${ex} ${ey-15} ${ex+10} ${ey-9}" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
  const big=cu.teeth==='big',[[m0x,m0y],[m1x,m1y]]=A.mouth,th=big?Array.from({length:6},(_,i)=>{const f=(i+.5)/6,x=m0x+(m1x-m0x)*f,y=m0y+(m1y-m0y)*f;return `<path d="M${x-4.5} ${y} L${x} ${y+13} L${x+4.5} ${y}Z" fill="#fff"/>`}).join(''):'';
  const xa=cu.arms==='four'&&A.arm?[0,16].map(d=>{const [ax,ay]=A.arm;return `<path d="M${ax-6} ${ay+d} q22 2 26 18" stroke="${d?dk:col}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${ax+18} ${ay+d+16} l6 6 M${ax+16} ${ay+d+19} l3 8" stroke="${BONE}" stroke-width="2.5" stroke-linecap="round"/>`}).join(''):'';
  const cl=cu.claws?A.feet.map(x=>`<path d="M${x+8} 196 q12 0 14 9 l-11 -3Z M${x-4} 198 q9 0 11 8 l-9 -2Z" fill="#fff"/>`).join(''):'';
  const sc=(cu.size||1)*(S.size||1);
- return `<g transform="translate(150 205) scale(${sc}) translate(-150 -205)"><defs>${grad}<clipPath id="${id}"><path d="${body}"/></clipPath></defs>${back}${sp1}<path d="${body}" fill="url(#g${id})"/><path d="${A.belly}" fill="${lt}" opacity=".55"/>${texture}${pat}${front}${xa}${head}${hn}${eye}${th}${cl}</g>`;
+ const flying=k==='ptero'||S.sea,gsh=flying?'':`<ellipse cx="150" cy="207" rx="${k==='snake'?110:92}" ry="7" fill="#1a1a10" opacity=".14"/>`;
+ const sheen=`<g clip-path="url(#${id})"><path d="${body}" fill="none" stroke="${lt}" stroke-width="7" opacity=".55" transform="translate(0 4)"/><path d="${body}" fill="none" stroke="${shade(col,-.35)}" stroke-width="9" opacity=".35" transform="translate(0 -6)"/></g>`;
+ const OG=s=>`<g stroke="${OL}" stroke-width="2" stroke-linejoin="round">${s}</g>`;
+ return `<g transform="translate(150 205) scale(${sc}) translate(-150 -205)"><defs>${grad}<clipPath id="${id}"><path d="${body}"/></clipPath></defs>${gsh}${OG(back)}${sp1}<path d="${body}" fill="url(#g${id})" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/><path d="${A.belly}" fill="${lt}" opacity=".55"/>${sheen}${texture}${pat}${OG(front)}${xa}${OG(head)}${hn}${eye}${th}${cl}</g>`;
 }
 document.querySelector('svg defs').insertAdjacentHTML('beforeend',`<symbol id="archieS" viewBox="0 70 300 140">${drawDino('archaeo',{size:1.35})}</symbol><symbol id="eddieS" viewBox="40 60 260 150">${drawDino('deino',{size:1.5})}</symbol><symbol id="chunkyS" viewBox="0 60 300 150">${drawDino('chung',{size:1.45})}</symbol><symbol id="crunchS" viewBox="20 60 290 150">${drawDino('isopod',{size:1.6})}</symbol><symbol id="glowS" viewBox="40 0 240 200">${drawDino('angler',{size:1.5})}</symbol><symbol id="zipS" viewBox="0 70 300 120">${drawDino('platecarpus',{size:1.6})}</symbol><symbol id="cookieS" viewBox="0 50 300 150">${drawDino('cookie',{size:1.7})}</symbol><symbol id="gullyS" viewBox="0 90 320 110">${drawDino('gharial',{size:1.5})}</symbol><symbol id="pricklesS" viewBox="60 80 260 120">${drawDino('thorny',{size:1.8})}</symbol><symbol id="pebbleS" viewBox="50 40 240 160">${drawDino('boxturtle',{size:1.7})}</symbol><symbol id="tinyS" viewBox="40 20 280 190">${drawDino('babyele',{size:1.5})}</symbol><symbol id="sparkyS" viewBox="0 10 320 200">${drawDino('rhampho',{size:1.4})}</symbol><symbol id="skulkS" viewBox="40 20 240 190">${drawDino('skulk',{size:1.4})}</symbol><symbol id="wiggleS" viewBox="0 40 300 170">${drawDino('grasssnake',{size:1.6})}</symbol><symbol id="pipS" viewBox="10 20 290 180">${drawDino('plesio',{size:1.45})}</symbol><symbol id="bumpyS" viewBox="0 70 300 140">${drawDino('minmi',{size:1.5})}</symbol><symbol id="stretchS" viewBox="20 30 280 180">${drawDino('plateo',{size:1.5})}</symbol>`);
 
@@ -2549,7 +2584,7 @@ function spellGame(pg){
    slots.forEach((s,i)=>{if(s.textContent.toLowerCase()===L[i].toLowerCase())s.classList.add('ok');else all=false});
    if(all){
     const r=pg.querySelector('.slots').getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,18);chime([784,988,1175,1568]);
-    later(()=>say(W,.8),300);noteWord(W,tries>0);
+    later(()=>say(W,.8),300);noteWord(W,tries>0);noteStat('lit','spell',tries===0);
     $('tip').textContent=list[k].star?LL.starDone:`Yes! ${W}. Well done!`;
     k++;
     if(k<list.length)later(one,1700);
@@ -2580,7 +2615,7 @@ function show(){
   dots();return;
  }
  $('prev').disabled=at===0;
- if(p.game){$('next').hidden=!DEV();({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino')})[p.game](pg);dots();return}
+ if(p.game){$('next').hidden=!DEV();({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino')})[p.game](pg);dots();return}
  $('next').hidden=false;
  const txt=`<p class="text${p.t.length>110?' long':''}">${words(p.t)}</p>`;
  pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[p.a]()}</svg></div><div>${p.fact?`<div class="fact"><b>${GN()}'s fact</b>${txt}<button class="hear ic" id="hear" type="button" aria-label="Hear the fact">🔊</button></div>`:txt}</div>`;
@@ -4267,12 +4302,13 @@ $('home').onclick=()=>cur==='p'?openCorner():openMap();
 
 
 // ---------- Ronan's Dino Den: hatch, evolve and customise ----------
-const CHAINS=[{id:'cera',stages:['archaeo','tri','styraco'],lv:1,sil:'tri'},{id:'theo',stages:['deino','irri','allo','trex','spino'],evo:[0,20,45,75,110],lv:2,sil:'spino'},{id:'thyreo',stages:['chung','kentro','stego'],lv:3,sil:'stego'},{id:'sauro',stages:['plateo','diplo','brachio','argentino'],evo:[0,20,50,90],lv:4,sil:'argentino'},{id:'anky',stages:['minmi','euoplo','ankylo'],evo:[0,25,60],lv:5,sil:'ankylo'},{id:'plesio',stages:['plesio','elasmo','lio'],evo:[0,25,60],lv:1,sil:'elasmo',sea:1},{id:'shark',stages:['cookie','thresher','gwhite','megalodon'],evo:[0,20,50,90],lv:2,sil:'megalodon',sea:1},{id:'mosa',stages:['platecarpus','tylo','mosa'],evo:[0,25,60],lv:3,sil:'mosa',sea:1},{id:'deep',stages:['angler','giantsquid','squid'],evo:[0,25,60],lv:4,sil:'squid',sea:1},{id:'abyss',stages:['isopod','vampire','frilled'],evo:[0,25,60],lv:5,sil:'frilled',sea:1},{id:'snake',stages:['grasssnake','cobra','titanoboa'],evo:[0,25,60],lv:1,sil:'titanoboa'},{id:'croc',stages:['gharial','saltie','deino2'],evo:[0,25,60],lv:2,sil:'deino2'},{id:'lizard',stages:['thorny','frilled','komodo'],evo:[0,25,60],lv:3,sil:'komodo'},{id:'turtle',stages:['boxturtle','snapper','tortoise'],evo:[0,25,60],lv:4,sil:'tortoise'},{id:'bigcat',stages:['cheetah','tiger','lion'],evo:[0,25,60],lv:1,sil:'lion'},{id:'gentle',stages:['zebra','giraffe','elephant'],evo:[0,25,60],lv:2,sil:'elephant'},{id:'north',stages:['arcticfox','reindeer','polar'],evo:[0,25,60],lv:3,sil:'polar'},{id:'night',stages:['leopard'],evo:[0],lv:4,sil:'leopard'},{id:'robo',stages:['rhampho','pteranodon','quetzal'],evo:[0,25,60],lv:1,sil:'quetzal'},{id:'robo2',stages:['pterodactyl','dimorpho','tapejara'],evo:[0,25,60],lv:2,sil:'tapejara'},{id:'robo3',stages:['dsung','hatzeg'],evo:[0,40],lv:3,sil:'hatzeg'},{id:'robo4',stages:['goldquetz'],evo:[0],lv:4,sil:'goldquetz'},{id:'dragon',stages:['babydragon','wyvern','firedragon'],evo:[0,25,60],lv:1,sil:'firedragon'},{id:'troll',stages:['goblin','orc','troll'],evo:[0,25,60],lv:2,sil:'troll'},{id:'wolf',stages:['warg'],evo:[0],lv:3,sil:'warg'},{id:'gold',stages:['gilddragon'],evo:[0],lv:4,sil:'gilddragon'}];
+const CHAINS=[{id:'cera',stages:['archaeo','tri','styraco'],lv:1,sil:'tri'},{id:'theo',stages:['deino','irri','allo','trex','spino'],evo:[0,20,45,75,110],lv:2,sil:'spino'},{id:'thyreo',stages:['chung','kentro','stego'],lv:3,sil:'stego'},{id:'sauro',stages:['plateo','diplo','brachio','argentino'],evo:[0,20,50,90],lv:4,sil:'argentino'},{id:'anky',stages:['minmi','euoplo','ankylo'],evo:[0,25,60],lv:5,sil:'ankylo'},{id:'plesio',stages:['plesio','elasmo','lio'],evo:[0,25,60],lv:1,sil:'elasmo',sea:1},{id:'shark',stages:['cookie','thresher','gwhite','megalodon'],evo:[0,20,50,90],lv:2,sil:'megalodon',sea:1},{id:'mosa',stages:['platecarpus','tylo','mosa'],evo:[0,25,60],lv:3,sil:'mosa',sea:1},{id:'deep',stages:['angler','giantsquid','squid'],evo:[0,25,60],lv:4,sil:'squid',sea:1},{id:'abyss',stages:['isopod','vampire','frilled'],evo:[0,25,60],lv:5,sil:'frilled',sea:1},{id:'snake',stages:['grasssnake','cobra','titanoboa'],evo:[0,25,60],lv:1,sil:'titanoboa'},{id:'croc',stages:['gharial','saltie','deino2'],evo:[0,25,60],lv:2,sil:'deino2'},{id:'lizard',stages:['thorny','frilled','komodo'],evo:[0,25,60],lv:3,sil:'komodo'},{id:'turtle',stages:['boxturtle','snapper','tortoise'],evo:[0,25,60],lv:4,sil:'tortoise'},{id:'bigcat',stages:['cheetah','tiger','lion'],evo:[0,25,60],lv:1,sil:'lion'},{id:'gentle',stages:['zebra','giraffe','elephant'],evo:[0,25,60],lv:2,sil:'elephant'},{id:'north',stages:['arcticfox','reindeer','polar'],evo:[0,25,60],lv:3,sil:'polar'},{id:'night',stages:['leopard','jaguar','panther'],evo:[0,25,60],lv:4,sil:'panther'},{id:'robo',stages:['rhampho','pteranodon','quetzal'],evo:[0,25,60],lv:1,sil:'quetzal'},{id:'robo2',stages:['pterodactyl','dimorpho','tapejara'],evo:[0,25,60],lv:2,sil:'tapejara'},{id:'robo3',stages:['dsung','hatzeg','titanhatzeg'],evo:[0,25,60],lv:3,sil:'titanhatzeg'},{id:'robo4',stages:['goldquetz','cosmicquetz'],evo:[0,40],lv:4,sil:'cosmicquetz'},{id:'dragon',stages:['babydragon','wyvern','firedragon'],evo:[0,25,60],lv:1,sil:'firedragon'},{id:'troll',stages:['goblin','orc','troll'],evo:[0,25,60],lv:2,sil:'troll'},{id:'wolf',stages:['warg','direwolf','shadowwolf'],evo:[0,25,60],lv:3,sil:'shadowwolf'},{id:'gold',stages:['gilddragon','jeweldragon','dragonking'],evo:[0,25,60],lv:4,sil:'dragonking'}];
 const EVO=[0,25,70];
 const DCOLS=['#8fd06a','#5aa9e6','#e0503a','#9c6fd8','#ff9f2e','#a8703a','#3a3446','#f2c94c'];
 let denSel=null;
 const ownsChain=c=>(save.items||[]).includes('dino-'+c.id)||DEV()&&c.id==='cera';
 const chainStage=c=>((save.dEvo||{})[c.id])||0;
+const shownStage=c=>{const m=chainStage(c),v=(save.dShow||{})[c.id];return v===undefined||v>m?m:v};
 const chainEarn=c=>(save.earned||0)-((save.dStart||{})[c.id]||0);
 const custOf=c=>{save.dCust=save.dCust||{};return save.dCust[c.id]=save.dCust[c.id]||{}};
 function openDen(){PID++;
@@ -4287,11 +4323,12 @@ function drawDen(){
   $('evo').innerHTML='<b>Your egg is waiting!</b><span>Finish Level 1 on the map to hatch your first dino.</span>';
   $('dpanel').innerHTML=myDinos(own);$('dtip').textContent='Finish Level 1 to hatch your first dino!';bindDen();return;
  }
- const EV=c.evo||EVO,st=chainStage(c),sp=c.stages[st],cu=custOf(c),earn=chainEarn(c),nextAt=EV[st+1],can=nextAt!==undefined&&earn>=nextAt&&c.stages[st+1]!==sp;
+ const EV=c.evo||EVO,st=chainStage(c),top=c.stages[st],sp=c.stages[shownStage(c)],cu=custOf(c),earn=chainEarn(c),nextAt=EV[st+1],can=nextAt!==undefined&&earn>=nextAt&&c.stages[st+1]!==top;
  $('bigDino').innerHTML=drawDino(sp,cu);{const bg=$('denBg');if(!window.__landBg)window.__landBg=bg.innerHTML;bg.innerHTML=SPECIES[sp].sea?SEABG:window.__landBg;$('bigDino').parentNode.classList.toggle('sea',!!SPECIES[sp].sea)}
- $('evo').innerHTML=`<b>${SPECIES[sp].n}</b>`+(nextAt===undefined||c.stages[st+1]===sp?'<span>Fully grown! What a dino!</span>':can?`<button class="big" type="button" id="evoBtn">Evolve!</button>`:`<div class="ebar"><span style="width:${Math.min(100,earn/nextAt*100)}%"></span></div><span>Earn ${nextAt-earn} more coins to evolve! You have ${earn} of ${nextAt}.</span>`);
+ $('evo').innerHTML=`<b>${SPECIES[sp].n}</b>`+(nextAt===undefined||c.stages[st+1]===top?'<span>Fully grown! What a dino!</span>':can?`<button class="big" type="button" id="evoBtn">Evolve!</button>`:`<div class="ebar"><span style="width:${Math.min(100,earn/nextAt*100)}%"></span></div><span>Earn ${nextAt-earn} more coins to evolve! You have ${earn} of ${nextAt}.</span>`);
  const op=(k,v,n)=>`<button class="op${String(cu[k]||'none')===String(v)?' on':''}" type="button" data-k="${k}" data-v="${v}">${n}</button>`;
- $('dpanel').innerHTML=myDinos(own)+`
+ const forms=c.stages.slice(0,st+1).map((x,i)=>[x,i]).filter(([x],i,a)=>a.findIndex(y=>y[0]===x)===i);
+ $('dpanel').innerHTML=(forms.length>1?`<div class="sec"><h3>Change form</h3><div class="mydinos">${forms.map(([x,i])=>`<button class="md${x===sp?' on':''}" type="button" data-form="${i}"><svg viewBox="0 30 300 190">${drawDino(x,cu)}</svg>${SPECIES[x].n}</button>`).join('')}</div></div>`:'')+myDinos(own)+`
   <div class="sec"><h3>Colour</h3><div class="opts">${DCOLS.map(x=>`<button class="sw${(cu.color||SPECIES[sp].col)===x?' on':''}" type="button" data-col="${x}" style="background:${x}" aria-label="Colour"></button>`).join('')}</div></div>
   <div class="sec"><h3>Pattern</h3><div class="opts">${op('pattern','none','Plain')}${op('pattern','stripes','Stripes')}${op('pattern','spots','Spots')}</div></div>
   <div class="sec"><h3>Horns</h3><div class="opts">${op('horns','none','No extra')}${op('horns','one','One big horn')}${op('horns','three','Three horns')}${op('horns','lots','Lots of spikes')}</div></div>
@@ -4307,18 +4344,19 @@ function drawDen(){
  bindDen();
 }
 function myDinos(own){
- return `<div class="sec"><h3>My dinos</h3><div class="mydinos">${CHAINS.map(c=>{const o=own.includes(c),sp=o?c.stages[chainStage(c)]:c.sil;
+ return `<div class="sec"><h3>My dinos</h3><div class="mydinos">${CHAINS.map(c=>{const o=own.includes(c),sp=o?c.stages[shownStage(c)]:c.sil;
   return `<button class="md${o?'':' lock'}${c.id===denSel?' on':''}" type="button" data-c="${c.id}"><svg viewBox="0 30 300 190">${o?drawDino(sp,custOf(c)):drawDino(sp,{color:'#4a4a5a'})}</svg>${o?SPECIES[sp].n:'<span style="font-size:18px">🔒 '+c.lv+'</span>'}</button>`}).join('')}</div></div>`;
 }
 function bindDen(){
  $('dpanel').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CHAINS.find(x=>x.id===b.dataset.c);if(!ownsChain(c)){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);$('dtip').textContent=`Finish Level ${c.lv} on the map to hatch this dino!`;return}denSel=c.id;chime([988]);drawDen()});
  $('dpanel').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=CHAINS.find(x=>x.id===denSel),cu=custOf(c);cu[b.dataset.k]=b.dataset.v==='none'?undefined:b.dataset.k==='claws'?true:b.dataset.v;keep();chime([1319,1760]);drawDen()});
  $('dpanel').querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{const c=CHAINS.find(x=>x.id===denSel);custOf(c).color=b.dataset.col;keep();chime([1175,1568]);drawDen()});
+ $('dpanel').querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{const c=CHAINS.find(x=>x.id===denSel);save.dShow=save.dShow||{};save.dShow[c.id]=+b.dataset.form;keep();chime([988,1319,1568]);drawDen();const n=SPECIES[c.stages[+b.dataset.form]].n;$('dtip').textContent=`Here is your ${n} again!`;say(n,.85)});
  const e=$('evoBtn');if(e)e.onclick=evolve;
 }
 function evolve(){
  const c=CHAINS.find(x=>x.id===denSel),from=c.stages[chainStage(c)];
- save.dEvo=save.dEvo||{};save.dEvo[c.id]=chainStage(c)+1;keep();
+ save.dEvo=save.dEvo||{};save.dEvo[c.id]=chainStage(c)+1;save.dShow=save.dShow||{};save.dShow[c.id]=save.dEvo[c.id];keep();
  const to=c.stages[save.dEvo[c.id]];
  $('dtip').textContent=`What? Your ${SPECIES[from].n} is evolving!`;
  document.body.insertAdjacentHTML('beforeend','<div class="flash"></div>');chime([523,659,784,1047,1319,1568,2093],.2);
@@ -4335,7 +4373,7 @@ $('roarBtn').onclick=()=>{const d=$('bigDino');d.classList.remove('roar');void d
 $('dback').onclick=openMap;
 
 // treasure games corner: endless practice rounds that earn coins
-const GNAME0={count:'Pyramid Countdown',spell:'Spelling Stones',add:'Fish Sums',read:'Read and Find',hop:'Number Hop',potion:'Potion Maker',memory:'Memory Match',pop:'Bubble Pop',build:'Sentence Builder',dmatch:'Dino Match',trace:'Trace It'};
+const GNAME0={count:'Pyramid Countdown',spell:'Spelling Stones',add:'Fish Sums',read:'Read and Find',hop:'Number Hop',potion:'Potion Maker',memory:'Memory Match',pop:'Bubble Pop',build:'Sentence Builder',dmatch:'Dino Match',trace:'Trace It',heart:'Heart Words'};
 const GNAME=new Proxy({},{get:(_,k)=>world==='mermaid'?({count:'Shell Countdown',add:'Pearl Sums'}[k]||GNAME0[k]):world==='elven'?({count:'Gold Countdown',add:'Leaf Sums'}[k]||GNAME0[k]):world==='shadow'?({count:'Gem Countdown',add:'Treasure Sums',name:'Creature Names',dmatch:'Creature Match'}[k]||GNAME0[k]):world==='crystal'?({count:'Gem Countdown',add:'Gem Sums'}[k]||GNAME0[k]):world==='robo'?({count:'Gear Countdown',add:'Battery Sums',name:'Robot Names',dmatch:'Robot Match'}[k]||GNAME0[k]):world==='greece'?({count:'Coin Countdown',add:'Olive Sums'}[k]||GNAME0[k]):world==='spooky'?({count:'Pumpkin Countdown',add:'Lolly Sums'}[k]||GNAME0[k]):world==='sissi'?({count:'Star Pin Countdown',add:'Cake Sums'}[k]||GNAME0[k]):world==='dino'?({count:'Egg Countdown',add:'Bone Sums',name:'Dino Names'}[k]||GNAME0[k]):world==='animal'?({count:'Banana Countdown',add:'Banana Sums',name:'Animal Names',dmatch:'Animal Match'}[k]||GNAME0[k]):world==='reptile'?({count:'Egg Countdown',add:'Bug Sums',name:'Reptile Names',dmatch:'Reptile Match'}[k]||GNAME0[k]):world==='ocean'?({count:'Shell Countdown',add:'Fish Sums',name:'Sea Names',dmatch:'Sea Match'}[k]||GNAME0[k]):GNAME0[k]});
 let lastG='count';
 function startPractice(g){
@@ -4640,7 +4678,7 @@ function cloudLater(n){if(!CLOUD||!CLOUD.db)return;clearTimeout(CLOUD.pt[n]);CLO
 }catch(e){}})();
 
 const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const ST=(sv=save)=>{sv.st=sv.st||{};const s=sv.st;s.snd=s.snd||{};s.mth=s.mth||{};s.nm=s.nm||{};s.days=s.days||{};s.trc=s.trc||{};sv.tw=sv.tw||{};sv.mastered=sv.mastered||[];return s};
+const ST=(sv=save)=>{sv.st=sv.st||{};const s=sv.st;s.snd=s.snd||{};s.mth=s.mth||{};s.nm=s.nm||{};s.days=s.days||{};s.trc=s.trc||{};s.lit=s.lit||{};sv.tw=sv.tw||{};sv.mastered=sv.mastered||[];return s};
 const DAYMS=864e5,BOX=[1,3,7];
 const played=()=>{const s=ST();s.days[today()]=(s.days[today()]||0)+1};
 function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replace(/[^a-z']/g,'');if(!w)return;ST();const tw=save.tw,now=Date.now(),e=tw[w];
@@ -4733,13 +4771,16 @@ function openProgress(){
  const days=o=>{let x='',n=0;for(let i=13;i>=0;i--){const d=today(new Date(Date.now()-i*DAYMS)),on=(o.st.days[d]||0)>0;if(on)n++;x+=`<i class="pday${on?' on':''}" title="${d}"></i>`}return `<div class="pdays">${x}</div><p class="pnote">Played on ${n} of the last 14 days.</p>`};
  const sec=(t,b)=>`<div class="psec"><h4>${t}</h4>${b}</div>`;
  const body=n=>{const o=kid(n),s=o.st,ron=n==='ronan',ws=ron?RON_W:LIV_W;let h='';
+  {const R=litReport(o,ron);h+=`<div class="psec lit"><h4>📖 Reading report</h4>${R.html}<button type="button" class="lcopy" data-copy="${esc(R.text)}">Copy report</button></div>`}
   h+=sec('Days played',days(o));
   {const ez=o.ease||{},lv=k=>{const e=ez[k]||0;return `<span class="pchip" style="--c:${e<0?'#2e7ad8':e>0?'#e8a020':'#2ea86a'}"><b>${{math:'Maths',spell:'Spelling',read:'Reading',name:'Names'}[k]}</b> ${EASEW(e)}</span>`};h+=sec('Level right now',`<div class="pchips">${(ron?['math','read','name']:['math','spell','read']).map(lv).join('')}</div><p class="pnote">The app steps down after a game with a few mistakes, and steps up after two perfect games in a row. You can fix maths or spelling in Settings.</p>`)}
   h+=sec('Worlds',ws.map(w=>{const W=WORLDS[w];if(!W)return '';const t=W.levels.length,d=Math.min(o[WKEY[w]]||0,t);return `<div class="pwb"><span class="pwn">${esc(W.mapTitle)}</span><span class="pwt"><span class="pwf" style="width:${100*d/t}%"></span></span><span class="pwc">${d}/${t}</span></div>`}).join('')+`<p class="pnote">${o.coins||0} coins · ${(o.items||[]).length} prizes</p>`);
+  if(!ron){const HW=hwList('livia'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps; new ones are added as she learns them.</p>')}
   if(!ron){const snd=Object.entries(s.snd).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101));
    h+=sec('Phonics sounds',snd.length?`<div class="pchips">${snd.map(([k,v])=>chip(k,v)).join('')}</div><p class="pnote">How often she picked the right word first time in the sound lesson. Trickiest first.</p>`:'<p class="pnote">Nothing yet. Sounds show up here once she has done a sound lesson.</p>')}
   else{const nm=Object.entries(s.nm).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101)).slice(0,10);
    h+=sec('Creature names',nm.length?`<div class="pchips">${nm.map(([k,v])=>chip(SPECIES[k]?SPECIES[k].n:k,v)).join('')}</div><p class="pnote">Trickiest names first.</p>`:'<p class="pnote">Nothing yet.</p>');
+   {const HW=hwList('ronan'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps. New words are added as old ones are learned. Heart words are marked with a little heart in his stories.</p>')}
    const tr=Object.entries(s.trc).sort();h+=sec('Tracing',tr.length?`<div class="pchips">${tr.map(([k,v])=>`<span class="pchip" style="--c:#3a8ad8"><b>${esc(k)}</b> ${v[0]||0}×</span>`).join('')}</div>`:'<p class="pnote">Nothing yet. Tracing is in the 🎲 games.</p>')}
   const m=s.mth,ez=['normal','a bit easier','much easier'][(o.ease&&o.ease.math)||0];
   h+=sec('Sums',(m.add||m.sub?`<div class="pchips">${m.add?chip('Adding',m.add):''}${m.sub?chip('Taking away',m.sub):''}</div>`:'<p class="pnote">Nothing yet.</p>')+`<p class="pnote">Right first time. Maths is set to ${esc((o.set&&o.set.math)||'auto')}${(!o.set||o.set.math==='auto')?`, currently ${ez}`:''}.</p>`);
@@ -4752,9 +4793,103 @@ function openProgress(){
  const o=document.createElement('div');o.id='prog';o.className='ovl';let tab=who||'livia';
  const paint=()=>{o.innerHTML=`<div class="ovc"><div class="ovh"><h2>Progress</h2><button type="button" class="ovx" aria-label="Close">✕</button></div><div class="ptabs"><button type="button" data-t="livia" class="${tab==='livia'?'on':''}">Livia</button><button type="button" data-t="ronan" class="${tab==='ronan'?'on':''}">Ronan</button></div><div class="ovb"><p class="pcloud">${cl}</p>${body(tab)}</div></div>`};
  paint();document.body.appendChild(o);
- o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;paint()}};
+ o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const cp=e.target.closest('.lcopy');if(cp){const t=cp.dataset.copy;const done=()=>{cp.textContent='Copied ✓'};try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(err){}return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;paint()}};
 }
 $('toReview').onclick=()=>{chime([784,988]);startReview()};
 $('toStick').onclick=openStickers;
+// ===== Ronan: story recall quiz + heart words =====
+const HW=['the','to','I','a','his','her','she','he','by','that','they','we','me','be','my','you','was','said','of','are','do','go','no','so','all','have','like','come','some','one','there','what','where','this','with','here'];
+const HWL=['which','where','what','who','why','there','their','were','said','because','would','could','should','people','friend','once','two','four','any','many','again','other','mother','water','move','laugh','eye','busy','pretty','school','island','through','thought','enough','beautiful','clothes','whole','answer','touch'];
+const hwList=(kid)=>(kid?kid==='ronan':RON())?HW:HWL;
+const HWT={which:'wh',who:'wh',why:'y',their:'eir',were:'ere',because:'au',would:'oul',could:'oul',should:'oul',people:'eo',friend:'ie',once:'o',two:'w',four:'ou',any:'a',many:'a',again:'ai',other:'o',mother:'o',water:'a',move:'o',laugh:'augh',eye:'eye',busy:'u',pretty:'e',school:'h',island:'s',through:'ough',thought:'ough',enough:'ough',beautiful:'eau',clothes:'e',whole:'w',answer:'w',touch:'ou',the:'e',to:'o',his:'s',she:'e',he:'e',by:'y',they:'ey',we:'e',me:'e',be:'e',my:'y',you:'ou',was:'as',said:'ai',of:'f',are:'re',do:'o',go:'o',no:'o',so:'o',all:'ll',have:'e',like:'e',come:'o',some:'o',one:'one',there:'ere',what:'a',where:'ere',here:'ere'};
+const hwS=()=>{save.hw=save.hw||{};return save.hw};
+const hwKnown=w=>{const v=hwS()[w];return !!v&&v[0]>=4&&v[2]!==0};
+const hwSet=()=>{const HW=hwList();const learn=HW.filter(w=>!hwKnown(w)).slice(0,3),known=shuf(HW.filter(hwKnown)).slice(0,learn.length<3?3-learn.length+1:1);return [...learn,...known].slice(0,4)};
+const hwSeen=w=>{const HW=hwList();return HW.indexOf(w)>=0&&(hwS()[w]||HW.slice(0,3).includes(w))};
+const hwHeart=(w,size)=>{const t=HWT[w]||'',i=t?w.toLowerCase().lastIndexOf(t):-1;const lab=i<0?esc(w):esc(w.slice(0,i))+`<b>${esc(w.slice(i,i+t.length))}</b>`+esc(w.slice(i+t.length));return `<span class="hwh${size?' '+size:''}"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86 C20 64 4 48 4 28 C4 12 16 2 30 2 C40 2 46 8 50 16 C54 8 60 2 70 2 C84 2 96 12 96 28 C96 48 80 64 50 86Z"/></svg><i>${lab}</i></span>`};
+function hwNote(w,ok){if(DEV())return;const v=hwS()[w]||[0,0,1];v[ok?0:1]++;v[2]=ok?1:0;hwS()[w]=v;noteStat('lit','heart',ok);if(!ok)noteWord(w,true);keep()}
+function heartGame(pg){
+ const HW=hwList(),LL=LVL(),set=hwSet(),ER=E('read');let tm=0;const heard=new Set();
+ pg.innerHTML=`<div class="ad"><p class="prompt">Heart words! We learn these by heart.</p><div class="hwrow">${set.map(w=>`<button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w,'big')}</button>`).join('')}</div><div class="pbtns"><button class="big ic" id="hwgo" type="button" aria-label="Next" hidden>➜</button></div></div>`;
+ $('tip').textContent=`These are heart words. Some letters are tricky, so we learn them by heart! Tap each heart to hear it.`;
+ pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;say(w,.75);b.classList.add('on');heard.add(w);if(heard.size>=set.length){$('hwgo').hidden=false}});
+ $('hwgo').onclick=()=>quiz();
+ const story=(LL.pages||[]).filter(p=>p.t&&!p.game).map(p=>p.t);
+ const quiz=()=>{const R=5;let r=0;
+  const round=()=>{
+   const target=set[r%set.length];let miss=0;
+   const pool=HW.filter(x=>x!==target&&!set.includes(x)&&HW.indexOf(x)<HW.indexOf(set[set.length-1])+6);
+   const n=ER>=1?1:ER<0?3:2,opts=shuf([target,...shuf([...set.filter(x=>x!==target),...pool]).slice(0,n)]);
+   let sent=null;if(r===R-1){const cands=story.map(t=>{const toks=t.split(' ');const i=toks.findIndex(k=>set.includes(k.replace(/[^A-Za-z']/g,'').toLowerCase())&&k.replace(/[^A-Za-z']/g,'')!=='I'&&k.replace(/[^A-Za-z']/g,'')!=='a');return i>=0?[toks,i]:null}).filter(Boolean);if(cands.length)sent=cands[Math.floor(Math.random()*cands.length)]}
+   const tw=sent?sent[0][sent[1]].replace(/[^A-Za-z']/g,'').toLowerCase():target;
+   const optsF=sent?shuf([tw,...shuf(HW.filter(x=>x!==tw&&Math.abs(x.length-tw.length)<=2&&x!=='I'&&x!=='a')).slice(0,n)]):opts;
+   pg.innerHTML=`<div class="ad"><p class="prompt">${sent?'Which heart word goes in the gap?':'Find the heart word!'}</p>${sent?`<p class="hwsent">${sent[0].map((k,i)=>i===sent[1]?`<span class="hwgap">${hwHeart('?','sm')}</span>`:esc(k)).join(' ')}</p>`:''}<div class="hwrow">${optsF.map(w=>`<button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="hwHear" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
+   const sayIt=()=>sent?say(sent[0].map((k,i)=>i===sent[1]?'...':k).join(' '),.8):say(target,.75);
+   $('tip').textContent=sent?`Listen to the sentence. Which heart word is missing?`:r===0?`Listen, then tap the heart word you hear.`:`Find the heart word!`;
+   $('hwHear').onclick=sayIt;later(sayIt,500);
+   pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;
+    if(w===tw){okFx(b);b.classList.add('on');pg.querySelectorAll('.hwb').forEach(x=>x.onclick=null);hwNote(tw,miss===0);
+     if(sent){const g=pg.querySelector('.hwgap');if(g)g.innerHTML=hwHeart(sent[0][sent[1]].replace(/[^A-Za-z']/g,''),'sm');later(()=>say(sent[0].join(' '),.85),300)}else say(w,.75);
+     $('tip').textContent=sent?`Yes! You finished the sentence!`:`Yes! ${w}! Clever ${KID()}!`;r++;tm+=miss;
+     if(r<R)later(round,sent?2600:1500);else later(()=>gWin('You know your heart words! Tap Next.','read',tm),sent?2800:1200)}
+    else{miss++;noFx(b);if(miss===1)hwNote(tw,false);$('tip').textContent=`That one says ${w}. Listen again!`;say(w,.75);later(sayIt,1200);if(miss>=2){const h=pg.querySelector(`.hwb[data-w="${tw}"]`);if(h)h.classList.add('hint')}}
+   });
+  };
+  round()};
+}
+function recallGame(pg){
+ const LL=LVL(),src=(LL.pages||[]).filter(p=>p.t&&p.a&&!p.game&&!p.fact&&art[p.a]);
+ const keys=[...new Set(src.map(p=>p.a))];
+ if(keys.length<2){gWin('Tap Next.');return}
+ const R=Math.min(3,keys.length+1);let r=0,tm=0;const used=new Set();
+ const thumb=k=>`<svg viewBox="0 0 600 420">${art[k]()}</svg>`;
+ const round=()=>{let miss=0;
+  if(r===R-1&&keys.length>=2){
+   const i=Math.floor(Math.random()*(keys.length-1)),a=keys[i],b=keys[i+1+Math.floor(Math.random()*(keys.length-1-i))];
+   const opts=shuf([a,b]);
+   pg.innerHTML=`<div class="ad"><p class="prompt">Which happened FIRST?</p><div class="rpics rcl two">${opts.map(k=>`<button class="rp rcp" type="button" data-k="${k}">${thumb(k)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="rcHear" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
+   const q=()=>say('Think about the story. Which picture happened first?',.9);$('tip').textContent='Think about the story. Which picture happened first?';$('rcHear').onclick=q;
+   pg.querySelectorAll('.rcp').forEach(bt=>bt.onclick=()=>{if(bt.dataset.k===a){okFx(bt);bt.classList.add('ok');pg.querySelectorAll('.rcp').forEach(x=>x.onclick=null);noteStat('lit','story',miss===0);tm+=miss;$('tip').textContent='Yes! That happened first! You really listened to the story!';say('Yes! That happened first!',.9);later(()=>gWin('You remembered the story! Tap Next.','read',tm),1600)}
+    else{miss++;noFx(bt);$('tip').textContent='Hmm, that one came later. Try the other picture!';say('That one came later!',.9)}});
+   return}
+  const avail=src.filter(p=>!used.has(p.a));const p=avail[Math.floor(Math.random()*avail.length)]||src[0];used.add(p.a);
+  const opts=shuf([p.a,...shuf(keys.filter(k=>k!==p.a)).slice(0,E('read')>=1?1:2)]);
+  pg.innerHTML=`<div class="ad"><p class="prompt">What happened in the story?</p><p class="rcsent">${words(p.t)}</p><div class="rpics rcl">${opts.map(k=>`<button class="rp rcp" type="button" data-k="${k}">${thumb(k)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="rcHear" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
+  const q=()=>say(p.t,.85);$('tip').textContent=r===0?'Story quiz! Listen to this part of the story, then tap the picture that matches.':'Which picture matches this part of the story?';$('rcHear').onclick=q;later(q,700);
+  pg.querySelectorAll('.rcp').forEach(bt=>bt.onclick=()=>{if(bt.dataset.k===p.a){okFx(bt);bt.classList.add('ok');pg.querySelectorAll('.rcp').forEach(x=>x.onclick=null);noteStat('lit','story',miss===0);tm+=miss;r++;$('tip').textContent='Yes! That is what happened!';say('Yes! That is what happened!',.9);later(round,1600)}
+   else{miss++;noFx(bt);$('tip').textContent='Not that one. Listen again!';later(q,600);if(miss>=2)pg.querySelector(`.rcp[data-k="${p.a}"]`).classList.add('hint')}});
+ };
+ round();
+}
+
+function litReport(o,ron){
+ const s=o.st||{},L=s.lit||{},he=ron?'he':'she',He=ron?'He':'She',his=ron?'his':'her',name=ron?'Ronan':'Livia';
+ const pc=v=>v&&v[0]+v[1]?Math.round(100*v[0]/(v[0]+v[1])):null,n=v=>v?v[0]+v[1]:0,enough=v=>n(v)>=5;
+ const days=Object.keys(s.days||{}).filter(d=>Date.now()-new Date(d).getTime()<14*DAYMS).length;
+ const lv=(ron?RON_W:LIV_W).reduce((t,w)=>t+Math.min(o[WKEY[w]]||0,(WORLDS[w]||{levels:[]}).levels.length),0);
+ const HWx=hwList(ron?'ronan':'livia'),hw=o.hw||{},hwK=HWx.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),hwL=HWx.filter(w=>hw[w]&&!hwK.includes(w)),hwHard=hwL.filter(w=>hw[w][1]>=2);
+ const tw=Object.keys(o.tw||{}).sort((a,b)=>o.tw[b].miss-o.tw[a].miss),mast=(o.mastered||[]).length;
+ const ez=o.ease||{},good=[],work=[];
+ const area=(key,label,v,tip)=>{if(!enough(v))return;const p=pc(v);if(p>=85)good.push(`${label} (${p}% right first time)`);else if(p<70)work.push([`${label}: ${p}% right first time`,tip])};
+ if(!ron){const snd=Object.entries(s.snd||{}).filter(([k,v])=>n(v)>=3);const strong=snd.filter(([k,v])=>pc(v)>=85).map(([k])=>k),weak=snd.filter(([k,v])=>pc(v)<70).sort((a,b)=>pc(a[1])-pc(b[1])).map(([k])=>k);
+  if(strong.length)good.push(`Phonics sounds: ${strong.slice(0,8).join(', ')}`);
+  if(weak.length)work.push([`Phonics sounds still tricky: ${weak.join(', ')}`,`Hunt for words with ${weak.slice(0,2).map(x=>'"'+x+'"').join(' and ')} in books and signs, and get ${his==='her'?'her':'him'} to say the sound when ${he} spots one.`])}
+ area('words','Reading single words',L.words,ron?`Practise sounding out three-letter words (c-a-t, cat). Point to each letter, say the sounds, then blend them together.`:`Practise reading words with the sounds ${he} has learned, out loud, a page at a time.`);
+ area('sentences','Reading sentences',L.sentences,`Read a sentence together, then let ${his==='her'?'her':'him'} read it back with a finger under each word.`);
+ area('story','Remembering the story',L.story,`After each page of a book, ask "what just happened?" before turning the page. Slowing down helps ${his==='her'?'her':'him'} take the story in.`);
+ area('heart','Heart words',L.heart,`Stick the heart words on the fridge and read them together each day. They have to be learned by heart, not sounded out.`);
+ if(!ron)area('spell','Spelling',L.spell,`Say a word slowly and let ${his==='her'?'her':'him'} tap one finger per sound before writing it.`);
+ if(ron&&s.nm){const nm=Object.values(s.nm).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);area('names','Reading dino names',nm,`Read dino names together in his books. He knows lots already, so ask him to find them on the page.`)}
+ if(hwHard.length)work.push([`Heart words that keep tripping ${his==='her'?'her':'him'} up: ${hwHard.join(', ')}`,`Write these on cards and play a quick "find the word" game.`]);
+ if(tw.length)work.push([`Words to practise: ${tw.slice(0,10).join(', ')}`,`These come back automatically in the ✨ bonus round on the map.`]);
+ const lvlNote=[];[['read','reading'],['spell','spelling']].forEach(([k,lbl])=>{if(ron&&k==='spell')return;const e=ez[k]||0;if(e<=-1)lvlNote.push(`The app has stepped ${lbl} up to ${EASEW(e)} because ${he} has been getting it right.`);if(e>=1)lvlNote.push(`The app has made ${lbl} ${EASEW(e)} because ${he} has been finding it hard.`)});
+ const total=Object.values(L).reduce((t,v)=>t+n(v),0)+Object.values(s.snd||{}).reduce((t,v)=>t+n(v),0);
+ const summary=`${name} has played on ${days} of the last 14 days and finished ${lv} level${lv===1?'':'s'}. ${He} knows ${hwK.length} heart word${hwK.length===1?'':'s'}${hwL.length?` and is learning ${hwL.length} more`:''}, and has mastered ${mast} tricky word${mast===1?'':'s'}.`;
+ if(total<10)return {html:`<p class="lsum">${esc(summary)}</p><p class="pnote">Not enough reading yet to say much. This report fills in as ${he} plays.</p>`,text:summary+' Not enough reading yet to say much.'};
+ const html=`<p class="lsum">${esc(summary)}</p>${lvlNote.map(t=>`<p class="pnote">${esc(t)}</p>`).join('')}
+  <h5>👍 Going well</h5>${good.length?`<ul class="lgood">${good.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:`<p class="pnote">Nothing stands out yet. Keep playing!</p>`}
+  <h5>🎯 To work on</h5>${work.length?`<ul class="lwork">${work.map(([a,t])=>`<li><b>${esc(a)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:`<p class="pnote">Nothing stands out. ${He} is doing well across the board.</p>`}`;
+ const text=`${name}'s reading report\n${summary}\n${lvlNote.join('\n')}\n\nGoing well:\n${good.map(g=>'- '+g).join('\n')||'- Nothing stands out yet'}\n\nTo work on:\n${work.map(([a,t])=>'- '+a+'. '+t).join('\n')||'- Nothing stands out'}`;
+ return {html,text}}
 }
 </script>
