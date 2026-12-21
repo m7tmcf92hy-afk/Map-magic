@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>The Magic Map</title>
 <meta name="claude:search" content="A storybook learning game for young children with a who's-playing screen, a Dino World where dinosaurs hatch, evolve and get scary horns, spikes and teeth, a choose-your-world screen (Ancient Egypt with Cleopatra, Empress Sissi's Austria, more coming) and a Dino World coming soon. A friendly Cleopatra greets the player beside pyramids and the Nile, then picture-book story levels (a lost cat, secrets inside a pyramid, sailing the Nile past a crocodile, a golden tomb) each opening with a phonics sound lesson (ck, ch, sh, igh) whose words are highlighted in the story, with read-and-find picture puzzles, a treasure games corner of endless practice rounds that earn coins, fish adding and taking-away sums, a pyramid counting-down game and a letter-tile spelling game opens from a level map along the Nile, plus a dress-up room where the princess tries on crowns, dresses, jewellery, shoes and wings bought with coins or won as prizes, and design studios for painting her own dress and building her own jewelled tiara, where longer words can be tapped to hear it read aloud and pages earn gold coins. Like a kids' reading app or interactive early-reader e-book.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -614,6 +613,10 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
 .nmp svg{width:100%;height:auto}
 .rpics .nmp{width:min(22%,210px)!important;padding:6px}
 @media (max-width:600px){.rpics .nmp{width:calc(50% - 10px)!important}}
+#phgo{font-size:40px!important;animation:nudge 1.4s ease-in-out 1.2s infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+#bbBtn.spin{animation:bbspin .9s ease-in-out!important}
+@keyframes bbspin{0%{transform:rotate(0) scale(1)}40%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
 </style>
 
 <!-- shared drawings -->
@@ -1657,8 +1660,8 @@ function phonGame(pg){
  const LL=LVL(),P=LL.phon,mark=w=>esc(w).replace(new RegExp(P.pat,'i'),m=>`<span class="ph">${m}</span>`);
  pg.innerHTML=`<div class="ad"><p class="prompt">${GN()}'s sound lesson</p><div class="phbig">${P.pat}</div><p class="phrule">${P.rule}</p>
   <div class="phwords">${P.words.map(w=>`<button class="phw" type="button" data-w="${w}">${mark(w)}</button>`).join('')}</div>
-  <div class="pbtns"><button class="hear ic" id="phs" type="button" aria-label="Hear the sound">🔊</button><button class="big ic" id="phgo" type="button" aria-label="Try it">▶</button></div></div>`;
- $('tip').textContent=`Today's sound is ${P.pat}! Tap each word to hear it, then tap Try it.`;
+  <div class="pbtns"><button class="hear ic" id="phs" type="button" aria-label="Hear the sound">🔊</button><button class="big ic" id="phgo" type="button" aria-label="Next">➜</button></div></div>`;
+ $('tip').textContent=`Today's sound is ${P.pat}! Tap each word to hear it, then tap the arrow.`;
  $('phs').onclick=()=>say(P.sound,.8);
  later(()=>say(P.rule,.9,false,true),300);
  pg.querySelectorAll('.phw').forEach(b=>b.onclick=()=>{say(b.dataset.w,.75);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
@@ -1854,18 +1857,18 @@ function vary(P){if(cur==='p')return P;if(!RON()&&!P.some(p=>p.game==='read')){c
 // Bobbin: a cheeky cotton reel who chatters in the dress-up room and design studio
 (function(){
  const LINES=['Ooh! Are you sure about that one?','Have you tried pink? Everything is better in pink!','I could help! Actually, I can\'t. I\'m a cotton reel.','That is very sparkly. Maybe TOO sparkly? Just kidding!','Wings AND a crown? So fancy!','Hello again! Did you miss me?','Is it my turn to dress up yet?','Can I try on the shoes? No? Okay...','Ooh, do a twirl! Twirl!','I\'m just going to sit here and watch. Quietly. Very quietly.','Hmm, I would have picked the other one. But you\'re the boss!','Psst! Purple goes with everything. Trust me, I\'m a cotton reel.','Achoo! Sorry. Too much glitter.','You look amazing! I look... like a cotton reel.'];
+ const TICKLE=['Hee hee! That tickles!','Wheee! Spin me again!','Boing! I\'m a bouncy bobbin!','You found me! Now I\'ll find YOU a ribbon!','Ooh, do it again!','I\'m dizzy! Which way is the wardrobe?'];
  const BYE=['Fine! I\'ll be quiet... for now!','Okay, okay! Bye! I\'ll be back!','Hmph! I was only trying to help!'];
- let acts=0,next=3,hideT=0,quietUntil=0,last=-1,idleT=0,gone=false;try{gone=sessionStorage.getItem('lw.nobob')==='1'}catch(e){}
+ let acts=0,next=2,hideT=0,quietUntil=0,last=-1,idleT=0,gone=false;try{sessionStorage.removeItem('lw.nobob')}catch(e){}
  const box=()=>document.getElementById('bobbin');
  const active=()=>typeof who!=='undefined'&&who==='livia'&&(!$('room').hidden||!$('studio').hidden);
- const pop=(txt)=>{if(gone||!active()||Date.now()<quietUntil)return;let i;do{i=Math.floor(Math.random()*LINES.length)}while(i===last&&LINES.length>1);last=i;const t=txt||LINES[i];$('bbSay').textContent=t;box().classList.add('up');try{say(t,.95,false,true)}catch(e){}clearTimeout(hideT);hideT=setTimeout(()=>box().classList.remove('up'),4000)};
- const arm=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(active())pop()},15000)};
+ const pop=(txt)=>{if(gone&&Date.now()<quietUntil)return;gone=false;if(!active()||Date.now()<quietUntil)return;let i;do{i=Math.floor(Math.random()*LINES.length)}while(i===last&&LINES.length>1);last=i;const t=txt||LINES[i];$('bbSay').textContent=t;box().classList.add('up');try{say(t,.95,false,true)}catch(e){}clearTimeout(hideT);hideT=setTimeout(()=>box().classList.remove('up'),6000)};
+ const arm=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(active())pop()},9000)};
  document.addEventListener('click',e=>{
   if(!active()){box()&&box().classList.remove('up');return}
-  if(e.target.closest('#bbX')){gone=true;try{sessionStorage.setItem('lw.nobob','1')}catch(err){}try{speechSynthesis.cancel()}catch(err){}clearTimeout(hideT);clearTimeout(idleT);box().classList.remove('up');return}
-  if(box().classList.contains('up')&&!e.target.closest('#bobbin')){box().classList.remove('up');try{speechSynthesis.cancel()}catch(err){}quietUntil=Date.now()+20000}
-  if(e.target.closest('#bobbin')){const t=BYE[Math.floor(Math.random()*BYE.length)];$('bbSay').textContent=t;try{say(t,.95)}catch(err){}quietUntil=Date.now()+40000;clearTimeout(hideT);hideT=setTimeout(()=>box().classList.remove('up'),2200);return}
-  if(e.target.closest('#room,#studio')){acts++;if(acts>=next){acts=0;next=3+Math.floor(Math.random()*3);setTimeout(()=>pop(),700)}arm()}
+  if(e.target.closest('#bbX')){gone=true;quietUntil=Date.now()+120000;try{speechSynthesis.cancel()}catch(err){}clearTimeout(hideT);clearTimeout(idleT);box().classList.remove('up');return}
+  if(e.target.closest('#bobbin')){const t=TICKLE[Math.floor(Math.random()*TICKLE.length)];$('bbSay').textContent=t;try{say(t,.95)}catch(err){}const bt=$('bbBtn');if(bt){bt.classList.remove('spin');void bt.offsetWidth;bt.classList.add('spin')}clearTimeout(hideT);hideT=setTimeout(()=>box().classList.remove('up'),5000);return}
+  if(e.target.closest('#room,#studio')){acts++;if(acts>=next&&!box().classList.contains('up')){acts=0;next=2+Math.floor(Math.random()*2);setTimeout(()=>pop(),700)}arm()}
  },true);
  setInterval(()=>{if(!active()&&box())box().classList.remove('up')},800);
 })();
@@ -4755,5 +4758,3 @@ $('toReview').onclick=()=>{chime([784,988]);startReview()};
 $('toStick').onclick=openStickers;
 }
 </script>
-
-</body></html>
