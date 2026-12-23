@@ -69,8 +69,20 @@ body[data-world=animal] .bar{background:#3a2410}
 body[data-world=animal] .stone,body[data-world=animal] .slot.f{background:linear-gradient(#f8e6c0,#e8a84a);box-shadow:inset 0 -6px 0 #b8741a,0 6px 0 #8a5410;color:#3a2410}
 body[data-world=animal] .art,body[data-world=animal] .pic{border-color:#e8a84a;box-shadow:0 8px 0 #b8741a}
 body[data-world=animal] .grp{background:#f3ead6;border-color:#c9a872}
-.wc.an{background:linear-gradient(#fdf2dc,#e8a84a);border-color:#b8741a}
-.pyr.box-banana{background:linear-gradient(#cfeec0 0 55%,#a8c878 55%);border-color:#6fbf5a}
+.wc.an{background:linear-gradient(#fdf2dc,#e8a84a);border-color:#b8741a}.wc.bx{background:linear-gradient(#fff0d8,#e86a3a);border-color:#a8301a}
+.btl{grid-column:1/-1;display:grid;gap:clamp(6px,1.4vh,14px);justify-items:center;width:100%;max-width:900px;margin:auto}
+.bteams{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.bt{display:flex;gap:6px}.bchip{position:relative;width:clamp(44px,7vw,70px);height:clamp(34px,5vw,50px);background:#fff;border-radius:10px;border:3px solid #e8d8b8;display:grid;place-items:center}
+.bchip svg{width:100%;height:100%}.bchip.cur{border-color:#ffb020;box-shadow:0 0 0 3px #ffe08a}.bchip.out{opacity:.45;filter:grayscale(1)}.bchip i{position:absolute;inset:0;display:grid;place-items:center;color:#d0302a;font:900 30px Nunito,sans-serif;font-style:normal}
+.bvs{font:900 clamp(14px,2vw,20px) Nunito,sans-serif;color:#7a2a0a;text-align:center}.bvs span{color:#e05a1a;padding:0 4px}
+.bstage{width:auto;max-width:100%;height:min(34vh,330px);border-radius:18px;border:5px solid #c86a2a;background:#f0d29a;box-shadow:0 6px 0 #a8501a}
+.bq{display:grid;gap:clamp(6px,1.2vh,12px);justify-items:center;min-height:120px}.bvis{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;max-width:520px}.bdot{width:clamp(22px,3.4vw,34px);height:clamp(22px,3.4vw,34px)}.bsign{font:900 30px Nunito,sans-serif;color:#7a2a0a;padding:0 8px}
+.bclaw{font-size:clamp(22px,3.6vw,34px)}.beq{font:900 clamp(22px,3.4vw,34px) Nunito,sans-serif;color:#4a2a10;display:flex;align-items:center;gap:10px}.bans{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.stone.bword{min-width:110px;font-size:30px}
+.bwin{display:flex;align-items:center;gap:14px;font:900 clamp(22px,3.6vw,36px) Nunito,sans-serif;color:#a8501a}.bwin img{height:90px}
+.bshake{animation:bshk .45s}@keyframes bshk{0%,100%{translate:0}20%{translate:12px}40%{translate:-12px}60%{translate:8px}80%{translate:-6px}}
+.bfx.bpop{animation:bpop .5s ease-out}@keyframes bpop{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:1}}
+.wc.ic{background:linear-gradient(#f4faff,#9cc8ec);border-color:#4a7aa8}
+.pyr.box-banana{background:linear-gradient(#cfeec0 0 55%,#a8c878 55%);border-color:#6fbf5a}.pyr.pinbox.box-snow{background:linear-gradient(#e8f4ff 0 55%,#c4dcf2 55%)!important;border-color:#7aa8d0!important}
 
 body[data-world=greece] .mc{background:linear-gradient(135deg,#8fc4ea,#3a78b8);border-color:#8fc4ea;box-shadow:0 5px 0 #1f4f8a}
 body[data-world=greece] .frieze{background:repeating-linear-gradient(90deg,#8fc4ea 0 22px,#fff 22px 30px,#ffcf4a 30px 40px,#fff 40px 48px)}
@@ -682,7 +694,7 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
 
   <symbol id="turtS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_86c7581e6e.webp" x="2.0" y="75.6" width="196.0" height="94.4"/></symbol>
   <symbol id="chamS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_b16349808e.webp" x="2.0" y="28.3" width="196.0" height="141.7"/></symbol>
-  <symbol id="gorS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_fe2764312b.webp" x="21.4" y="3.4" width="157.1" height="166.6"/></symbol>
+  <symbol id="gorS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_fe2764312b.webp" x="21.4" y="3.4" width="157.1" height="166.6"/></symbol><symbol id="mamS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_8f9e20651c.webp" x="8.0" y="47.2" width="184.0" height="122.8"/></symbol><symbol id="refS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_7e17de6d62.webp" x="8.0" y="47.3" width="184.0" height="122.7"/></symbol><symbol id="calfS" viewBox="40 20 280 190" style="overflow:visible"><image href="mm_90c9be8ad2.webp" x="65.0" y="55.2" width="230.0" height="154.8"/></symbol>
   <symbol id="boltS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_186c0cd202.webp" x="42.1" y="3.4" width="115.9" height="166.6"/></symbol>
   <symbol id="bramS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_374f9e66c7.webp" x="36.8" y="3.4" width="126.5" height="166.6"/></symbol>
   <symbol id="dinoS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_642e939106.webp" x="2.0" y="87.6" width="196.0" height="82.4"/></symbol>
@@ -925,7 +937,7 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
 
 <script>
 {
-const PROPIMG={"prop_boat":{"u":"mm_14eaa79c8e.webp","r":1.035},"prop_bowl":{"u":"mm_a21573c852.webp","r":0.727},"prop_broom":{"u":"mm_dd50e4ad1b.webp","r":0.96},"prop_catstatue":{"u":"mm_47ea0a92bc.webp","r":1.852},"prop_cauldron":{"u":"mm_0b460112b1.webp","r":1.047},"prop_chest_egypt":{"u":"mm_95ec1e156c.webp","r":0.769},"prop_chest_wings":{"u":"mm_586d756aee.webp","r":0.683},"prop_clam":{"u":"mm_45611e6f96.webp","r":1.027},"prop_coral":{"u":"mm_b8905427a3.webp","r":0.974},"prop_crystaldoor":{"u":"mm_8df1fa73cd.webp","r":0.836},"prop_crystalpillar":{"u":"mm_d041a81b5b.webp","r":1.847},"prop_diamond":{"u":"mm_6ed8467fb0.webp","r":0.756},"prop_fishingrod":{"u":"mm_c852e8ee9a.webp","r":1.395},"prop_giftbox":{"u":"mm_649d9c9c13.webp","r":1.073},"prop_goblet":{"u":"mm_f62ae1861c.webp","r":1.533},"prop_goldcoin":{"u":"mm_b47b7e36d8.webp","r":1.113},"prop_goldvase":{"u":"mm_666d838b74.webp","r":1.951},"prop_icepedestal":{"u":"mm_e867b4d8da.webp","r":0.972},"prop_letter":{"u":"mm_a39b08302a.webp","r":0.804},"prop_mask":{"u":"mm_1981c15732.webp","r":1.336},"prop_minecart":{"u":"mm_b4ad35c248.webp","r":0.858},"prop_mirror":{"u":"mm_2323d080dc.webp","r":1.143},"prop_nilemap":{"u":"mm_53c7d71f71.webp","r":1.058},"prop_orb":{"u":"mm_f0425a3f3d.webp","r":1.058},"prop_raft":{"u":"mm_1fbde5f0a9.webp","r":0.869},"prop_ring":{"u":"mm_6d81c2768c.webp","r":0.833},"prop_sarcophagus":{"u":"mm_43399547dc.webp","r":2.567},"prop_shellhorn":{"u":"mm_fdc158f48d.webp","r":0.883},"prop_spookycastle":{"u":"mm_ad57e19b7a.webp","r":1.002},"prop_spookytree":{"u":"mm_6dc9679a38.webp","r":1.021},"prop_stone":{"u":"mm_1fcd721161.webp","r":1.229},"prop_sundoor":{"u":"mm_452f491df0.webp","r":1.406},"prop_swanboat":{"u":"mm_8fd6c9f778.webp","r":0.833},"prop_teacup":{"u":"mm_a3c5baa1ee.webp","r":0.934},"prop_tent":{"u":"mm_27750459ab.webp","r":0.81},"prop_tombdoor":{"u":"mm_c280f64fa4.webp","r":0.902},"prop_vase":{"u":"mm_c8d600c824.webp","r":1.588},"prop_berries":{"u":"mm_c0b5511078.webp","r":0.912},"prop_building":{"u":"mm_ff4e10cbbf.webp","r":1.818},"prop_bus":{"u":"mm_7d43fe10df.webp","r":0.329},"prop_car":{"u":"mm_e4b32a4f5d.webp","r":0.479},"prop_chest_closed":{"u":"mm_f952b1c783.webp","r":0.729},"prop_chest_open":{"u":"mm_6f1f57d167.webp","r":0.76},"prop_egg_hatch":{"u":"mm_c7f9b05275.webp","r":1.028},"prop_egg_nest":{"u":"mm_d2537d02fa.webp","r":1.028},"prop_eggshells":{"u":"mm_fedff25bdd.webp","r":0.652},"prop_football":{"u":"mm_767795bd6f.webp","r":1.026},"prop_goldegg":{"u":"mm_77029f2557.webp","r":1.364},"prop_lightning":{"u":"mm_8927529776.webp","r":1.579},"prop_log":{"u":"mm_38e2fe3e51.webp","r":0.3},"prop_mud":{"u":"mm_fd21ff98fe.webp","r":0.477},"prop_paintpots":{"u":"mm_e64cbf9ff0.webp","r":0.908},"prop_plane":{"u":"mm_2e9ec995cd.webp","r":0.315},"prop_robotcrate":{"u":"mm_fb40dd13a4.webp","r":0.952},"prop_rock":{"u":"mm_5d3603ec42.webp","r":0.669},"prop_rocket":{"u":"mm_b1e281e5c9.webp","r":1.524},"prop_rocket_fly":{"u":"mm_79b3a602c0.webp","r":2.365},"prop_satellite":{"u":"mm_6e71a2d35e.webp","r":0.458},"prop_station":{"u":"mm_d60aba5d78.webp","r":0.385},"prop_sword":{"u":"mm_dc378a21b6.webp","r":2.202},"prop_table":{"u":"mm_7e1fe90321.webp","r":0.656},"prop_tower":{"u":"mm_25c1930107.webp","r":2.051},"prop_vent":{"u":"mm_c11a6832f2.webp","r":1.468},"prop_waterhole":{"u":"mm_3dec6f53d3.webp","r":0.631},"rprop_ring":{"u":"mm_7360eecc8d.webp","r":0.863},"rprop_tent":{"u":"mm_9d7aee3def.webp","r":0.667},"prop_chair":{"u":"mm_c97f02c26d.webp","r":1.341},"prop_jump":{"u":"mm_982e992b4d.webp","r":0.683},"prop_teatower":{"u":"mm_e570305412.webp","r":1.509},"prop_picnic":{"u":"mm_f74625eaa3.webp","r":0.667},"prop_pumpkin":{"u":"mm_9fe4fac9ea.webp","r":0.925},"prop_jackolantern":{"u":"mm_f5d3b7e0f9.webp","r":0.915},"prop_crows":{"u":"mm_a66dbbf441.webp","r":0.915},"prop_teatable":{"u":"mm_881ac7b023.webp","r":0.5},"prop_ball":{"u":"mm_e1428d1690.webp","r":0.992},"prop_seesaw":{"u":"mm_8706eb0faa.webp","r":0.496}};
+const PROPIMG={"prop_boat":{"u":"mm_14eaa79c8e.webp","r":1.035},"prop_bowl":{"u":"mm_a21573c852.webp","r":0.727},"prop_broom":{"u":"mm_dd50e4ad1b.webp","r":0.96},"prop_catstatue":{"u":"mm_47ea0a92bc.webp","r":1.852},"prop_cauldron":{"u":"mm_0b460112b1.webp","r":1.047},"prop_chest_egypt":{"u":"mm_95ec1e156c.webp","r":0.769},"prop_chest_wings":{"u":"mm_586d756aee.webp","r":0.683},"prop_clam":{"u":"mm_45611e6f96.webp","r":1.027},"prop_coral":{"u":"mm_b8905427a3.webp","r":0.974},"prop_crystaldoor":{"u":"mm_8df1fa73cd.webp","r":0.836},"prop_crystalpillar":{"u":"mm_d041a81b5b.webp","r":1.847},"prop_diamond":{"u":"mm_6ed8467fb0.webp","r":0.756},"prop_fishingrod":{"u":"mm_c852e8ee9a.webp","r":1.395},"prop_giftbox":{"u":"mm_649d9c9c13.webp","r":1.073},"prop_goblet":{"u":"mm_f62ae1861c.webp","r":1.533},"prop_goldcoin":{"u":"mm_b47b7e36d8.webp","r":1.113},"prop_goldvase":{"u":"mm_666d838b74.webp","r":1.951},"prop_icepedestal":{"u":"mm_e867b4d8da.webp","r":0.972},"prop_letter":{"u":"mm_a39b08302a.webp","r":0.804},"prop_mask":{"u":"mm_1981c15732.webp","r":1.336},"prop_minecart":{"u":"mm_b4ad35c248.webp","r":0.858},"prop_mirror":{"u":"mm_2323d080dc.webp","r":1.143},"prop_nilemap":{"u":"mm_53c7d71f71.webp","r":1.058},"prop_orb":{"u":"mm_f0425a3f3d.webp","r":1.058},"prop_raft":{"u":"mm_1fbde5f0a9.webp","r":0.869},"prop_ring":{"u":"mm_6d81c2768c.webp","r":0.833},"prop_sarcophagus":{"u":"mm_43399547dc.webp","r":2.567},"prop_shellhorn":{"u":"mm_fdc158f48d.webp","r":0.883},"prop_spookycastle":{"u":"mm_ad57e19b7a.webp","r":1.002},"prop_spookytree":{"u":"mm_6dc9679a38.webp","r":1.021},"prop_stone":{"u":"mm_1fcd721161.webp","r":1.229},"prop_sundoor":{"u":"mm_452f491df0.webp","r":1.406},"prop_swanboat":{"u":"mm_8fd6c9f778.webp","r":0.833},"prop_teacup":{"u":"mm_a3c5baa1ee.webp","r":0.934},"prop_tent":{"u":"mm_27750459ab.webp","r":0.81},"prop_tombdoor":{"u":"mm_c280f64fa4.webp","r":0.902},"prop_vase":{"u":"mm_c8d600c824.webp","r":1.588},"prop_berries":{"u":"mm_c0b5511078.webp","r":0.912},"prop_building":{"u":"mm_ff4e10cbbf.webp","r":1.818},"prop_bus":{"u":"mm_7d43fe10df.webp","r":0.329},"prop_car":{"u":"mm_e4b32a4f5d.webp","r":0.479},"prop_chest_closed":{"u":"mm_f952b1c783.webp","r":0.729},"prop_chest_open":{"u":"mm_6f1f57d167.webp","r":0.76},"prop_egg_hatch":{"u":"mm_c7f9b05275.webp","r":1.028},"prop_egg_nest":{"u":"mm_d2537d02fa.webp","r":1.028},"prop_eggshells":{"u":"mm_fedff25bdd.webp","r":0.652},"prop_football":{"u":"mm_767795bd6f.webp","r":1.026},"prop_goldegg":{"u":"mm_77029f2557.webp","r":1.364},"prop_lightning":{"u":"mm_8927529776.webp","r":1.579},"prop_log":{"u":"mm_38e2fe3e51.webp","r":0.3},"prop_mud":{"u":"mm_fd21ff98fe.webp","r":0.477},"prop_paintpots":{"u":"mm_e64cbf9ff0.webp","r":0.908},"prop_plane":{"u":"mm_2e9ec995cd.webp","r":0.315},"prop_robotcrate":{"u":"mm_fb40dd13a4.webp","r":0.952},"prop_rock":{"u":"mm_5d3603ec42.webp","r":0.669},"prop_rocket":{"u":"mm_b1e281e5c9.webp","r":1.524},"prop_rocket_fly":{"u":"mm_79b3a602c0.webp","r":2.365},"prop_satellite":{"u":"mm_6e71a2d35e.webp","r":0.458},"prop_station":{"u":"mm_d60aba5d78.webp","r":0.385},"prop_sword":{"u":"mm_dc378a21b6.webp","r":2.202},"prop_table":{"u":"mm_7e1fe90321.webp","r":0.656},"prop_tower":{"u":"mm_25c1930107.webp","r":2.051},"prop_vent":{"u":"mm_c11a6832f2.webp","r":1.468},"prop_waterhole":{"u":"mm_3dec6f53d3.webp","r":0.631},"rprop_ring":{"u":"mm_7360eecc8d.webp","r":0.863},"rprop_tent":{"u":"mm_9d7aee3def.webp","r":0.667},"prop_chair":{"u":"mm_c97f02c26d.webp","r":1.341},"prop_jump":{"u":"mm_982e992b4d.webp","r":0.683},"prop_teatower":{"u":"mm_e570305412.webp","r":1.509},"prop_picnic":{"u":"mm_f74625eaa3.webp","r":0.667},"prop_pumpkin":{"u":"mm_9fe4fac9ea.webp","r":0.925},"prop_jackolantern":{"u":"mm_f5d3b7e0f9.webp","r":0.915},"prop_crows":{"u":"mm_a66dbbf441.webp","r":0.915},"prop_teatable":{"u":"mm_881ac7b023.webp","r":0.5},"prop_ball":{"u":"mm_e1428d1690.webp","r":0.992},"prop_seesaw":{"u":"mm_8706eb0faa.webp","r":0.496},"prop_campfire":{"u":"mm_2a7c9bf98c.webp","r":0.9708},"prop_footprints":{"u":"mm_e2cee95b54.webp","r":0.6687},"prop_fossilskull":{"u":"mm_f49afa1119.webp","r":0.6667},"prop_gumleaves":{"u":"mm_93a61c63b8.webp","r":0.6604},"prop_haypile":{"u":"mm_d3b1814547.webp","r":0.5},"prop_iceblock":{"u":"mm_b8784281ed.webp","r":0.9563},"prop_mammothtusk":{"u":"mm_073c689095.webp","r":0.4896},"prop_snowball":{"u":"mm_2f386cd9a5.webp","r":0.675},"prop_snowtree":{"u":"mm_eda9ba222e.webp","r":1.0934},"prop_tarpool":{"u":"mm_1cf84dc0a3.webp","r":0.6813},"prop_trophy_bronze":{"u":"mm_b514adf895.webp","r":0.9625},"prop_trophy_silver":{"u":"mm_5bd41c3b38.webp","r":0.9271},"prop_trophy_gold":{"u":"mm_e2bac752f6.webp","r":1.1241},"prop_medal_gold":{"u":"mm_03a75ed7bf.webp","r":1.0934},"prop_champion_belt":{"u":"mm_c33808129e.webp","r":0.3354}};
 const PROP=(n,x,y,w,ex='')=>{const I=PROPIMG[n]||PARTIMG[n];return I?`<image href="${I.u}" x="${x}" y="${y}" width="${w}" height="${(w*I.r).toFixed(1)}"${ex}/>`:''};
 const DRESSIMG={"elfpendant":{"u":"mm_241fc7de8e.webp","r":1.157},"firenecklace":{"u":"mm_20e2ce8a92.webp","r":1.12},"goldmedal":{"u":"mm_887851c0ae.webp","r":1.199},"pearlnecklace":{"u":"mm_fdb03ce509.webp","r":0.947},"scarab":{"u":"mm_bda69e5d7a.webp","r":1.203},"bracelets":{"u":"mm_3dbd2ebe49.webp","r":0.416},"collar":{"u":"mm_e481535e2d.webp","r":0.657},"crystaltiara":{"u":"mm_697cab9ff2.webp","r":0.5},"olivecrown":{"u":"mm_41bd3fc98c.webp","r":0.419},"shellcrown":{"u":"mm_56c38f50ec.webp","r":0.476},"batwings":{"u":"mm_eccdaf4ab9.webp","r":0.371},"crystalwings":{"u":"mm_f7ce80d423.webp","r":0.657},"elfwings":{"u":"mm_bdc1d9aba0.webp","r":0.502},"pegwings":{"u":"mm_adf62574f4.webp","r":0.495},"petcrown":{"u":"mm_54bd491f25.webp","r":0.643},"boots":{"u":"mm_a183405ebd.webp","r":1.281},"goldsandals":{"u":"mm_d95a2aa233.webp","r":0.827},"sandals":{"u":"mm_e32f7e05fb.webp","r":0.774},"shellsandals":{"u":"mm_bc6a854374.webp","r":0.796},"slippers":{"u":"mm_7e41cf1444.webp","r":0.812},"cape":{"u":"mm_2ef0ab8161.webp","r":0.681},"crystalslippers":{"u":"mm_38ca0d3b15.webp","r":0.837},"elfslippers":{"u":"mm_3a05ac5309.webp","r":0.776},"wings":{"u":"mm_a6cf81cd09.webp","r":0.507},"witchboots":{"u":"mm_a60c118092.webp","r":0.709},"band":{"u":"mm_7c198768c8.webp","r":0.157},"moon":{"u":"mm_0ef12c6abf.webp","r":0.5},"stars":{"u":"mm_c12b19d24f.webp","r":0.388},"tiara":{"u":"mm_74722e967a.webp","r":0.7},"witchhat":{"u":"mm_9fc0e6f9fd.webp","r":0.75}};
 const PARTIMG={"part_armour":{"u":"mm_6bc8faa562.webp","r":0.493},"part_arms":{"u":"mm_e96712563f.webp","r":0.659},"part_clubtail":{"u":"mm_84bf382e0d.webp","r":0.657},"part_crown":{"u":"mm_0cab79daeb.webp","r":0.68},"part_dragonwings":{"u":"mm_fcc3d6a1d5.webp","r":0.461},"part_eyes":{"u":"mm_f666f2f92f.webp","r":0.32},"part_featherwings":{"u":"mm_825d0eb8f6.webp","r":0.511},"part_fin":{"u":"mm_101a7a85fe.webp","r":0.682},"part_headspikes":{"u":"mm_43b6aea39d.webp","r":0.5},"part_horns":{"u":"mm_6b1e380a91.webp","r":0.657},"part_legs":{"u":"mm_9cd8416a3e.webp","r":0.784},"part_plates":{"u":"mm_ac737da563.webp","r":0.332},"part_rhinohorn":{"u":"mm_f2ee32a06e.webp","r":0.911},"part_ridge":{"u":"mm_a72f5501b9.webp","r":0.209},"part_tusks":{"u":"mm_a5d969a2d6.webp","r":0.498},"part_whiptail":{"u":"mm_d681a1b333.webp","r":0.218},"acc_bird":{"u":"mm_d0d5f3401c.webp","r":0.72},"acc_bouquet":{"u":"mm_4be428ea87.webp","r":1.183},"acc_butterflywings":{"u":"mm_70ef53e096.webp","r":0.666},"acc_cape":{"u":"mm_7c1e73c06f.webp","r":1.043},"acc_fairywings":{"u":"mm_54ed95f708.webp","r":0.664},"acc_flowercrown":{"u":"mm_67ef3fbe3d.webp","r":0.318},"acc_handbag":{"u":"mm_e156fb9ac6.webp","r":0.927},"acc_necklace":{"u":"mm_e58090458d.webp","r":0.977},"acc_tiara_crystal":{"u":"mm_96eeda8f08.webp","r":0.493},"acc_tiara_gold":{"u":"mm_e16a1c3fd1.webp","r":0.327},"acc_unicornhorn":{"u":"mm_226b540877.webp","r":1.167},"acc_wand":{"u":"mm_985d5eede4.webp","r":2.222},"part_rexhead":{"u":"mm_327564c177.webp","r":0.907},"part_triceratopshead":{"u":"mm_31a85c4602.webp","r":0.89},"part_sharkhead":{"u":"mm_4b1d02e0a0.webp","r":0.652},"part_lionhead":{"u":"mm_10f9ae159e.webp","r":0.968},"part_eaglehead":{"u":"mm_12d24337bd.webp","r":0.925},"part_dragonhead":{"u":"mm_6d6bc0f621.webp","r":0.672},"part_dinobody":{"u":"mm_a96238090b.webp","r":0.5},"part_longneck":{"u":"mm_4ef794e19f.webp","r":1.521},"part_snakebody":{"u":"mm_c1100be21b.webp","r":0.33},"part_shell":{"u":"mm_89cf50e531.webp","r":0.49},"part_bigleg":{"u":"mm_541920173c.webp","r":1.07},"part_pawleg":{"u":"mm_640bab0fb0.webp","r":0.68},"part_tentacles":{"u":"mm_c5bbd07f76.webp","r":0.672},"part_flippers":{"u":"mm_3a201a2e04.webp","r":0.675},"part_bigclaw":{"u":"mm_1f3631b491.webp","r":0.67},"part_dinotail":{"u":"mm_71e56c8f0f.webp","r":0.333},"part_fishtail":{"u":"mm_94e90ff7f5.webp","r":0.667},"part_scorpiontail":{"u":"mm_c7c92de978.webp","r":0.677},"part_fluffytail":{"u":"mm_6069438943.webp","r":0.495},"part_frill":{"u":"mm_9c9932bcf9.webp","r":0.917},"part_antlers":{"u":"mm_7d5cda0635.webp","r":0.507},"part_trunk":{"u":"mm_179a8db132.webp","r":0.492},"part_sail":{"u":"mm_f68dad13c2.webp","r":0.49},"part_teeth":{"u":"mm_5d92de6765.webp","r":0.915},"part_ankylobody":{"u":"mm_cc864d4491%202.webp","r":0.495},"part_bearbody":{"u":"mm_9c53163c2b%202.webp","r":0.673},"part_beetlebody":{"u":"mm_8373992979%202.webp","r":0.523},"part_birdbody":{"u":"mm_49238f810d%202.webp","r":0.682},"part_crocbody":{"u":"mm_75c4ed7e48%202.webp","r":0.5},"part_dragonbody":{"u":"mm_2bbd05c588%202.webp","r":0.673},"part_gorillabody":{"u":"mm_25375a4c15%202.webp","r":1.212},"part_lionbody":{"u":"mm_095ec51db8%202.webp","r":0.664},"part_raptorbody":{"u":"mm_0ff60532ba%202.webp","r":0.675},"part_rexbody":{"u":"mm_66cbb7faea%202.webp","r":0.67},"part_robotbody":{"u":"mm_644196d72a%202.webp","r":0.855},"part_sauropodbody":{"u":"mm_05211c6a78%202.webp","r":0.668},"part_sharkbody":{"u":"mm_3c50201225%202.webp","r":0.507},"part_spiderbody":{"u":"mm_b3ba81a63b%202.webp","r":0.673},"part_stegobody":{"u":"mm_51c6f648a9%202.webp","r":0.675},"part_triceratopsbody":{"u":"mm_5cf480661f%202.webp","r":0.661}};
@@ -1064,7 +1076,7 @@ $('go').addEventListener('click',e=>{
 const TIARA='<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 64 L18 24 L36 44 L60 8 L84 44 L102 24 L110 64Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4" stroke-linejoin="round"/><rect x="8" y="60" width="104" height="14" rx="7" fill="#e89a1c"/><path d="M60 30 Q50 42 60 54 Q70 42 60 30Z" fill="#f06292"/><path d="M60 54 Q46 50 44 38 Q56 42 60 54Z M60 54 Q74 50 76 38 Q64 42 60 54Z" fill="#f48fb1"/><circle cx="18" cy="24" r="5" fill="#2ec4b6"/><circle cx="102" cy="24" r="5" fill="#2ec4b6"/><circle cx="60" cy="8" r="5" fill="#2ec4b6"/><circle cx="34" cy="67" r="3" fill="#fff3a0"/><circle cx="60" cy="67" r="3" fill="#fff3a0"/><circle cx="86" cy="67" r="3" fill="#fff3a0"/></svg>';
 // story
 const tricky=new Set(['cleopatra','egypt','palace','livia','nile','find','they','yes']);
-const BGIMG={"monkey_treetops":"mm_2c6446a0cd.webp","shadow_fort_inside":"mm_62188f23d5.webp","egypt_night": "mm_dbcedbd410.webp", "egypt_palace": "mm_24df318dc7.webp", "greece_sky_sea": "mm_b8bce95fcf.webp", "sissi_bedroom": "mm_13e9fc4cb0.webp", "sissi_night": "mm_0d74d555a6.webp", "sissi_portrait": "mm_d8a520fd0e.webp", "sissi_rain": "mm_4b6106083a.webp", "sissi_stable": "mm_3e00a6cc6b.webp","crystal_cave": "mm_19d1d8c537.webp", "crystal_gold_mine": "mm_5787147a48.webp", "crystal_lake": "mm_9dc8b6b09f.webp", "crystal_palace": "mm_ca3739da89.webp", "egypt_desert": "mm_a7bd5a8b5c.webp", "egypt_nile": "mm_65286a0b70.webp", "egypt_pyramid_inside": "mm_b2d38de391.webp", "egypt_tomb": "mm_29e69da780.webp", "egypt_village": "mm_5682557241.webp", "elven_ball": "mm_d31a5026ef.webp", "elven_forest": "mm_bdf9137efc.webp", "elven_mountains": "mm_df9ded2bb9.webp", "elven_river": "mm_f7ed8d168f.webp", "greece_athens": "mm_a18bebf7cc.webp", "greece_labyrinth": "mm_4c8127249b.webp", "greece_olympus": "mm_3c1dc361b8.webp", "greece_stadium": "mm_d5882e935c.webp", "mermaid_deep": "mm_bd2ccdb699.webp", "mermaid_lagoon": "mm_f1a9113181.webp", "mermaid_palace": "mm_3de28899cc.webp", "mermaid_ship": "mm_2486d0059d.webp", "mermaid_ship_inside": "mm_b383f5e23d.webp", "mermaid_shore": "mm_8b60942141.webp", "sissi_ballroom": "mm_3adf5d1aa1.webp", "sissi_garden": "mm_50ed26bd66.webp", "sissi_summer_castle": "mm_384a4d6311.webp", "sissi_woods": "mm_c05282b9ac.webp", "spooky_castle_hall": "mm_50aa9e6196.webp", "spooky_cottage": "mm_8e51264145.webp", "spooky_pumpkin_patch": "mm_58893d5475.webp", "spooky_tree": "mm_9eac83ce42.webp", "spooky_wood": "mm_07399060b2.webp", "animal_ice": "mm_401de132dd.webp", "animal_jungle": "mm_ef93ad874e.webp", "animal_night": "mm_26276bf334.webp", "animal_savanna": "mm_8e374c9498.webp", "dino_jungle": "mm_4703e2cee5.webp", "dino_swamp": "mm_9beee5dc3a.webp", "dino_tall_trees": "mm_b16d83f245.webp", "dino_valley": "mm_1fda68d7a3.webp", "reptile_desert": "mm_bcf69a88db.webp", "reptile_island": "mm_10e571f262.webp", "reptile_jungle": "mm_caf199767a.webp", "reptile_river": "mm_40fc97b56a.webp", "robo_factory": "mm_8246bafb43.webp", "robo_sky_base": "mm_f95a3c3a21.webp", "robo_space": "mm_fdd7962cfa.webp", "robo_storm": "mm_f81a01d1e4.webp", "sea_abyss": "mm_d18f531a2a.webp", "sea_blue": "mm_22cc3b8dc1.webp", "sea_kelp": "mm_1a3e3fe683.webp", "sea_midnight": "mm_9401c152c1.webp", "sea_reef": "mm_4ef0066cae.webp", "shadow_cave": "mm_f428683af1.webp", "shadow_dragon_cave": "mm_866be4c5f9.webp", "shadow_fort": "mm_3c9d9b235b.webp", "shadow_mountains": "mm_248845400b.webp", "shadow_night_hills": "mm_7bf657a919.webp"};
+const BGIMG={"battle_arena":"mm_6d961e2db6.webp","ice_tundra":"mm_8ce97121f6.webp","ice_glacier":"mm_4ebb79355a.webp","ice_outback":"mm_a515af4aa8.webp","ice_grassland":"mm_77f3d47690.webp","ice_tarpits":"mm_d8712c5eed.webp","ice_cave":"mm_34612cbfa2.webp","monkey_treetops":"mm_2c6446a0cd.webp","shadow_fort_inside":"mm_62188f23d5.webp","egypt_night": "mm_dbcedbd410.webp", "egypt_palace": "mm_24df318dc7.webp", "greece_sky_sea": "mm_b8bce95fcf.webp", "sissi_bedroom": "mm_13e9fc4cb0.webp", "sissi_night": "mm_0d74d555a6.webp", "sissi_portrait": "mm_d8a520fd0e.webp", "sissi_rain": "mm_4b6106083a.webp", "sissi_stable": "mm_3e00a6cc6b.webp","crystal_cave": "mm_19d1d8c537.webp", "crystal_gold_mine": "mm_5787147a48.webp", "crystal_lake": "mm_9dc8b6b09f.webp", "crystal_palace": "mm_ca3739da89.webp", "egypt_desert": "mm_a7bd5a8b5c.webp", "egypt_nile": "mm_65286a0b70.webp", "egypt_pyramid_inside": "mm_b2d38de391.webp", "egypt_tomb": "mm_29e69da780.webp", "egypt_village": "mm_5682557241.webp", "elven_ball": "mm_d31a5026ef.webp", "elven_forest": "mm_bdf9137efc.webp", "elven_mountains": "mm_df9ded2bb9.webp", "elven_river": "mm_f7ed8d168f.webp", "greece_athens": "mm_a18bebf7cc.webp", "greece_labyrinth": "mm_4c8127249b.webp", "greece_olympus": "mm_3c1dc361b8.webp", "greece_stadium": "mm_d5882e935c.webp", "mermaid_deep": "mm_bd2ccdb699.webp", "mermaid_lagoon": "mm_f1a9113181.webp", "mermaid_palace": "mm_3de28899cc.webp", "mermaid_ship": "mm_2486d0059d.webp", "mermaid_ship_inside": "mm_b383f5e23d.webp", "mermaid_shore": "mm_8b60942141.webp", "sissi_ballroom": "mm_3adf5d1aa1.webp", "sissi_garden": "mm_50ed26bd66.webp", "sissi_summer_castle": "mm_384a4d6311.webp", "sissi_woods": "mm_c05282b9ac.webp", "spooky_castle_hall": "mm_50aa9e6196.webp", "spooky_cottage": "mm_8e51264145.webp", "spooky_pumpkin_patch": "mm_58893d5475.webp", "spooky_tree": "mm_9eac83ce42.webp", "spooky_wood": "mm_07399060b2.webp", "animal_ice": "mm_401de132dd.webp", "animal_jungle": "mm_ef93ad874e.webp", "animal_night": "mm_26276bf334.webp", "animal_savanna": "mm_8e374c9498.webp", "dino_jungle": "mm_4703e2cee5.webp", "dino_swamp": "mm_9beee5dc3a.webp", "dino_tall_trees": "mm_b16d83f245.webp", "dino_valley": "mm_1fda68d7a3.webp", "reptile_desert": "mm_bcf69a88db.webp", "reptile_island": "mm_10e571f262.webp", "reptile_jungle": "mm_caf199767a.webp", "reptile_river": "mm_40fc97b56a.webp", "robo_factory": "mm_8246bafb43.webp", "robo_sky_base": "mm_f95a3c3a21.webp", "robo_space": "mm_fdd7962cfa.webp", "robo_storm": "mm_f81a01d1e4.webp", "sea_abyss": "mm_d18f531a2a.webp", "sea_blue": "mm_22cc3b8dc1.webp", "sea_kelp": "mm_1a3e3fe683.webp", "sea_midnight": "mm_9401c152c1.webp", "sea_reef": "mm_4ef0066cae.webp", "shadow_cave": "mm_f428683af1.webp", "shadow_dragon_cave": "mm_866be4c5f9.webp", "shadow_fort": "mm_3c9d9b235b.webp", "shadow_mountains": "mm_248845400b.webp", "shadow_night_hills": "mm_7bf657a919.webp"};
 const bgImg=n=>`<image data-bg="${n}" href="${BGIMG[n]}" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>`;
 const SPOOK=(...a)=>bgImg('spooky_wood');
 const PATCH=(...a)=>bgImg('spooky_pumpkin_patch');
@@ -1402,8 +1414,8 @@ function nameGame(pg){
    });
    return}
   pg.innerHTML=`<div class="ad"><p class="prompt">Which ${CRE()} is this?</p><div class="pic" style="max-width:380px;background:#dff3f9"><svg viewBox="0 0 300 220">${drawDino(sp)}</svg></div>
-   <div class="phwords">${opts.map(o=>`<button class="phw nm" type="button" data-o="${o}">${SPECIES[o].n}</button>`).join('')}</div><div class="adf"><span>${world==='ocean'?'Sea creature':world==='reptile'?'Reptile':world==='animal'?'Animal':world==='robo'?'Robot':world==='shadow'?'Creature':'Dino'} ${r+1} of ${R}</span></div></div>`;
-  $('tip').textContent=r===0?(LL.nameTip||`Which ${CRE()} is this? Tap a name to hear it. Tap it again to pick it!`):(world==='shadow'?'Look at the face, ears and size. Tap a name to hear it, and tap again to pick it.':world==='robo'?'Look at the crest, tail and beak. Tap a name to hear it, and tap again to pick it.':world==='animal'?'Look at the ears, nose and pattern. Tap a name to hear it, and tap again to pick it.':world==='reptile'?'Look at the scales, tail and head. Tap a name to hear it, and tap again to pick it.':world==='ocean'?'Look at the fins, flippers and neck. Tap a name to hear it, and tap again to pick it.':'Look at the horns, plates and neck. Tap a name to hear it, and tap again to pick it.');
+   <div class="phwords">${opts.map(o=>`<button class="phw nm" type="button" data-o="${o}">${SPECIES[o].n}</button>`).join('')}</div><div class="adf"><span>${world==='ocean'?'Sea creature':world==='reptile'?'Reptile':world==='animal'||world==='ice'?'Animal':world==='battle'?'Fighter':world==='robo'?'Robot':world==='shadow'?'Creature':'Dino'} ${r+1} of ${R}</span></div></div>`;
+  $('tip').textContent=r===0?(LL.nameTip||`Which ${CRE()} is this? Tap a name to hear it. Tap it again to pick it!`):(world==='shadow'?'Look at the face, ears and size. Tap a name to hear it, and tap again to pick it.':world==='robo'?'Look at the crest, tail and beak. Tap a name to hear it, and tap again to pick it.':world==='battle'?'Who is fighting? Tap a name to hear it, and tap again to pick it.':world==='ice'?'Look at the fur, tusks and horns. Tap a name to hear it, and tap again to pick it.':world==='animal'?'Look at the ears, nose and pattern. Tap a name to hear it, and tap again to pick it.':world==='reptile'?'Look at the scales, tail and head. Tap a name to hear it, and tap again to pick it.':world==='ocean'?'Look at the fins, flippers and neck. Tap a name to hear it, and tap again to pick it.':'Look at the horns, plates and neck. Tap a name to hear it, and tap again to pick it.');
   let miss=0,sel=null;
   pg.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
    if(sel!==b){sel=b;pg.querySelectorAll('.nm').forEach(x=>x.classList.toggle('sel',x===b));say(SPECIES[b.dataset.o].n,.85);return}
@@ -1434,11 +1446,11 @@ const ROBJ_D={
  log:{rels:['on','by'],top:92,d:`<ellipse cx="0" cy="138" rx="70" ry="7" fill="#3a2a1a" opacity=".3"/><rect x="-66" y="92" width="132" height="46" rx="22" fill="#8a5a34"/><path d="M-56 104 H40 M-60 116 H30 M-56 128 H44" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="115" rx="12" ry="23" fill="#d8a868"/><ellipse cx="60" cy="115" rx="7" ry="14" fill="none" stroke="#a8703a" stroke-width="2.5"/><circle cx="60" cy="115" r="3" fill="#a8703a"/><path d="M-30 92 q4 -14 14 -16" stroke="#4fa257" stroke-width="4" fill="none"/>`},
  pond:{rels:['in','by'],top:112,d:`<ellipse cx="0" cy="132" rx="74" ry="20" fill="#4a8ec4"/><ellipse cx="0" cy="128" rx="60" ry="12" fill="#8fc8ec"/><ellipse cx="-42" cy="134" rx="12" ry="5" fill="#5fb85a"/><ellipse cx="44" cy="136" rx="10" ry="4" fill="#5fb85a"/><circle cx="-40" cy="132" r="3" fill="#f48fb1"/><path d="M-20 124 q10 -4 20 0 M10 130 q8 -3 16 0" stroke="#d8f0fc" stroke-width="2" fill="none"/>`}
 };
-const RO=()=>world==='mermaid'?ROBJ_O:world==='elven'?ROBJ_E:world==='crystal'?ROBJ_C:world==='greece'?ROBJ_G:world==='reptile'||world==='animal'||world==='robo'||world==='shadow'?ROBJ_D:world==='spooky'?ROBJ_H:world==='sissi'?ROBJ_S:world==='dino'?ROBJ_D:world==='ocean'?ROBJ_O:ROBJ,PET=()=>world==='mermaid'?{id:'seahorseS',n:'Bubbles',w:50,h:68}:world==='elven'?{id:'foxS',n:'Frost',w:80,h:66}:world==='shadow'?{id:'skulkS',n:'Skulk',w:76,h:60}:world==='crystal'?{id:'moleS',n:'Moonbeam',w:76,h:62}:world==='robo'?{id:'sparkyS',n:'Sparky',w:100,h:62}:world==='animal'?{id:'tinyS',n:'Tiny',w:96,h:66}:world==='greece'?{id:'owlS',n:'Hoot',w:60,h:66}:world==='reptile'?(LVL()&&LVL().pet||{id:'wiggleS',n:'Wiggle',w:104,h:58}):world==='spooky'?{id:'batS',n:'Squeak',w:84,h:56}:world==='sissi'?{id:'dogS',n:'Fluff',w:62,h:62}:world==='ocean'?(LVL()&&LVL().pet||{id:'pipS',n:'Pip',w:100,h:62}):world==='dino'?(LVL()&&LVL().pet||{id:'archieS',n:'Archie',w:104,h:48}):{id:'catS',n:'Max',w:60,h:70};
+const RO=()=>world==='mermaid'?ROBJ_O:world==='elven'?ROBJ_E:world==='crystal'?ROBJ_C:world==='greece'?ROBJ_G:world==='reptile'||world==='animal'||world==='ice'||world==='battle'||world==='robo'||world==='shadow'?ROBJ_D:world==='spooky'?ROBJ_H:world==='sissi'?ROBJ_S:world==='dino'?ROBJ_D:world==='ocean'?ROBJ_O:ROBJ,PET=()=>world==='mermaid'?{id:'seahorseS',n:'Bubbles',w:50,h:68}:world==='elven'?{id:'foxS',n:'Frost',w:80,h:66}:world==='shadow'?{id:'skulkS',n:'Skulk',w:76,h:60}:world==='crystal'?{id:'moleS',n:'Moonbeam',w:76,h:62}:world==='robo'?{id:'sparkyS',n:'Sparky',w:100,h:62}:world==='ice'?{id:'calfS',n:'Fuzz',w:96,h:66}:world==='animal'?{id:'tinyS',n:'Tiny',w:96,h:66}:world==='greece'?{id:'owlS',n:'Hoot',w:60,h:66}:world==='reptile'?(LVL()&&LVL().pet||{id:'wiggleS',n:'Wiggle',w:104,h:58}):world==='spooky'?{id:'batS',n:'Squeak',w:84,h:56}:world==='sissi'?{id:'dogS',n:'Fluff',w:62,h:62}:world==='ocean'?(LVL()&&LVL().pet||{id:'pipS',n:'Pip',w:100,h:62}):world==='dino'?(LVL()&&LVL().pet||{id:'archieS',n:'Archie',w:104,h:48}):{id:'catS',n:'Max',w:60,h:70};
 function rscene(o,rel){
  const O=RO()[o],ox=rel==='by'?72:100,obj=`<g transform="translate(${ox} 0)">${O.d}</g>`;
  const p=PET(),cat=rel==='in'?`<use href="#${p.id}" x="70" y="${O.top-p.h*.58}" width="${p.w}" height="${p.h}"/>`:rel==='on'?`<use href="#${p.id}" x="70" y="${O.top-p.h+4}" width="${p.w}" height="${p.h}"/>`:`<use href="#${p.id}" x="${200-p.w-4}" y="${140-p.h}" width="${p.w}" height="${p.h}"/>`;
- const sis=world==='sissi',dn=world==='dino'||world==='reptile'||world==='animal'||world==='robo'||world==='shadow',oc=world==='ocean'||world==='mermaid',hw=world==='spooky',gk=world==='greece',cv=world==='crystal',ev=world==='elven';return `<rect width="200" height="160" fill="${ev?'#e2f2dc':cv?'#d8d0f4':gk?'#cfe8fa':hw?'#d8c8f0':oc?'#bfe6f7':o==='ship'?'#9fdcf5':sis?'#fbe3ec':dn?'#dff3f9':'#f6dca8'}"/><rect y="138" width="200" height="22" fill="${ev?'#7aa860':cv?'#6a5a8a':gk?'#e8dcc0':hw?'#7a5a8a':oc?'#f3e2b0':o==='ship'?'#3d86c6':sis?'#c98a4a':dn?'#8fc87a':'#e3a45a'}"/>`+(rel==='in'?cat+obj:obj+cat);
+ const sis=world==='sissi',dn=world==='dino'||world==='reptile'||world==='animal'||world==='ice'||world==='battle'||world==='battle'||world==='robo'||world==='shadow',oc=world==='ocean'||world==='mermaid',hw=world==='spooky',gk=world==='greece',cv=world==='crystal',ev=world==='elven';return `<rect width="200" height="160" fill="${ev?'#e2f2dc':cv?'#d8d0f4':gk?'#cfe8fa':hw?'#d8c8f0':oc?'#bfe6f7':o==='ship'?'#9fdcf5':sis?'#fbe3ec':dn?'#dff3f9':'#f6dca8'}"/><rect y="138" width="200" height="22" fill="${ev?'#7aa860':cv?'#6a5a8a':gk?'#e8dcc0':hw?'#7a5a8a':oc?'#f3e2b0':o==='ship'?'#3d86c6':sis?'#c98a4a':dn?'#8fc87a':'#e3a45a'}"/>`+(rel==='in'?cat+obj:obj+cat);
 }
 function readGame(pg){
  const LL=LVL(),R=4,objs=Object.keys(RO()),rels=['in','on','by'],PN=PET().n;let r=0;
@@ -1701,9 +1713,9 @@ let cur=0,pages=L1P,world='egypt';
 const PRAC={title:'',pages:[],coin:2};
 const LVL=()=>cur==='p'?PRAC:WORLDS[world].levels[cur];
 const KID=()=>who==='ronan'?'boy':'girl';
-const GN=()=>world==='mermaid'?'Coral':world==='elven'?'Princess Elowen':world==='shadow'?'Bram':world==='crystal'?'Opal':world==='robo'?'Bolt':world==='greece'?'Athena':world==='spooky'?'Willow':world==='sissi'?'Empress Sissi':world==='dino'?'Rex':world==='ocean'?'Shelly':world==='reptile'?'Ziggy':world==='animal'?'Bongo':'Cleopatra';
-const RON=()=>world==='dino'||world==='ocean'||world==='reptile'||world==='animal'||world==='robo'||world==='shadow',CRE=()=>world==='shadow'?'creature':world==='robo'?'robot flyer':world==='ocean'?'sea creature':world==='reptile'?'reptile':world==='animal'?'animal':'dino';
-const wkey=()=>world==='mermaid'?'mm':world==='elven'?'el':world==='shadow'?'ml':world==='crystal'?'cl':world==='robo'?'bl':world==='greece'?'gl':world==='spooky'?'hl':world==='sissi'?'sl':world==='dino'?'dl':world==='ocean'?'ol':world==='reptile'?'rl':world==='animal'?'al':'lv',wlv=()=>save[wkey()]||0;
+const GN=()=>world==='mermaid'?'Coral':world==='elven'?'Princess Elowen':world==='shadow'?'Bram':world==='crystal'?'Opal':world==='robo'?'Bolt':world==='greece'?'Athena':world==='spooky'?'Willow':world==='sissi'?'Empress Sissi':world==='dino'?'Rex':world==='ocean'?'Shelly':world==='reptile'?'Ziggy':world==='animal'?'Bongo':world==='ice'?'Woolly':world==='battle'?'Ref Rex':'Cleopatra';
+const RON=()=>world==='dino'||world==='ocean'||world==='reptile'||world==='animal'||world==='ice'||world==='battle'||world==='robo'||world==='shadow',CRE=()=>world==='shadow'?'creature':world==='robo'?'robot flyer':world==='ocean'?'sea creature':world==='reptile'?'reptile':world==='animal'||world==='ice'?'animal':world==='battle'?'creature':'dino';
+const wkey=()=>world==='mermaid'?'mm':world==='elven'?'el':world==='shadow'?'ml':world==='crystal'?'cl':world==='robo'?'bl':world==='greece'?'gl':world==='spooky'?'hl':world==='sissi'?'sl':world==='dino'?'dl':world==='ocean'?'ol':world==='reptile'?'rl':world==='animal'?'al':world==='ice'?'il':world==='battle'?'xl':'lv',wlv=()=>save[wkey()]||0;
 let at=0;var done=new Set();
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // only longer words (2+ syllables) and names can be tapped; short words she reads herself
@@ -1714,6 +1726,7 @@ const words=t=>t.split(' ').map(tok=>{const w=tok.replace(/[^A-Za-z']/g,'');if(/
 
 const STARP='M50 4 L62 38 L97 38 L68 59 L79 94 L50 73 L21 94 L32 59 L3 38 L38 38Z';
 function pieceSvg(st,n,empty){
+ if(st==='snow'){const num0=(y,c)=>`<text x="50" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="${c}">${n}</text>`;return empty?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="none" stroke="#9ab8d8" stroke-width="4" stroke-dasharray="8 7"/></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="42" fill="#f4f9ff" stroke="#8ab0d8" stroke-width="4"/><path d="M24 40 q8 -16 24 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="#dce8f6"/>${num0(62,'#24486e')}</svg>`}
  const num=(y,c)=>`<text x="50" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="${c}">${n}</text>`;
  const dash=d=>`<svg viewBox="0 0 100 ${st==='pins'?130:100}" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round" opacity=".85"/></svg>`;
  const CIRC='M50 6 A44 44 0 1 1 49.9 6Z';
@@ -1791,6 +1804,34 @@ function shade(h,f){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map
 const denWord=sp=>{const S=SPECIES[sp]||{},k=S.kind;return S.sea?'sea creature':S.rep?'reptile':k==='ptero'?'robot flyer':k==='quad'?'animal':k==='dragon'?'dragon':k==='figure'?'creature':'dino'};
 const aWord=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
 const SPECIES={
+ mammoth1:{n:'Baby mammoth',kind:'quad',col:'#a8603a',size:0.7,imgOnly:1},
+ mammoth2:{n:'Young mammoth',kind:'quad',col:'#a8603a',size:0.9,imgOnly:1},
+ mammoth3:{n:'Woolly mammoth',kind:'quad',col:'#8a4a2a',size:1.2,imgOnly:1},
+ mammoth4:{n:'Columbian mammoth',kind:'quad',col:'#8a7a6a',size:1.25,imgOnly:1},
+ sloth1:{n:'Ground sloth',kind:'quad',col:'#c8a06a',size:0.7,imgOnly:1},
+ sloth2:{n:'Paramylodon',kind:'quad',col:'#7a5034',size:0.9,imgOnly:1},
+ sloth3:{n:'Megalonyx',kind:'quad',col:'#a8603a',size:1.1,imgOnly:1},
+ sloth4:{n:'Megatherium',kind:'quad',col:'#6a4430',size:1.35,imgOnly:1},
+ wombat1:{n:'Wombat',kind:'quad',col:'#a87a50',size:0.55,imgOnly:1},
+ wombat2:{n:'Zygomaturus',kind:'quad',col:'#8a6a50',size:0.85,imgOnly:1},
+ wombat3:{n:'Palorchestes',kind:'quad',col:'#b06a3a',size:1.05,imgOnly:1},
+ wombat4:{n:'Diprotodon',kind:'quad',col:'#6a5040',size:1.25,imgOnly:1},
+ sabre1:{n:'Sabre-tooth kitten',kind:'quad',col:'#e0a850',size:0.55,imgOnly:1},
+ sabre2:{n:'Cave lion',kind:'quad',col:'#d8a050',size:0.9,imgOnly:1},
+ sabre3:{n:'Smilodon',kind:'quad',col:'#d8a050',size:1.05,imgOnly:1},
+ sabre4:{n:'Smilodon populator',kind:'quad',col:'#c89040',size:1.2,imgOnly:1},
+ woollyrhino:{n:'Woolly rhino',kind:'quad',col:'#a8603a',size:1.1,imgOnly:1},
+ megaloceros:{n:'Giant deer',kind:'quad',col:'#a8603a',size:1.15,imgOnly:1},
+ glyptodon:{n:'Glyptodon',kind:'quad',col:'#c08040',size:1.0,imgOnly:1},
+ doedicurus:{n:'Doedicurus',kind:'quad',col:'#8a6a50',size:1.05,imgOnly:1},
+ thylacoleo:{n:'Marsupial lion',kind:'quad',col:'#c89050',size:0.9,imgOnly:1},
+ procoptodon:{n:'Giant kangaroo',kind:'quad',col:'#b8703a',size:1.05,imgOnly:1},
+ genyornis:{n:'Genyornis',kind:'quad',col:'#a8603a',size:1.0,imgOnly:1},
+ megalania:{n:'Megalania',kind:'lizard',col:'#7a7a4a',size:.9,imgOnly:1,rep:1},
+ cavebear:{n:'Cave bear',kind:'quad',col:'#6a4430',size:1.1,imgOnly:1},
+ direwolf:{n:'Dire wolf',kind:'quad',col:'#9a9aa0',size:0.85,imgOnly:1},
+ macrauchenia:{n:'Macrauchenia',kind:'quad',col:'#c8a06a',size:1.05,imgOnly:1},
+ haastseagle:{n:'Haast\'s eagle',kind:'quad',col:'#7a5034',size:1.0,imgOnly:1},
  archaeo:{n:'Archaeoceratops',kind:'cera',frill:'small',brow:0,nose:'none',col:'#8fd06a',size:.72},
  tri:{n:'Triceratops',kind:'cera',frill:'round',brow:2,nose:'small',col:'#5fa85a',size:.9},
  styraco:{n:'Styracosaurus',kind:'cera',frill:'spiky',brow:0,nose:'big',col:'#c0803a',size:.84},
@@ -2536,7 +2577,7 @@ function hdDino(sp,cu,S,k){
 }
 
 
-const IMG={"monkey4":{"u": "mm_ad62314d16.webp", "r": 1.5158},"monkey3":{"u": "mm_370cb3ac8c.webp", "r": 1.7349},"monkey2":{"u": "mm_c273c10477.webp", "r": 0.6806},"monkey1":{"u": "mm_9b784d5338.webp", "r": 0.8833},"skulk4":{"u": "mm_eac4515319.webp", "r": 1.1576},"skulk3":{"u": "mm_b1cbf2be86.webp", "r": 1.4201},"skulk2":{"u": "mm_dd4de72abd.webp", "r": 1.5965},"tortoise": {"u": "mm_6d904900fc.webp", "r": 0.5556}, "titanoboa": {"u": "mm_167f25688e.webp", "r": 0.2667}, "snapper": {"u": "mm_46de2e2745.webp", "r": 0.4375}, "saltie": {"u": "mm_4e7d3658c0.webp", "r": 0.2208}, "rattle": {"u": "mm_9e16b44e9a.webp", "r": 0.425}, "python": {"u": "mm_305836fa07.webp", "r": 0.4}, "komodo": {"u": "mm_925c2834fd.webp", "r": 0.2597}, "gator": {"u": "mm_92db8592e3.webp", "r": 0.2528}, "frilled": {"u": "mm_dc85689936.webp", "r": 0.6222}, "dimetro": {"u": "mm_821cbcb6a3.webp", "r": 0.4792}, "deino2": {"u": "mm_0acecee619.webp", "r": 0.2625}, "cobra": {"u": "mm_6712101782.webp", "r": 0.5194}, "chameleon": {"u": "mm_2f00131743.webp", "r": 0.675}, "anaconda": {"u": "mm_eaeaae3893.webp", "r": 0.2514}, "wyvern": {"u": "mm_e5cdf53dad.webp", "r": 0.7181}, "warg": {"u": "mm_502a04d50b.webp", "r": 0.5444}, "troll": {"u": "mm_80d51e68c8.webp", "r": 1.0315}, "shadowwolf": {"u": "mm_5ff1768345.webp", "r": 0.5042}, "rider": {"u": "mm_b8f43f0233.webp", "r": 1.374}, "orc": {"u": "mm_895a5e08a2.webp", "r": 1.1576}, "jeweldragon": {"u": "mm_2571b152de.webp", "r": 0.6069}, "goblin": {"u": "mm_c30aca0c18.webp", "r": 1.2457}, "gilddragon": {"u": "mm_ba52e52e56.webp", "r": 0.6097}, "firedragon": {"u": "mm_a2e71bb98e.webp", "r": 0.4847}, "dragonking": {"u": "mm_529628e729.webp", "r": 0.6611}, "direwolf": {"u": "mm_3d5bf4b21e.webp", "r": 0.5556}, "babydragon": {"u": "mm_5e5e509381.webp", "r": 0.675}, "titanhatzeg": {"u": "mm_7d4fbe9696.webp", "r": 0.4917}, "tapejara": {"u": "mm_4952f7330f.webp", "r": 0.5306}, "quetzal": {"u": "mm_db379a524a.webp", "r": 0.45}, "pterodactyl": {"u": "mm_68fa2ac960.webp", "r": 0.4042}, "pteranodon": {"u": "mm_98c6af3fe5.webp", "r": 0.3819}, "hatzeg": {"u": "mm_3a070c9af3.webp", "r": 0.4792}, "goldquetz": {"u": "mm_6ca5e5cbea.webp", "r": 0.6403}, "dsung": {"u": "mm_93282dbc78.webp", "r": 0.5764}, "dimorpho": {"u": "mm_5e99265bcc.webp", "r": 0.4514}, "cosmicquetz": {"u": "mm_5fc4fc9964.webp", "r": 0.5458}, "zebra": {"u": "mm_e24fadae74.webp", "r": 0.7597}, "tiger": {"u": "mm_01099267f2.webp", "r": 0.5}, "rhino": {"u": "mm_53d507f2e0.webp", "r": 0.5361}, "reindeer": {"u": "mm_41f976f948.webp", "r": 0.8306}, "polar": {"u": "mm_796d7cede6.webp", "r": 0.5361}, "panther": {"u": "mm_0f025ee092.webp", "r": 0.4722}, "panda": {"u": "mm_06e95ee449.webp", "r": 0.5903}, "lion": {"u": "mm_4a0bfd3084.webp", "r": 0.6583}, "leopard": {"u": "mm_bfea2a68ed.webp", "r": 0.4861}, "jaguar": {"u": "mm_902319ed22.webp", "r": 0.5292}, "hippo": {"u": "mm_592faaca24.webp", "r": 0.4611}, "giraffe": {"u": "mm_16214917a7.webp", "r": 1.1146}, "elephant": {"u": "mm_a05d1fca67.webp", "r": 0.6722}, "cheetah": {"u": "mm_09c95a372b.webp", "r": 0.4931}, "arcticfox": {"u": "mm_e81115ad0e.webp", "r": 0.5764}, "whaleshark": {"u": "mm_7866722116.webp", "r": 0.3233}, "vampire": {"u": "mm_5428181098.webp", "r": 0.6233}, "tylo": {"u": "mm_c30dcd1c61.webp", "r": 0.2989}, "tripod": {"u": "mm_6c1d824bc2.webp", "r": 0.7133}, "tigershark": {"u": "mm_4321e52836.webp", "r": 0.3267}, "thresher": {"u": "mm_b04b875668.webp", "r": 0.2978}, "squid": {"u": "mm_73c3bd8041.webp", "r": 0.2522}, "spermwhale": {"u": "mm_836ab9cb1d.webp", "r": 0.2433}, "orca": {"u": "mm_71c2274a7a.webp", "r": 0.4933}, "mosa": {"u": "mm_4bb8232b61.webp", "r": 0.28}, "megalodon": {"u": "mm_773b557488.webp", "r": 0.33}, "lio": {"u": "mm_195621c4c3.webp", "r": 0.3244}, "krono": {"u": "mm_5def69ec58.webp", "r": 0.3267}, "ichthyo": {"u": "mm_f986253c1a.webp", "r": 0.3233}, "gwhite": {"u": "mm_bf2c0764fc.webp", "r": 0.3911}, "gulper": {"u": "mm_4bf6da70a8.webp", "r": 0.2389}, "greenturtle": {"u": "mm_b30fce3ffc.webp", "r": 0.4978}, "goblinshark": {"u": "mm_6d7b577de0.webp", "r": 0.2511}, "giantsquid": {"u": "mm_eb87278de9.webp", "r": 0.2733}, "frilledshark": {"u": "mm_98591b688d.webp", "r": 0.1533}, "elasmo": {"u": "mm_8bb1b79fb7.webp", "r": 0.2944}, "dunk": {"u": "mm_0ec25fed1c.webp", "r": 0.3256}, "dumbo": {"u": "mm_5e818c8df0.webp", "r": 0.6733}, "bluewhale": {"u": "mm_470975ec8a.webp", "r": 0.2211}, "blobfish": {"u": "mm_5000e148cd.webp", "r": 0.41}, "barreleye": {"u": "mm_da00271e5a.webp", "r": 0.5022}, "archelon": {"u": "mm_7cb3a458ba.webp", "r": 0.4589}, "utah": {"u": "mm_8c326fd7d3.webp", "r": 0.3411}, "styraco": {"u": "mm_c2afec5602.webp", "r": 0.3956}, "plateo": {"u": "mm_2a910f38d2.webp", "r": 0.3511}, "minmi": {"u": "mm_74d47cb64d.webp", "r": 0.3078}, "lago": {"u": "mm_168c76c211.webp", "r": 0.3378}, "kentro": {"u": "mm_a6c1a5947b.webp", "r": 0.39}, "iguano": {"u": "mm_2c1c75479f.webp", "r": 0.3522}, "euoplo": {"u": "mm_e8e04b82f2.webp", "r": 0.3267}, "eoraptor": {"u": "mm_6c0d60af84.webp", "r": 0.3622}, "edmonto": {"u": "mm_26affdb8ac.webp", "r": 0.3278}, "corytho": {"u": "mm_1edf61f0c2.webp", "r": 0.3467}, "chung": {"u": "mm_e7b716ecd4.webp", "r": 0.3778}, "centro": {"u": "mm_6df19664e6.webp", "r": 0.3633}, "argentino": {"u": "mm_b7ab6dec6c.webp", "r": 0.3267}, "archaeo": {"u": "mm_0c3662012d.webp", "r": 0.3422}, "irri": {"u": "mm_59211d9548.webp", "r": 0.3178}, "baryonyx": {"u": "mm_9483d714b3.webp", "r": 0.3278}, "allo": {"u": "mm_2ac80ddbaf.webp", "r": 0.3344}, "deino": {"u": "mm_67f66e5a11.webp", "r": 0.3356}, "dilo": {"u": "mm_13d5800d22.webp", "r": 0.3422}, "carno": {"u": "mm_0628a8d93b.webp", "r": 0.3511}, "giga": {"u": "mm_c60523a160.webp", "r": 0.3267}, "parasaur": {"u": "mm_c2b3a3315f.webp", "r": 0.3389}, "pachy": {"u": "mm_3f9a8ac5a1.webp", "r": 0.4222}, "ankylo": {"u": "mm_d7026f9a69.webp", "r": 0.3267}, "velo": {"u": "mm_ca6681289c.webp", "r": 0.3344}, "diplo": {"u": "mm_eaf8813fbf.webp", "r": 0.1933}, "brachio": {"u": "mm_422b264aa5.webp", "r": 0.6687}, "stego": {"u": "mm_e54e5a20b0.webp", "r": 0.3367}, "trex": {"u": "mm_242e45ea8f.webp", "r": 0.3344}, "tri": {"u": "mm_0cf12e4e4b.webp", "r": 0.3356}, "spino": {"u": "mm_b69fb001d5.webp", "r": 0.3333}};
+const IMG={"mammoth1":{"u": "mm_90c9be8ad2.webp", "r": 0.6731},"mammoth2":{"u": "mm_d08e645e8b.webp", "r": 0.6808},"mammoth3":{"u": "mm_8f9e20651c.webp", "r": 0.6673},"mammoth4":{"u": "mm_37352212c2.webp", "r": 0.6673},"sloth1":{"u": "mm_ca9915916b.webp", "r": 0.6731},"sloth2":{"u": "mm_6249ed9531.webp", "r": 0.6481},"sloth3":{"u": "mm_6588310e92.webp", "r": 0.6673},"sloth4":{"u": "mm_21aed5fceb.webp", "r": 1.0526},"wombat1":{"u": "mm_184ec6e309.webp", "r": 0.6596},"wombat2":{"u": "mm_8794ae0244.webp", "r": 0.6712},"wombat3":{"u": "mm_ecb770c3bf.webp", "r": 0.675},"wombat4":{"u": "mm_1503f533b6.webp", "r": 0.6731},"sabre1":{"u": "mm_abcc4a95a7.webp", "r": 0.6692},"sabre2":{"u": "mm_ebb8275ddc.webp", "r": 0.6692},"sabre3":{"u": "mm_8e17262568.webp", "r": 0.5058},"sabre4":{"u": "mm_724a965748.webp", "r": 0.6673},"woollyrhino":{"u": "mm_b02640485c.webp", "r": 0.6673},"megaloceros":{"u": "mm_b4cd15eb85.webp", "r": 0.675},"glyptodon":{"u": "mm_dbaa6c0f0e.webp", "r": 0.6673},"doedicurus":{"u": "mm_ef91359492.webp", "r": 0.5},"thylacoleo":{"u": "mm_5c73c974b2.webp", "r": 0.5019},"procoptodon":{"u": "mm_9cea3bcde0.webp", "r": 0.6731},"genyornis":{"u": "mm_688d678b89.webp", "r": 0.9192},"megalania":{"u": "mm_794d557e3a.webp", "r": 0.3327},"cavebear":{"u": "mm_1e0c9d3ab1.webp", "r": 0.6654},"direwolf":{"u": "mm_a474fae81f.webp", "r": 0.6865},"macrauchenia":{"u": "mm_6eb0624ac9.webp", "r": 0.6712},"haastseagle":{"u": "mm_6adf281d6b.webp", "r": 0.6673},"monkey4":{"u": "mm_ad62314d16.webp", "r": 1.5158},"monkey3":{"u": "mm_370cb3ac8c.webp", "r": 1.7349},"monkey2":{"u": "mm_c273c10477.webp", "r": 0.6806},"monkey1":{"u": "mm_9b784d5338.webp", "r": 0.8833},"skulk4":{"u": "mm_eac4515319.webp", "r": 1.1576},"skulk3":{"u": "mm_b1cbf2be86.webp", "r": 1.4201},"skulk2":{"u": "mm_dd4de72abd.webp", "r": 1.5965},"tortoise": {"u": "mm_6d904900fc.webp", "r": 0.5556}, "titanoboa": {"u": "mm_167f25688e.webp", "r": 0.2667}, "snapper": {"u": "mm_46de2e2745.webp", "r": 0.4375}, "saltie": {"u": "mm_4e7d3658c0.webp", "r": 0.2208}, "rattle": {"u": "mm_9e16b44e9a.webp", "r": 0.425}, "python": {"u": "mm_305836fa07.webp", "r": 0.4}, "komodo": {"u": "mm_925c2834fd.webp", "r": 0.2597}, "gator": {"u": "mm_92db8592e3.webp", "r": 0.2528}, "frilled": {"u": "mm_dc85689936.webp", "r": 0.6222}, "dimetro": {"u": "mm_821cbcb6a3.webp", "r": 0.4792}, "deino2": {"u": "mm_0acecee619.webp", "r": 0.2625}, "cobra": {"u": "mm_6712101782.webp", "r": 0.5194}, "chameleon": {"u": "mm_2f00131743.webp", "r": 0.675}, "anaconda": {"u": "mm_eaeaae3893.webp", "r": 0.2514}, "wyvern": {"u": "mm_e5cdf53dad.webp", "r": 0.7181}, "warg": {"u": "mm_502a04d50b.webp", "r": 0.5444}, "troll": {"u": "mm_80d51e68c8.webp", "r": 1.0315}, "shadowwolf": {"u": "mm_5ff1768345.webp", "r": 0.5042}, "rider": {"u": "mm_b8f43f0233.webp", "r": 1.374}, "orc": {"u": "mm_895a5e08a2.webp", "r": 1.1576}, "jeweldragon": {"u": "mm_2571b152de.webp", "r": 0.6069}, "goblin": {"u": "mm_c30aca0c18.webp", "r": 1.2457}, "gilddragon": {"u": "mm_ba52e52e56.webp", "r": 0.6097}, "firedragon": {"u": "mm_a2e71bb98e.webp", "r": 0.4847}, "dragonking": {"u": "mm_529628e729.webp", "r": 0.6611}, "direwolf": {"u": "mm_3d5bf4b21e.webp", "r": 0.5556}, "babydragon": {"u": "mm_5e5e509381.webp", "r": 0.675}, "titanhatzeg": {"u": "mm_7d4fbe9696.webp", "r": 0.4917}, "tapejara": {"u": "mm_4952f7330f.webp", "r": 0.5306}, "quetzal": {"u": "mm_db379a524a.webp", "r": 0.45}, "pterodactyl": {"u": "mm_68fa2ac960.webp", "r": 0.4042}, "pteranodon": {"u": "mm_98c6af3fe5.webp", "r": 0.3819}, "hatzeg": {"u": "mm_3a070c9af3.webp", "r": 0.4792}, "goldquetz": {"u": "mm_6ca5e5cbea.webp", "r": 0.6403}, "dsung": {"u": "mm_93282dbc78.webp", "r": 0.5764}, "dimorpho": {"u": "mm_5e99265bcc.webp", "r": 0.4514}, "cosmicquetz": {"u": "mm_5fc4fc9964.webp", "r": 0.5458}, "zebra": {"u": "mm_e24fadae74.webp", "r": 0.7597}, "tiger": {"u": "mm_01099267f2.webp", "r": 0.5}, "rhino": {"u": "mm_53d507f2e0.webp", "r": 0.5361}, "reindeer": {"u": "mm_41f976f948.webp", "r": 0.8306}, "polar": {"u": "mm_796d7cede6.webp", "r": 0.5361}, "panther": {"u": "mm_0f025ee092.webp", "r": 0.4722}, "panda": {"u": "mm_06e95ee449.webp", "r": 0.5903}, "lion": {"u": "mm_4a0bfd3084.webp", "r": 0.6583}, "leopard": {"u": "mm_bfea2a68ed.webp", "r": 0.4861}, "jaguar": {"u": "mm_902319ed22.webp", "r": 0.5292}, "hippo": {"u": "mm_592faaca24.webp", "r": 0.4611}, "giraffe": {"u": "mm_16214917a7.webp", "r": 1.1146}, "elephant": {"u": "mm_a05d1fca67.webp", "r": 0.6722}, "cheetah": {"u": "mm_09c95a372b.webp", "r": 0.4931}, "arcticfox": {"u": "mm_e81115ad0e.webp", "r": 0.5764}, "whaleshark": {"u": "mm_7866722116.webp", "r": 0.3233}, "vampire": {"u": "mm_5428181098.webp", "r": 0.6233}, "tylo": {"u": "mm_c30dcd1c61.webp", "r": 0.2989}, "tripod": {"u": "mm_6c1d824bc2.webp", "r": 0.7133}, "tigershark": {"u": "mm_4321e52836.webp", "r": 0.3267}, "thresher": {"u": "mm_b04b875668.webp", "r": 0.2978}, "squid": {"u": "mm_73c3bd8041.webp", "r": 0.2522}, "spermwhale": {"u": "mm_836ab9cb1d.webp", "r": 0.2433}, "orca": {"u": "mm_71c2274a7a.webp", "r": 0.4933}, "mosa": {"u": "mm_4bb8232b61.webp", "r": 0.28}, "megalodon": {"u": "mm_773b557488.webp", "r": 0.33}, "lio": {"u": "mm_195621c4c3.webp", "r": 0.3244}, "krono": {"u": "mm_5def69ec58.webp", "r": 0.3267}, "ichthyo": {"u": "mm_f986253c1a.webp", "r": 0.3233}, "gwhite": {"u": "mm_bf2c0764fc.webp", "r": 0.3911}, "gulper": {"u": "mm_4bf6da70a8.webp", "r": 0.2389}, "greenturtle": {"u": "mm_b30fce3ffc.webp", "r": 0.4978}, "goblinshark": {"u": "mm_6d7b577de0.webp", "r": 0.2511}, "giantsquid": {"u": "mm_eb87278de9.webp", "r": 0.2733}, "frilledshark": {"u": "mm_98591b688d.webp", "r": 0.1533}, "elasmo": {"u": "mm_8bb1b79fb7.webp", "r": 0.2944}, "dunk": {"u": "mm_0ec25fed1c.webp", "r": 0.3256}, "dumbo": {"u": "mm_5e818c8df0.webp", "r": 0.6733}, "bluewhale": {"u": "mm_470975ec8a.webp", "r": 0.2211}, "blobfish": {"u": "mm_5000e148cd.webp", "r": 0.41}, "barreleye": {"u": "mm_da00271e5a.webp", "r": 0.5022}, "archelon": {"u": "mm_7cb3a458ba.webp", "r": 0.4589}, "utah": {"u": "mm_8c326fd7d3.webp", "r": 0.3411}, "styraco": {"u": "mm_c2afec5602.webp", "r": 0.3956}, "plateo": {"u": "mm_2a910f38d2.webp", "r": 0.3511}, "minmi": {"u": "mm_74d47cb64d.webp", "r": 0.3078}, "lago": {"u": "mm_168c76c211.webp", "r": 0.3378}, "kentro": {"u": "mm_a6c1a5947b.webp", "r": 0.39}, "iguano": {"u": "mm_2c1c75479f.webp", "r": 0.3522}, "euoplo": {"u": "mm_e8e04b82f2.webp", "r": 0.3267}, "eoraptor": {"u": "mm_6c0d60af84.webp", "r": 0.3622}, "edmonto": {"u": "mm_26affdb8ac.webp", "r": 0.3278}, "corytho": {"u": "mm_1edf61f0c2.webp", "r": 0.3467}, "chung": {"u": "mm_e7b716ecd4.webp", "r": 0.3778}, "centro": {"u": "mm_6df19664e6.webp", "r": 0.3633}, "argentino": {"u": "mm_b7ab6dec6c.webp", "r": 0.3267}, "archaeo": {"u": "mm_0c3662012d.webp", "r": 0.3422}, "irri": {"u": "mm_59211d9548.webp", "r": 0.3178}, "baryonyx": {"u": "mm_9483d714b3.webp", "r": 0.3278}, "allo": {"u": "mm_2ac80ddbaf.webp", "r": 0.3344}, "deino": {"u": "mm_67f66e5a11.webp", "r": 0.3356}, "dilo": {"u": "mm_13d5800d22.webp", "r": 0.3422}, "carno": {"u": "mm_0628a8d93b.webp", "r": 0.3511}, "giga": {"u": "mm_c60523a160.webp", "r": 0.3267}, "parasaur": {"u": "mm_c2b3a3315f.webp", "r": 0.3389}, "pachy": {"u": "mm_3f9a8ac5a1.webp", "r": 0.4222}, "ankylo": {"u": "mm_d7026f9a69.webp", "r": 0.3267}, "velo": {"u": "mm_ca6681289c.webp", "r": 0.3344}, "diplo": {"u": "mm_eaf8813fbf.webp", "r": 0.1933}, "brachio": {"u": "mm_422b264aa5.webp", "r": 0.6687}, "stego": {"u": "mm_e54e5a20b0.webp", "r": 0.3367}, "trex": {"u": "mm_242e45ea8f.webp", "r": 0.3344}, "tri": {"u": "mm_0cf12e4e4b.webp", "r": 0.3356}, "spino": {"u": "mm_b69fb001d5.webp", "r": 0.3333}};
 const PETIMG={plesio:'pipS',grasssnake:'wiggleS',babyele:'tinyS',skulk:'skulkS',cookie:'cookieS',platecarpus:'zipS',angler:'glowS',isopod:'crunchS',gharial:'gullyS',thorny:'pricklesS',boxturtle:'pebbleS',rhampho:'sparkyS'},PETC={};
 function petImg(sp){if(PETC[sp]!==undefined)return PETC[sp];const el=PETIMG[sp]&&document.querySelector('#'+PETIMG[sp]+' image');return PETC[sp]=el?{u:el.getAttribute('href'),r:el.getAttribute('height')/el.getAttribute('width')}:null}
 function imgDino(sp,cu,S){const I=IMG[S.imgOf||sp]||petImg(S.imgOf||sp),sc=(cu.size||1)*(S.size||1),w=Math.min(300,172/(I.r*sc),S.skulk||S.imgOnly?Math.min(172/sc,128)/I.r:9e9),h=w*I.r;return `<g transform="translate(150 205) scale(${sc}) translate(-150 -205)"><ellipse cx="150" cy="205" rx="${w*.36}" ry="5" fill="#000" opacity=".2"/><image ${S.flt?`filter="url(#${S.flt})"`:''} href="${I.u}" x="${150-w/2}" y="${207-h}" width="${w}" height="${h}"/></g>`}
@@ -3094,7 +3135,7 @@ function show(){
   dots();return;
  }
  $('prev').disabled=at===0;
- if(p.game){$('next').hidden=!DEV();guardGame(pg,p.game);({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino')})[p.game](pg);dots();return}
+ if(p.game){$('next').hidden=!DEV();guardGame(pg,p.game);({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino'),battle:battleGame})[p.game](pg);dots();return}
  $('next').hidden=false;
  const txt=`<p class="text${p.t.length>110?' long':''}">${words(p.t)}</p>`;
  pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[p.a]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div>${p.fact?`<div class="fact"><b>${GN()}'s fact</b>${txt}<button class="hear ic" id="hear" type="button" aria-label="Hear the fact">🔊</button></div>`:txt}</div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),p.a)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{livWrap(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
@@ -3384,7 +3425,7 @@ const DIMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#c9e6a8" s
 const ITEM_BUG={n:'bugs',pet:'Eddie',vb:'0 0 50 40',svg:'<path d="M12 16 l-8 -4 M11 24 l-9 0 M12 30 l-8 5 M38 16 l8 -4 M39 24 l9 0 M38 30 l8 5" stroke="#1c3a22" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="25" cy="23" rx="14" ry="12" fill="#2f9a5e"/><path d="M25 11 V35" stroke="#1c3a22" stroke-width="2"/><circle cx="25" cy="9" r="6" fill="#1c3a22"/><circle cx="19" cy="20" r="2.5" fill="#bff0cf"/>',
  add:(a,b)=>`Eddie has ${a} ${a===1?'bug':'bugs'}. He finds ${b} more. How many bugs now?`,sub:(a,b)=>`Eddie has ${a} bugs. He eats ${b}. How many are left?`};
 const FERN_old=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#3f8a46"><path d="M0 0 Q-50 -60 -90 -50 Q-40 -40 0 0Z"/><path d="M0 0 Q-20 -90 10 -120 Q-4 -70 6 0Z"/><path d="M0 0 Q40 -80 90 -70 Q40 -50 4 0Z"/><path d="M0 0 Q-60 -20 -96 -6 Q-50 -10 0 0Z" fill="#4fa257"/><path d="M0 0 Q60 -30 100 -14 Q50 -14 0 0Z" fill="#4fa257"/></g>`;
-const FLYERS=new Set(['rhampho','pteranodon','tapejara','dimorpho','quetzal','goldquetz','firedragon','gilddragon']);
+const FLYERS=new Set(['haastseagle','rhampho','pteranodon','tapejara','dimorpho','quetzal','goldquetz','firedragon','gilddragon']);
 const D=(sp,x,y,w,cu={})=>`<svg${FLYERS.has(sp)?' data-fly="1"':''} x="${x}" y="${y}" width="${w}" height="${w*220/300}" viewBox="0 0 300 220">${drawDino(sp,Object.assign({size:1.5},cu))}</svg>`;
 const ZIP=(x,y)=>`<g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M${x} ${y} h-60 M${x+6} ${y+24} h-80 M${x} ${y+48} h-50"/></g>`;
 Object.assign(art,{
@@ -3397,16 +3438,16 @@ Object.assign(art,{
 });
 const DLEVEL2={title:'The Raptor Run',count:15,countStyle:'track',winText:'You followed<br>the tracks!',item:ITEM_BUG,noBig:true,pet:{id:'eddieS',n:'Eddie',w:104,h:60},names:['trex','velo','deino','allo','irri','spino','baryonyx','carno','giga','dilo','utah'],
   pages:[
-   {t:'Rex and Archie go for a walk. Then a little dino runs past them. Zip! It is so fast!',a:'e1'},
-   {t:'The little dino is a Deinonychus. His name is Eddie. Eddie has a big claw on each foot, and he can run on his back legs.',a:'e2'},
+   {t:'Zip! A little dino runs past Rex and Archie.',a:'e1'},
+   {t:'It is Eddie the Deinonychus. He has a big claw on each foot.',a:'e2'},
    {game:'count'},
    {game:'add'},
-   {t:'Eddie wants a race. Ready, set, go! Rex runs. Archie runs. But Eddie runs the fastest of all!',a:'e3'},
+   {t:'Eddie wants a race. Ready, set, go! Eddie wins!',a:'e3'},
    {game:'name'},
-   {t:'Then they hear a big stomp. Stomp, stomp, stomp! It is an Allosaurus! Rex and Eddie hide in the ferns.',a:'e4'},
+   {t:'Stomp, stomp! An Allosaurus! Rex and Eddie hide.',a:'e4'},
    {game:'read'},
-   {t:'But the Allosaurus just wants to play! Eddie, Archie, Rex and the Allosaurus play tag all day. What fun!',a:'e5'},
-   {fact:true,t:'Did you know? Deinonychus had a big curved claw on each foot, like a hook. It was about as long as a car, it had feathers, and it was a very fast runner!',a:'e6'}
+   {t:'The Allosaurus just wants to play! They all play tag.',a:'e5'},
+   {fact:true,t:'Did you know? Deinonychus had feathers. It could run very fast!',a:'e6'}
   ],
   countTip:'Eddie left footprints in the mud! Count them down from 15 to follow him.',countWin:'You found Eddie! Now let\'s help him count his bugs.',
   addN:3,addMin:1,addMax:9,addTip:'Eddie loves bugs! Count the bugs, then tap the answer.',addWin:'Great sums! Tap Next for the big race.',
@@ -3427,16 +3468,16 @@ Object.assign(art,{
 });
 const DLEVEL3={title:'The Spiky Swamp',count:20,countStyle:'leaf',winText:'You found all<br>the leaves!',item:ITEM_LEAF,noBig:true,pet:{id:'chunkyS',n:'Chunky',w:106,h:54},names:['stego','kentro','chung','tri','styraco','centro','spino','allo'],
   pages:[
-   {t:'Rex, Archie and Eddie go to the swamp. It is wet and muddy. Splash, splash! Eddie gets mud on his tail.',a:'f1'},
-   {t:'In the swamp they meet a little dino with spikes and plates on his back. He is a Chungkingosaurus! His name is Chunky.',a:'f2'},
+   {t:'The dinos go to the swamp. Splash! Eddie gets mud on his tail.',a:'f1'},
+   {t:'They meet Chunky the Chungkingosaurus. He has spikes on his back.',a:'f2'},
    {game:'count'},
    {game:'add'},
-   {t:'Chunky is hungry. He munches on ferns and leaves. Munch, munch, munch! Then he swings his spiky tail. Swish!',a:'f3'},
+   {t:'Chunky munches ferns. Munch, munch! Then he swings his tail. Swish!',a:'f3'},
    {game:'name'},
-   {t:'Then a big Kentrosaurus comes to the swamp. It has long, sharp spikes on its back and tail. "That is my mum!" says Chunky.',a:'f4'},
+   {t:'A big Kentrosaurus comes. "That is my mum!" says Chunky.',a:'f4'},
    {game:'read'},
-   {t:'Chunky\'s mum gives the dinos a ride across the swamp. Rex sits on top. What a bumpy ride! Chunky swims next to them.',a:'f5'},
-   {fact:true,t:'Did you know? Kentrosaurus had long, sharp spikes on its back, tail and shoulders to keep it safe. Its name means spiky lizard!',a:'f6'}
+   {t:'Chunky\'s mum gives them a ride. What a bumpy ride!',a:'f5'},
+   {fact:true,t:'Did you know? Kentrosaurus means spiky lizard. Its spikes kept it safe.',a:'f6'}
   ],
   countTip:'Chunky dropped his leaves in the swamp! Count them down from 20 to find them all.',countWin:'You found the leaves! Now let\'s do some leaf sums with Chunky.',
   addN:3,addMin:1,addMax:9,addTip:'Chunky loves leaves! Count the leaves, then tap the answer.',addWin:'Great sums! Tap Next to see Chunky eat.',
@@ -3456,16 +3497,16 @@ Object.assign(art,{
 });
 const DLEVEL4={title:'The Tall Trees',count:25,countStyle:'tree',winText:'You counted<br>the trees!',item:ITEM_FRUIT,noBig:true,pet:{id:'stretchS',n:'Stretch',w:100,h:64},names:['brachio','diplo','plateo','argentino','giga','carno','eoraptor','kentro'],
   pages:[
-   {t:'Rex and his pals go to the tall trees. The trees are so big! They have lots of green leaves at the top.',a:'g1'},
-   {t:'Next to a tree is a little dino with a long neck. He is a Plateosaurus. His name is Stretch.',a:'g2'},
+   {t:'The dinos go to the tall trees. The leaves are up high.',a:'g1'},
+   {t:'They meet Stretch the Plateosaurus. He has a long neck.',a:'g2'},
    {game:'count'},
    {game:'add'},
-   {t:'Stretch wants the leaves at the top of the tree, but he is too small. He stretches up and up. He cannot get them!',a:'g3'},
+   {t:'Stretch stretches up and up. He cannot reach the leaves!',a:'g3'},
    {game:'name'},
-   {t:'Then a huge Brachiosaurus comes. It is as tall as a house! It bends its long neck down and gives Stretch some leaves.',a:'g4'},
+   {t:'A huge Brachiosaurus bends down. It gives Stretch some leaves.',a:'g4'},
    {game:'read'},
-   {t:'Stretch munches the leaves. Yum! "When I grow up, I will be big and tall too!" he says. Rex gives him a big grin.',a:'g5'},
-   {fact:true,t:'Did you know? Brachiosaurus could lift its head as high as a four storey building. Its front legs were longer than its back legs, so it could reach the leaves at the very top of the trees!',a:'g6'}
+   {t:'Yum! "I will be tall too one day!" says Stretch.',a:'g5'},
+   {fact:true,t:'Did you know? Brachiosaurus was as tall as a big building!',a:'g6'}
   ],
   countTip:'Stretch is looking for the biggest tree! Count the trees down from 25.',countWin:'You counted the trees! Now let\'s count some apples with Stretch.',
   addN:3,addMin:1,addMax:9,addTip:'Stretch loves apples! Count the apples, then tap the answer.',addWin:'Great sums! Tap Next. Can Stretch reach the leaves?',
@@ -3487,16 +3528,16 @@ Object.assign(art,{
 });
 const DLEVEL5={title:'The Armoured Valley',count:30,countStyle:'rock',winText:'You found all<br>the rocks!',item:ITEM_BERRY,noBig:true,pet:{id:'bumpyS',n:'Bumpy',w:104,h:50},names:['ankylo','euoplo','minmi','edmonto','pachy','parasaur','corytho','iguano','carno','stego'],
   pages:[
-   {t:'Rex and his pals go to a rocky valley. There are big rocks and lots of hills. "Look!" says Stretch. "That rock is moving!"',a:'h1'},
-   {t:'It is not a rock. It is a little dino with hard bumps on his back! He is a Minmi. His name is Bumpy.',a:'h2'},
+   {t:'The dinos go to a rocky valley. "Look! That rock is moving!"',a:'h1'},
+   {t:'It is not a rock! It is Bumpy the Minmi.',a:'h2'},
    {game:'count'},
    {game:'add'},
-   {t:'Then a big Carnotaurus runs up. It has two horns on its head. Stomp, stomp! Bumpy tucks in his legs and hides under his hard back.',a:'h3'},
+   {t:'Stomp! A Carnotaurus runs up. Bumpy hides under his hard back.',a:'h3'},
    {game:'name'},
-   {t:'Then a huge Ankylosaurus comes. It swings its big club tail. Thwack! The Carnotaurus runs off as fast as it can.',a:'h4'},
+   {t:'A huge Ankylosaurus swings its club tail. Thwack! The Carnotaurus runs off.',a:'h4'},
    {game:'read'},
-   {t:'"That is my dad!" says Bumpy. "When I grow up, I will have a big club tail too!" Rex and his pals give a big cheer.',a:'h5'},
-   {fact:true,t:'Did you know? Ankylosaurus was covered in hard, bony plates, like a tank. Even its eyelids had armour! It could swing its heavy tail club to keep a T. rex away.',a:'h6'}
+   {t:'"That is my dad!" says Bumpy. Hooray!',a:'h5'},
+   {fact:true,t:'Did you know? Ankylosaurus was like a tank. Even its eyelids had armour!',a:'h6'}
   ],
   countTip:'Which rock is Bumpy? Count the rocks down from 30 to find him.',countWin:'You found Bumpy! Now let\'s count some berries with him.',
   addN:3,addMin:1,addMax:9,addTip:'Bumpy loves berries! Count the berries, then tap the answer.',addWin:'Great sums! Tap Next. Who is stomping up?',
@@ -3525,16 +3566,16 @@ Object.assign(art,{
 });
 const OLEVEL1={title:'The Deep Blue Sea',count:20,countStyle:'shell',winText:'You found all<br>the shells!',item:ITEM_SEAFISH,noBig:true,pet:{id:'pipS',n:'Pip',w:100,h:62},names:['plesio','elasmo','lio','mosa','ichthyo','megalodon','gwhite','squid','orca','archelon'],
   pages:[
-   {t:'Shelly the sea turtle swims in the deep blue sea. The sun is hot, but the sea is cool. Splash!',a:'o1'},
-   {t:'Shelly sees a little sea reptile with four flippers and a long neck. He is a Plesiosaurus. His name is Pip.',a:'o2'},
+   {t:'Shelly the sea turtle swims in the sea. Splash!',a:'o1'},
+   {t:'She meets Pip the Plesiosaurus. He has four flippers.',a:'o2'},
    {game:'count'},
    {game:'add'},
-   {t:'"I am lost," says Pip. "I cannot find my mum." Shelly and Pip swim down, down, down to look for her.',a:'o3'},
+   {t:'"I am lost," says Pip. They swim down to find his mum.',a:'o3'},
    {game:'name'},
-   {t:'Then a big Mosasaurus swims up with its mouth open! It has lots of sharp teeth. Pip and Shelly hide in the weeds.',a:'o4'},
+   {t:'A big Mosasaurus swims up! Pip and Shelly hide in the weeds.',a:'o4'},
    {game:'read'},
-   {t:'Then they see a huge sea reptile with a very, very long neck. "Mum!" says Pip. It is an Elasmosaurus. Pip gives his mum a big hug.',a:'o5'},
-   {fact:true,t:'Did you know? Elasmosaurus had more than seventy bones in its neck. That is ten times more than a giraffe! Its neck was longer than a car.',a:'o6'}
+   {t:'"Mum!" says Pip. She is an Elasmosaurus. Big hug!',a:'o5'},
+   {fact:true,t:'Did you know? Elasmosaurus had a neck longer than a car!',a:'o6'}
   ],
   countTip:'Pip dropped his shells! Count them down from 20 to find them all.',countWin:'You found the shells! Now let\'s count some fish with Pip.',
   addN:3,addMin:1,addMax:9,addTip:'Pip loves fish! Count the fish, then tap the answer.',addWin:'Great sums! Tap Next. Can they find Pip\'s mum?',
@@ -3557,16 +3598,16 @@ Object.assign(art,{
 });
 const OLEVEL2={title:'Shark Reef',count:25,countStyle:'star',winText:'You found all<br>the starfish!',item:ITEM_SHRIMP,noBig:true,pet:{id:'cookieS',n:'Cookie',w:104,h:52},names:['megalodon','gwhite','thresher','cookie','whaleshark','tigershark','orca','squid','mosa','lio'],
   pages:[
-   {t:'Shelly and Pip swim to the reef. The reef has lots of coral. It is red, pink and orange. Fish dart in and out.',a:'rf1'},
-   {t:'In the coral is a little shark with a dark band on its neck. It is a cookiecutter shark. Her name is Cookie.',a:'rf2'},
+   {t:'Shelly and Pip swim to the reef. The coral is pink and red.',a:'rf1'},
+   {t:'They meet Cookie the cookiecutter shark.',a:'rf2'},
    {game:'count'},
    {game:'add'},
-   {t:'Cookie can glow in the dark! Her belly lights up. "I take little round bites, like a cookie cutter," she says. Chomp!',a:'rf3'},
+   {t:'Cookie\'s belly can glow in the dark! Chomp!',a:'rf3'},
    {game:'name'},
-   {t:'Then a thresher shark swims past. It has a very long tail. Swish! Then a big great white shark swims up. Everyone hides in the coral.',a:'rf4'},
+   {t:'A great white shark swims up! They all hide in the coral.',a:'rf4'},
    {game:'read'},
-   {t:'The great white swims past them and off into the deep blue. "Phew!" says Pip. Cookie does a happy flip.',a:'rf5'},
-   {fact:true,t:'Did you know? Megalodon was the biggest shark that ever lived. It was longer than a bus, and one of its teeth was bigger than your hand!',a:'rf6'}
+   {t:'The shark swims off. "Phew!" says Pip.',a:'rf5'},
+   {fact:true,t:'Did you know? Megalodon was longer than a bus. Its tooth was bigger than your hand!',a:'rf6'}
   ],
   countTip:'The starfish are hiding in the reef! Count them down from 25 to find them all.',countWin:'You found the starfish! Now let\'s count some shrimp with Cookie.',
   addN:3,addMin:1,addMax:9,addTip:'Cookie loves shrimp! Count the shrimp, then tap the answer.',addWin:'Great sums! Tap Next to see Cookie glow.',
@@ -3586,16 +3627,16 @@ Object.assign(art,{
 });
 const OLEVEL3={title:'Mosasaur Bay',count:30,countStyle:'bubble',winText:'You popped all<br>the bubbles!',item:ITEM_ZIPFISH,noBig:true,pet:{id:'zipS',n:'Zip',w:110,h:46},names:['mosa','tylo','platecarpus','krono','dunk','lio','elasmo','ichthyo','archelon','whaleshark'],
   pages:[
-   {t:'Shelly, Pip and Cookie swim to a big, quiet bay. The water is warm and green. Lots of fish swim in the kelp.',a:'b1'},
-   {t:'On the sand is a little sea lizard with a long tail and four flippers. He is a Platecarpus. His name is Zip.',a:'b2'},
+   {t:'The pals swim to a warm bay. Fish swim in the kelp.',a:'b1'},
+   {t:'They meet Zip the Platecarpus. He has a long tail.',a:'b2'},
    {game:'count'},
    {game:'add'},
-   {t:'"I am the fastest swimmer in the bay!" says Zip. He wiggles his long tail and zooms off. Zoom!',a:'b3'},
+   {t:'"I am the fastest!" says Zip. Zoom!',a:'b3'},
    {game:'name'},
-   {t:'Then a big Tylosaurus swims up. It has a long, pointy nose. Then a Dunkleosteus glides past. Its head is as hard as a helmet!',a:'b4'},
+   {t:'A Tylosaurus swims up. Then a Dunkleosteus glides past.',a:'b4'},
    {game:'read'},
-   {t:'Then the biggest sea lizard of all swims up. It is a Mosasaurus! "That is my big sister," says Zip. She gives them all a ride on her back.',a:'b5'},
-   {fact:true,t:'Did you know? Mosasaurus was a giant sea lizard, not a dinosaur! Its cousins today might be lizards like the Komodo dragon, and snakes.',a:'b6'}
+   {t:'A huge Mosasaurus comes. "That is my sister!" says Zip.',a:'b5'},
+   {fact:true,t:'Did you know? Mosasaurus was a sea lizard, not a dinosaur!',a:'b6'}
   ],
   countTip:'Zip blew lots of bubbles! Count them down from 30.',countWin:'You counted the bubbles! Now let\'s count some fish with Zip.',
   addN:3,addMin:1,addMax:9,addTip:'Zip loves fish! Count the fish, then tap the answer.',addWin:'Great sums! Tap Next to see Zip zoom.',
@@ -3615,16 +3656,16 @@ Object.assign(art,{
 });
 const OLEVEL4={title:'The Midnight Zone',count:35,countStyle:'glow',winText:'You found all<br>the lights!',item:ITEM_LANTERN,noBig:true,pet:{id:'glowS',n:'Glow',w:96,h:80},names:['squid','giantsquid','angler','spermwhale','bluewhale','gulper','dumbo','goblinshark','orca','megalodon'],
   pages:[
-   {t:'Shelly and her pals swim down, down, down. The sea gets darker and darker. This is the midnight zone. There is no sun at all!',a:'m1'},
-   {t:'Then they see a little light bobbing in the dark. It is on the head of a fish with lots of sharp teeth. She is an anglerfish. Her name is Glow.',a:'m2'},
+   {t:'The pals swim down, down, down. It gets very dark.',a:'m1'},
+   {t:'They see a light. It is Glow the anglerfish!',a:'m2'},
    {game:'count'},
    {game:'add'},
-   {t:'"I use my light to find my way," says Glow. "And to find a snack!" Then a big sperm whale dives past them. It is hunting for squid.',a:'m3'},
+   {t:'"My light helps me find a snack," says Glow.',a:'m3'},
    {game:'name'},
-   {t:'Then two long arms come out of the dark. It is a colossal squid! The sperm whale and the squid have a big tug of war. Tug, tug!',a:'m4'},
+   {t:'A sperm whale and a colossal squid have a tug of war!',a:'m4'},
    {game:'read'},
-   {t:'The squid gets away and zooms off into the dark. Then the pals swim up, up, up to the sun. "That was the best trip ever!" says Pip.',a:'m5'},
-   {fact:true,t:'Did you know? The colossal squid has the biggest eyes of any animal. Each eye is as big as a dinner plate! It needs big eyes to see in the dark.',a:'m6'}
+   {t:'The squid zooms off. The pals swim up to the sun.',a:'m5'},
+   {fact:true,t:'Did you know? The colossal squid has eyes as big as plates!',a:'m6'}
   ],
   countTip:'Glow wants to find her friends\' lights! Count them down from 35.',countWin:'You found the lights! Now let\'s count some lanternfish with Glow.',
   addN:3,addMin:1,addMax:9,addTip:'Lanternfish glow in the dark! Count them, then tap the answer.',addWin:'Great sums! Tap Next. Who is diving down?',
@@ -3646,16 +3687,16 @@ Object.assign(art,{
 });
 const OLEVEL5={title:'The Abyssal Zone',count:40,countStyle:'pearl',winText:'You found all<br>the pearls!',item:ITEM_SNOW,noBig:true,pet:{id:'crunchS',n:'Crunch',w:110,h:58},names:['isopod','tripod','frilledshark','vampire','barreleye','blobfish','dumbo','gulper','angler','goblinshark'],
   pages:[
-   {t:'Shelly and her pals swim down even deeper. Down, down, down to the very bottom of the sea. This is the abyssal zone. It is dark and very cold.',a:'a1'},
-   {t:'On the sea floor is a little bug with lots of legs and a hard shell. It is a giant isopod. His name is Crunch.',a:'a2'},
+   {t:'The pals swim to the very bottom of the sea. It is so cold!',a:'a1'},
+   {t:'They meet Crunch the giant isopod. He has lots of legs.',a:'a2'},
    {game:'count'},
    {game:'add'},
-   {t:'A tripod fish stands on the mud on three long fins. Then a frilled shark swims past. It has lots and lots of tiny sharp teeth!',a:'a3'},
+   {t:'A tripod fish stands on three fins. A frilled shark swims past.',a:'a3'},
    {game:'name'},
-   {t:'Then they find hot water bubbling up from the rocks. It is a hot vent! Tube worms and yeti crabs live there. A vampire squid pulls its cape over its head.',a:'a4'},
+   {t:'Hot water bubbles up from a vent. Crabs and worms live there.',a:'a4'},
    {game:'read'},
-   {t:'"You are the bravest explorers in the sea!" says Crunch. Shelly gives him a big hug. Then the pals swim all the way back up to the sun.',a:'a5'},
-   {fact:true,t:'Did you know? Giant isopods can go a very long time without eating. One giant isopod in an aquarium did not eat for more than five years!',a:'a6'}
+   {t:'"You are so brave!" says Crunch. Then they swim home.',a:'a5'},
+   {fact:true,t:'Did you know? A giant isopod did not eat for five years!',a:'a6'}
   ],
   countTip:'Crunch hid his pearls in the mud! Count them down from 40.',countWin:'You found the pearls! Now let\'s count some sea snow with Crunch.',
   addN:3,addMin:1,addMax:9,addTip:'Sea snow is food that floats down from above. Count it, then tap the answer.',addWin:'Great sums! Tap Next. Who lives down here?',
@@ -3828,16 +3869,16 @@ Object.assign(art,{
 });
 const RLEVEL1={title:'Snake Jungle',count:25,countStyle:'egg',winText:'You found all<br>the eggs!',item:ITEM_RBUG,noBig:true,pet:{id:'wiggleS',n:'Wiggle',w:104,h:58},names:['titanoboa','anaconda','python','cobra','rattle','grasssnake','saltie','frilled','komodo','dimetro','lago'],
   pages:[
-   {t:'Ronan, meet Ziggy the chameleon! Ziggy lives in a hot, steamy jungle. He can change colour, and his eyes can look two ways at once!',a:'j1'},
-   {t:'Ziggy hears a little hiss. Hiss! Under a big leaf is a small green snake. "Hello," says the snake. "My name is Wiggle."',a:'j2'},
+   {t:'Meet Ziggy the chameleon! He can change colour.',a:'j1'},
+   {t:'Hiss! A little green snake. "I am Wiggle," he says.',a:'j2'},
    {game:'count'},
    {game:'add'},
-   {t:'Wiggle shows Ziggy the jungle. They see a king cobra with a big hood, and a rattlesnake that shakes its tail. Rattle, rattle! "They are my cousins," says Wiggle.',a:'j3'},
+   {t:'They see a cobra and a rattlesnake. Rattle, rattle!',a:'j3'},
    {game:'name'},
-   {t:'Then the ground shakes. Out of the river slides the biggest snake they have ever seen. It is longer than a bus! It is a Titanoboa.',a:'j4'},
+   {t:'The ground shakes. A huge Titanoboa slides out of the river!',a:'j4'},
    {game:'read'},
-   {t:'"That is my great, great, great granny," says Wiggle. The Titanoboa gives them a slow, sleepy smile, then slides back into the river. Splash!',a:'j5'},
-   {fact:true,t:'Did you know? Titanoboa was the biggest snake that ever lived. It was as long as a school bus! And here is a snake fact: snakes smell things with their tongues.',a:'j6'}
+   {t:'"That is my great granny!" says Wiggle. Splash!',a:'j5'},
+   {fact:true,t:'Did you know? Titanoboa was as long as a school bus! Snakes smell with their tongues.',a:'j6'}
   ],
   countTip:'Wiggle\'s eggs rolled away! Count them down from 25.',countWin:'You found the eggs! Now let\'s count some bugs with Wiggle.',
   addN:3,addMin:1,addMax:9,addTip:'Count the bugs, then tap the answer.',addWin:'Great sums! Tap Next to meet Wiggle\'s cousins.',
@@ -3873,15 +3914,15 @@ Object.assign(art,{
 });
 const RLEVEL2={title:'Croc River',count:30,countStyle:'leaf',winText:'You found all<br>the leaves!',item:ITEM_RFISH,noBig:true,pet:{id:'gullyS',n:'Gully',w:112,h:40},names:['gharial','saltie','gator','deino2','titanoboa','anaconda','komodo','dimetro','lago','frilled'],
   pages:[
-   {t:'Ziggy and Wiggle float down a wide, brown river on a big leaf. The sun is hot. Logs drift past them. But wait... one log just blinked!',a:'k1'},
-   {t:'It is not a log. It is a little gharial with a long, thin snout. "Hi," she says. "I am Gully. Do not worry, I only eat fish!"',a:'k2'},
+   {t:'Ziggy and Wiggle float down a river. One log blinks!',a:'k1'},
+   {t:'It is Gully the gharial. "I only eat fish!" she says.',a:'k2'},
    {game:'count'},{game:'add'},
-   {t:'Gully takes them to see her big cousins. A saltwater crocodile is lying in the sun with its mouth open. An alligator floats in the reeds. Only its eyes poke up.',a:'k3'},
+   {t:'They see a big croc in the sun. An alligator hides in the reeds.',a:'k3'},
    {game:'name'},
-   {t:'Then the water bubbles. Up comes a giant croc with a huge, wide head. It is a Deinosuchus! It is as long as a bus, and it lived long, long ago.',a:'k4'},
+   {t:'Up comes a giant Deinosuchus! It is as long as a bus.',a:'k4'},
    {game:'read'},
-   {t:'"Welcome to my river," says the Deinosuchus in a deep, rumbly voice. He gives Ziggy, Wiggle and Gully a ride on his bumpy back. What a wild ride!',a:'k5'},
-   {fact:true,t:'Did you know? Crocodiles cannot stick out their tongues! And a crocodile grows new teeth again and again. It can have thousands of teeth in its whole life.',a:'k6'}
+   {t:'The Deinosuchus gives them a ride. What a wild ride!',a:'k5'},
+   {fact:true,t:'Did you know? A crocodile can grow thousands of teeth!',a:'k6'}
   ],
   countTip:'Leaves are floating down the river! Count them down from 30.',countWin:'You counted the leaves! Now let\'s count some fish with Gully.',
   addN:3,addMin:1,addMax:9,addTip:'Count the fish, then tap the answer.',addWin:'Great sums! Tap Next to meet Gully\'s cousins.',
@@ -3890,15 +3931,15 @@ const RLEVEL2={title:'Croc River',count:30,countStyle:'leaf',winText:'You found 
   end:'You rode a giant croc, Ronan!',endArt:'k5',reward:'dino-croc',rewardArt:()=>`<svg viewBox="0 90 320 110">${drawDino('gharial',{size:1.5})}</svg>`,rewardText:'You found a<br>gharial!'};
 const RLEVEL3={title:'Lizard Desert',count:35,countStyle:'rock',winText:'You found all<br>the rocks!',item:ITEM_CRICKET,noBig:true,pet:{id:'pricklesS',n:'Prickles',w:104,h:50},names:['thorny','frilled','komodo','chameleon','dimetro','lago','saltie','cobra','rattle','tortoise'],
   pages:[
-   {t:'Next, the pals go to the desert. The sand is red and hot, and there are big rocks everywhere. Ziggy changes colour to match the sand. Now he is red too!',a:'z1'},
-   {t:'A little lizard covered in spikes walks up. "G\'day!" he says. "I am a thorny devil. My name is Prickles." He can drink water through his skin!',a:'z2'},
+   {t:'The pals go to the hot red desert. Ziggy turns red too!',a:'z1'},
+   {t:'They meet Prickles the thorny devil. He is covered in spikes.',a:'z2'},
    {game:'count'},{game:'add'},
-   {t:'Prickles takes them to meet his friends. A frilled lizard opens its big orange frill and runs on its back legs. Then a Komodo dragon licks the air with its long tongue.',a:'z3'},
+   {t:'A frilled lizard opens its frill. A Komodo dragon licks the air.',a:'z3'},
    {game:'name'},
-   {t:'Behind a big rock is a very old animal with a huge sail on its back. It is a Dimetrodon! Then a little Lagosuchus with long legs zips past. Zoom!',a:'z4'},
+   {t:'A Dimetrodon has a big sail on its back. Zoom! A Lagosuchus zips past.',a:'z4'},
    {game:'read'},
-   {t:'The sun goes down, and the desert turns pink and orange. Prickles waves goodbye. "Come back soon!" he says. Ziggy turns pink to match the sky.',a:'z5'},
-   {fact:true,t:'Did you know? The Komodo dragon is the biggest lizard in the world. It can be longer than your bed! And Dimetrodon was not a dinosaur. It lived even before the dinosaurs.',a:'z6'}
+   {t:'The sky turns pink. Ziggy turns pink too!',a:'z5'},
+   {fact:true,t:'Did you know? The Komodo dragon is the biggest lizard in the world!',a:'z6'}
   ],
   countTip:'Prickles is hiding behind a rock! Count the rocks down from 35.',countWin:'You found Prickles! Now let\'s count some ants.',
   addN:3,addMin:1,addMax:9,addTip:'Prickles loves ants! Count them, then tap the answer.',addWin:'Great sums! Tap Next to meet Prickles\' friends.',
@@ -3907,15 +3948,15 @@ const RLEVEL3={title:'Lizard Desert',count:35,countStyle:'rock',winText:'You fou
   end:'You explored the desert, Ronan!',endArt:'z5',reward:'dino-lizard',rewardArt:()=>`<svg viewBox="60 80 260 120">${drawDino('thorny',{size:1.8})}</svg>`,rewardText:'You found a<br>thorny devil!'};
 const RLEVEL4={title:'Turtle Island',count:40,countStyle:'shell',winText:'You found all<br>the shells!',item:ITEM_BERRY2,noBig:true,pet:{id:'pebbleS',n:'Pebble',w:90,h:60},names:['boxturtle','snapper','greenturtle','tortoise','archelon','gharial','komodo','titanoboa','dimetro','thorny'],
   pages:[
-   {t:'Last of all, the pals sail to a little island in the sea. There are palm trees and soft, white sand. Something slow is walking along the beach.',a:'ti1'},
-   {t:'It is a little box turtle with a round shell. "Hello," she says slowly. "I... am... Pebble." She pulls her head into her shell, then pops it back out. Peekaboo!',a:'ti2'},
+   {t:'The pals sail to a little island. Something slow is on the sand.',a:'ti1'},
+   {t:'It is Pebble the box turtle. Peekaboo! She hides in her shell.',a:'ti2'},
    {game:'count'},{game:'add'},
-   {t:'Pebble takes them to see a snapping turtle with a spiky shell. Snap! Then baby sea turtles hatch on the beach and run down to the waves.',a:'ti3'},
+   {t:'A snapping turtle goes snap! Baby turtles run to the sea.',a:'ti3'},
    {game:'name'},
-   {t:'At the top of the island lives a giant tortoise. He is huge and very, very old. "I am one hundred and fifty years old," he says. "I have lived here longer than anyone."',a:'ti4'},
+   {t:'A giant tortoise lives here. He is very, very old!',a:'ti4'},
    {game:'read'},
-   {t:'The giant tortoise gives everyone a ride around the island. Ziggy, Wiggle, Gully and Prickles all climb on. Slowly, slowly, they watch the sun go down. What a great adventure!',a:'ti5'},
-   {fact:true,t:'Did you know? Giant tortoises can live for more than 150 years! And sea turtles have been swimming in the sea since the time of the dinosaurs.',a:'ti6'}
+   {t:'The tortoise gives them all a ride. Slowly, slowly!',a:'ti5'},
+   {fact:true,t:'Did you know? Giant tortoises can live for more than 150 years!',a:'ti6'}
   ],
   countTip:'Shells are all over the beach! Count them down from 40.',countWin:'You found the shells! Now let\'s count some apples with Pebble.',
   addN:3,addMin:1,addMax:9,addTip:'Pebble loves apples! Count them, then tap the answer.',addWin:'Great sums! Tap Next. Snap!',
@@ -4051,15 +4092,15 @@ Object.assign(art,{
 });
 const ALEVEL1={title:"Bongo's Jungle",count:25,countStyle:'banana',winText:'You found all<br>the bananas!',item:ITEM_BANANA,noBig:true,pet:{id:'tinyS',n:'Tiny',w:96,h:66},names:['elephant','giraffe','rhino','hippo','lion','tiger','cheetah','zebra','polar','panda'],
   pages:[
-   {t:'Ronan, meet Bongo! Bongo is a big, strong gorilla. He lives in the green jungle, and he loves to eat bananas. He beats his chest. Thump, thump!',a:'an1'},
-   {t:'Bongo hears a little squeak. A baby elephant is stuck in the mud! "Help!" she says. "My name is Tiny, and I can not get out."',a:'an2'},
+   {t:'Meet Bongo the gorilla! He loves bananas. Thump, thump!',a:'an1'},
+   {t:'A baby elephant is stuck in the mud! "Help! I am Tiny."',a:'an2'},
    {game:'count'},{game:'add'},
-   {t:'Bongo pulls and pulls, but Tiny is too big. Then a tall giraffe and a strong rhino come to help. They all pull together. Pop! Tiny is free!',a:'an3'},
+   {t:'A giraffe and a rhino help. They all pull. Pop! Tiny is free!',a:'an3'},
    {game:'name'},
-   {t:'Tiny takes them to the river to wash off the mud. A hippo yawns a giant yawn. A lion with a big mane is having a drink. Roar!',a:'an4'},
+   {t:'Tiny washes in the river. A hippo yawns. A lion roars!',a:'an4'},
    {game:'read'},
-   {t:'Tiny\'s mum comes stomping out of the trees. She gives Tiny a big hug with her trunk. "Thank you, Bongo!" she says. Bongo does a happy dance.',a:'an5'},
-   {fact:true,t:'Did you know? Gorillas are the biggest apes in the world. A big gorilla is much, much stronger than a person! And elephants use their trunks to smell, to drink and to give hugs.',a:'an6'}
+   {t:'Tiny\'s mum gives her a big hug. Bongo does a dance!',a:'an5'},
+   {fact:true,t:'Did you know? Gorillas are the biggest apes. Elephants hug with their trunks!',a:'an6'}
   ],
   countTip:'Bongo dropped his bananas! Count them down from 25.',countWin:'You found the bananas! Now let\'s do some banana sums.',
   addN:3,addMin:1,addMax:9,addTip:'Count the bananas, then tap the answer.',addWin:'Great sums! Tap Next. Can they get Tiny out?',
@@ -4089,41 +4130,41 @@ Object.assign(art,{
  an21:()=>`${ANIGHT()}${D('leopard',260,180,220,{size:1.1})}${BONGO(60,210,160)}${D('babyele',430,260,120,{size:1.5})}`
 });
 const ALEVEL2={title:'The Savanna',count:30,countStyle:'banana',winText:'You found all<br>the bananas!',item:ITEM_BANANA,noBig:true,pet:{id:'tinyS',n:'Tiny',w:96,h:66},names:['zebra','giraffe','lion','cheetah','elephant','rhino','hippo','leopard'],pages:[
- {t:'Bongo and Tiny go to the savanna. The grass is long and yellow, and the sun is hot. Zebras and giraffes are munching on the trees.',a:'an7'},
- {t:'Zoom! A cheetah runs past, faster than anything Bongo has ever seen. "Let\'s have a race!" says Tiny. But the cheetah wins by a mile.',a:'an8'},
+ {t:'Bongo and Tiny go to the savanna. Zebras munch the grass.',a:'an7'},
+ {t:'Zoom! A cheetah runs past. It is so fast!',a:'an8'},
  {game:'count'},{game:'add'},
- {t:'Under a big tree, a lion with a fluffy mane is resting with two cheetah cubs. "Shhh," says the lion. "The babies are sleeping."',a:'an9'},
+ {t:'A lion rests under a tree. "Shhh! The cubs are asleep."',a:'an9'},
  {game:'name'},
- {t:'All the animals walk to the water hole for a drink. Tiny sprays water with her trunk. Splash! The zebras jump back, and everyone laughs.',a:'an10'},
+ {t:'Tiny sprays water with her trunk. Splash! Everyone laughs.',a:'an10'},
  {game:'read'},
- {t:'As the sun goes down, Tiny\'s mum comes to take her home. "Thank you for a fun day, Bongo!" says Tiny. Bongo waves goodbye.',a:'an11'},
- {fact:true,t:'Did you know? The cheetah is the fastest land animal in the world. It can run as fast as a car on a big road! Every zebra has its own stripes, a bit like a fingerprint.',a:'an8'}],
+ {t:'The sun goes down. Tiny waves goodbye.',a:'an11'},
+ {fact:true,t:'Did you know? The cheetah is the fastest land animal!',a:'an8'}],
  countTip:'Count the bananas, from 30 down!',countWin:'You found the bananas! Now let\'s do some banana sums.',addN:3,addMin:1,addMax:9,addTip:'Count the bananas, then tap the answer.',addWin:'Great sums! Tap Next. Who is resting under the tree?',
  nameTip:'Which animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your animals! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You explored the savanna, Ronan!',endArt:'an11',reward:'dino-gentle',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('zebra',{size:1.3})}</svg>`,rewardText:'You found a<br>zebra!'};
 const ALEVEL3={title:'The Icy North',count:35,countStyle:'banana',winText:'You found all<br>the bananas!',item:ITEM_BANANA,noBig:true,pet:{id:'tinyS',n:'Tiny',w:96,h:66},names:['polar','arcticfox','reindeer','panda','tiger','elephant','rhino','zebra'],pages:[
- {t:'Brrr! Bongo goes all the way to the icy north. Everything is white with snow. He puts on a big woolly hat to keep warm.',a:'an12'},
- {t:'On the ice, a little polar bear cub is crying. "Help! I can not find my mum," she says. "My name is Snowball."',a:'an13'},
+ {t:'Brrr! Bongo goes to the icy north. He puts on a hat.',a:'an12'},
+ {t:'A polar bear cub is lost. "I am Snowball," she says.',a:'an13'},
  {game:'count'},{game:'add'},
- {t:'Bongo and Snowball go looking. An arctic fox with a white fluffy tail trots by. Then a reindeer with big antlers says, "I saw a big bear over the hill!"',a:'an14'},
+ {t:'A white fox trots by. A reindeer says, "I saw a big bear!"',a:'an14'},
  {game:'name'},
- {t:'Over the hill, there is a huge polar bear. "Mum!" shouts Snowball. Her mum gives her a big, warm bear hug.',a:'an15'},
+ {t:'There is Snowball\'s mum! Big bear hug!',a:'an15'},
  {game:'read'},
- {t:'That night, green and purple lights dance across the sky. "That is the northern lights," says Snowball\'s mum. Bongo thinks it is the prettiest thing he has ever seen.',a:'an16'},
- {fact:true,t:'Did you know? A polar bear\'s fur looks white, but its skin is black! The black skin soaks up the warm sun.',a:'an15'}],
+ {t:'Green lights dance in the sky. So pretty!',a:'an16'},
+ {fact:true,t:'Did you know? A polar bear has black skin under its white fur!',a:'an15'}],
  countTip:'Count the bananas, from 35 down!',countWin:'You found the bananas! Now let\'s do some banana sums.',addN:3,addMin:1,addMax:9,addTip:'Count the bananas, then tap the answer.',addWin:'Great sums! Tap Next to look for Snowball\'s mum.',
  nameTip:'Which animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your animals! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You helped Snowball find her mum, Ronan!',endArt:'an16',reward:'dino-north',rewardArt:()=>`<svg viewBox="40 60 260 160">${drawDino('arcticfox',{size:1.6})}</svg>`,rewardText:'You found an<br>arctic fox!'};
 const ALEVEL4={title:'Night Safari',count:40,countStyle:'banana',winText:'You found all<br>the bananas!',item:ITEM_BANANA,noBig:true,pet:{id:'tinyS',n:'Tiny',w:96,h:66},names:['leopard','lion','tiger','hippo','elephant','giraffe','zebra','cheetah'],pages:[
- {t:'It is night time in the jungle. Bongo and Tiny tiptoe out with a little torch. Shhh! Some animals only come out at night.',a:'an17'},
- {t:'Hoot, hoot! Two owls look down with big round eyes. Little bats flap past, catching bugs in the dark.',a:'an18'},
+ {t:'It is night in the jungle. Shhh! Bongo and Tiny tiptoe out.',a:'an17'},
+ {t:'Hoot, hoot! Owls look down. Bats flap past.',a:'an18'},
  {game:'count'},{game:'add'},
- {t:'Up in a tree, they see two shining eyes. It is a leopard! It is resting on a branch with its spotty tail hanging down.',a:'an19'},
+ {t:'Two eyes shine in a tree. It is a leopard!',a:'an19'},
  {game:'name'},
- {t:'Down by the river, a hippo is munching grass in the moonlight, and fireflies blink all around. Tiny\'s mum is there too, keeping watch.',a:'an20'},
+ {t:'A hippo munches grass. Fireflies blink.',a:'an20'},
  {game:'read'},
- {t:'The leopard climbs down and says hello. "Night is the best time," it purrs. Bongo yawns a big yawn. "But now it is bedtime!"',a:'an21'},
- {fact:true,t:'Did you know? Leopards are super strong climbers! They can carry their food high up into trees. And hippos come out at night to eat lots and lots of grass.',a:'an19'}],
+ {t:'"Night is the best!" says the leopard. Bongo yawns.',a:'an21'},
+ {fact:true,t:'Did you know? Leopards carry their food up into trees!',a:'an19'}],
  countTip:'Count the bananas in the moonlight, from 40 down!',countWin:'You found the bananas! Now let\'s do some banana sums.',addN:3,addMin:1,addMax:9,addTip:'Count the bananas, then tap the answer.',addWin:'Great sums! Tap Next. What is up in that tree?',
  nameTip:'Which animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your animals! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished Night Safari, Ronan!',endArt:'an21',reward:'dino-night',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('leopard',{size:1.3})}</svg>`,rewardText:'You found a<br>leopard!'};
@@ -4135,19 +4176,190 @@ Object.assign(art,{
  an26:()=>`${bgImg('monkey_treetops')}${D('monkey4',370,133,260,{size:1})}${D('monkey3',270,160,220,{size:1.3})}${D('monkey2',110,181,190,{size:1.6})}${D('monkey1',240,222,130,{size:2.2})}${BONGO(0,200,140)}`
 });
 const ALEVEL5={title:'Monkey Treetops',count:40,countStyle:'banana',winText:'You found all<br>the bananas!',item:ITEM_BANANA,noBig:true,pet:{id:'tinyS',n:'Tiny',w:96,h:66},names:['leopard','lion','tiger','hippo','elephant','giraffe','zebra','cheetah'],pages:[
- {t:'Bongo and Tiny hear chattering high up in the trees. A tiny squirrel monkey peeks out from the leaves. "Hello!" it squeaks. "Can you help me find my family?"',a:'an22'},
- {t:'Next they meet a leaf monkey with white rings around its eyes, like glasses. It munches on leaves all day long. "Your family went that way!" it says.',a:'an23'},
+ {t:'A tiny squirrel monkey is lost. "Can you help me?"',a:'an22'},
+ {t:'A leaf monkey has white rings around its eyes, like glasses.',a:'an23'},
  {game:'count'},{game:'add'},
- {t:'Swing, swing! A chimpanzee swings down on a vine. Chimps are very clever. This one is using a stick to find yummy bugs to eat.',a:'an24'},
+ {t:'Swing! A clever chimp uses a stick to find bugs.',a:'an24'},
  {game:'name'},
- {t:'Then the trees shake. Thump, thump! A huge silverback gorilla comes out, holding a big yellow banana. It is Big Bo, the boss of the treetops!',a:'an25'},
+ {t:'Thump, thump! It is Big Bo the gorilla, with a banana!',a:'an25'},
  {game:'read'},
- {t:'Big Bo knows the way, and the squirrel monkey finds its family at last. Everyone shares the bananas. "Thank you, Ronan!" they all cheer.',a:'an26'},
- {fact:true,t:'Did you know? Gorillas are the biggest apes in the world, and chimpanzees are very clever, just like us! Squirrel monkeys are so small they could sit in your hands.',a:'an25'}],
+ {t:'The little monkey finds its family. Everyone shares bananas!',a:'an26'},
+ {fact:true,t:'Did you know? Squirrel monkeys are so small they fit in your hands!',a:'an25'}],
  countTip:'Count the bananas in the treetops, from 40 down!',countWin:'You found the bananas! Now let\'s do some banana sums.',addN:3,addMin:1,addMax:9,addTip:'Count the bananas, then tap the answer.',addWin:'Great sums! Tap Next. Who is swinging in the trees?',
  nameTip:'Which animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your animals! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished Animal World, Ronan!',endArt:'an26',reward:'dino-monkey',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('monkey1',{size:1.6})}</svg>`,rewardText:'You made a<br>monkey friend!'};
 const ALEVELS=[ALEVEL1,ALEVEL2,ALEVEL3,ALEVEL4,ALEVEL5];
+const ITEM_ISNOW={n:'snowballs',pet:'Fuzz',vb:'0 0 40 40',svg:'<circle cx="20" cy="21" r="16" fill="#f4f9ff" stroke="#8ab0d8" stroke-width="2.5"/><path d="M10 16 q4 -8 12 -9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ add:(a,b)=>`Fuzz makes ${a} ${a===1?'snowball':'snowballs'}. Woolly makes ${b} more. How many snowballs now?`,sub:(a,b)=>`Fuzz has ${a} snowballs. He throws ${b}. How many are left?`,subTip:'Fuzz threw the faded snowballs. Count the ones that are left!'};
+const ICENAMES=['mammoth3','woollyrhino','megaloceros','cavebear','sloth4','wombat4','procoptodon','genyornis','megalania','thylacoleo','direwolf','sabre3','glyptodon','doedicurus','macrauchenia','sabre2'];
+const WOOLLY=(x,y,w)=>D('mammoth3',x,y,w,{size:1.9});
+const FUZZ=(x,y,w)=>D('mammoth1',x,y,w,{size:2.2});
+const ITXT=(t,x,y,c='#24486e')=>`<text x="${x}" y="${y}" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="${c}" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+Object.assign(art,{
+ ia1:()=>`${bgImg('ice_tundra')}${WOOLLY(250,90,340)}${FUZZ(60,190,200)}`,
+ ia2:()=>`${bgImg('ice_tundra')}${PROP('prop_snowball',380,300,90)}${PROP('prop_snowball',470,320,64)}${FUZZ(140,150,280)}`,
+ ia3:()=>`${bgImg('ice_tundra')}${D('woollyrhino',200,110,330,{size:1.9})}${FUZZ(30,220,170)}${ITXT('Stomp, stomp!',40,80)}`,
+ ia4:()=>`${bgImg('ice_tundra')}${PROP('prop_snowtree',40,150,140)}${D('megaloceros',220,70,340,{size:1.9})}${FUZZ(60,230,150)}`,
+ ia5:()=>`${bgImg('ice_tundra')}${PROP('prop_footprints',60,300,260)}${WOOLLY(300,90,300)}${FUZZ(60,190,170)}`,
+ ia6:()=>`${bgImg('ice_glacier')}${WOOLLY(60,100,320)}${FUZZ(330,200,180)}${ITXT('Brrr!',430,90)}`,
+ ia7:()=>`${bgImg('ice_glacier')}${PROP('prop_iceblock',60,250,140)}${D('cavebear',200,110,330,{size:1.9})}`,
+ ia8:()=>`${bgImg('ice_glacier')}${D('sloth4',200,40,320,{size:2})}<rect x="230" y="120" width="250" height="250" rx="16" fill="#cfefff" opacity=".55" stroke="#fff" stroke-width="5"/>${WOOLLY(10,140,230)}`,
+ ia9:()=>`${bgImg('ice_glacier')}${D('sloth4',300,40,300,{size:2})}${PROP('prop_iceblock',220,300,90)}${PROP('prop_iceblock',480,310,80)}${WOOLLY(10,130,260)}${ITXT('Crack!',230,90)}`,
+ ia10:()=>`${bgImg('ice_glacier')}${D('sloth4',300,40,300,{size:2})}${WOOLLY(30,120,260)}${FUZZ(230,250,140)}`,
+ ia11:()=>`${bgImg('ice_outback')}${WOOLLY(260,100,320)}${FUZZ(60,200,180)}`,
+ ia12:()=>`${bgImg('ice_outback')}${PROP('prop_gumleaves',90,250,140)}${D('wombat4',220,120,320,{size:1.9})}`,
+ ia13:()=>`${bgImg('ice_outback')}${D('procoptodon',180,40,330,{size:2})}${FUZZ(30,240,150)}${ITXT('Boing!',420,90)}`,
+ ia14:()=>`${bgImg('ice_outback')}${D('genyornis',20,90,280,{size:1.9})}${D('megalania',230,170,350,{size:.9})}`,
+ ia15:()=>`${bgImg('ice_outback')}${D('thylacoleo',240,140,310,{size:1.8})}${FUZZ(30,220,160)}${ITXT('Shhh!',60,90)}`,
+ ia16:()=>`${bgImg('ice_tarpits')}${PROP('prop_tarpool',340,280,200)}${WOOLLY(30,100,300)}${FUZZ(330,180,160)}`,
+ ia17:()=>`${bgImg('ice_tarpits')}${D('direwolf',180,80,320,{size:1.9})}${ITXT('Awoooo!',40,80)}`,
+ ia18:()=>`${bgImg('ice_tarpits')}${D('sabre3',160,110,360,{size:1.9})}${ITXT('Roar!',60,80,'#a8301a')}`,
+ ia19:()=>`${bgImg('ice_tarpits')}${FUZZ(200,150,200)}${PROP('prop_tarpool',170,262,260)}${ITXT('Oh no!',60,80,'#a8301a')}`,
+ ia20:()=>`${bgImg('ice_tarpits')}${WOOLLY(240,90,320)}${FUZZ(60,200,180)}${ITXT('Pop! Hooray!',40,80)}`,
+ ia21:()=>`${bgImg('ice_grassland')}${D('glyptodon',190,110,340,{size:1.9})}${FUZZ(30,230,160)}`,
+ ia22:()=>`${bgImg('ice_grassland')}${D('doedicurus',150,110,370,{size:1.9})}${ITXT('Thwack!',40,80)}`,
+ ia23:()=>`${bgImg('ice_grassland')}${D('haastseagle',300,0,260,{size:1.6})}${D('macrauchenia',40,90,320,{size:1.9})}`,
+ ia24:()=>`${bgImg('ice_cave')}${PROP('prop_campfire',40,250,120)}${WOOLLY(250,90,320)}${FUZZ(150,220,160)}`,
+ ia25:()=>`${bgImg('ice_cave')}${PROP('prop_campfire',230,250,130)}${WOOLLY(340,100,260)}${D('sloth1',20,180,200,{size:1.9})}${FUZZ(170,250,130)}`
+});
+const ILEVEL1={title:'Snowy Tundra',count:20,countStyle:'snow',winText:'You made all<br>the snowballs!',item:ITEM_ISNOW,noBig:true,names:['mammoth3','woollyrhino','megaloceros','cavebear','direwolf','sabre2','glyptodon','wombat4'],pages:[
+ {t:'Meet Woolly the mammoth! Her fur is long and warm.',a:'ia1'},
+ {t:'This is Fuzz, her baby. Fuzz loves snowballs!',a:'ia2'},
+ {game:'count'},{game:'add'},
+ {t:'Stomp, stomp! A woolly rhino runs past. Look at its horn!',a:'ia3'},
+ {game:'name'},
+ {t:'A giant deer has huge antlers. Fuzz hides by a tree.',a:'ia4'},
+ {game:'read'},
+ {t:'Fuzz follows big footprints. They lead to his mum!',a:'ia5'},
+ {fact:true,t:'Did you know? Some mammoths had tusks as long as a car!',a:'ia1'}],
+ countTip:'Count the snowballs, from 20 down!',countWin:'You made the snowballs! Now let\'s do some snowball sums.',addN:3,addMin:1,addMax:6,addTip:'Count the snowballs, then tap the answer.',addWin:'Great sums! Tap Next. Who is stomping in the snow?',
+ nameTip:'Which Ice Age animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your Ice Age animals! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
+ end:'You found Woolly, Ronan!',endArt:'ia5',reward:'dino-mammoth',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('mammoth1',{size:1.6})}</svg>`,rewardText:'A baby mammoth<br>joins your Den!'};
+const ILEVEL2={title:'The Big Glacier',count:25,countStyle:'snow',winText:'You made all<br>the snowballs!',item:ITEM_ISNOW,noBig:true,names:['mammoth3','cavebear','sloth4','woollyrhino','megaloceros','direwolf','sabre3','glyptodon'],pages:[
+ {t:'Woolly and Fuzz walk to the glacier. Brrr! It is so cold.',a:'ia6'},
+ {t:'A big cave bear sniffs the ice.',a:'ia7'},
+ {game:'count'},{game:'add'},
+ {t:'Look! A giant sloth is stuck in the ice!',a:'ia8'},
+ {game:'name'},
+ {t:'Woolly pushes the ice. Crack! The sloth is free!',a:'ia9'},
+ {game:'read'},
+ {t:'"Thank you!" says the sloth. He gives Fuzz a big hug.',a:'ia10'},
+ {fact:true,t:'Did you know? Megatherium was a sloth as big as an elephant!',a:'ia10'}],
+ countTip:'Count the snowballs, from 25 down!',countWin:'Great counting! Now let\'s do some snowball sums.',addN:3,addMin:2,addMax:7,addTip:'Count the snowballs, then tap the answer.',addWin:'Super sums! Tap Next. What is in the ice?',
+ nameTip:'Which Ice Age animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'Brilliant! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
+ end:'You saved the giant sloth, Ronan!',endArt:'ia10',reward:'dino-sloth',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('sloth1',{size:1.6})}</svg>`,rewardText:'A ground sloth<br>joins your Den!'};
+const ILEVEL3={title:'Ancient Outback',count:30,countStyle:'snow',winText:'You made all<br>the snowballs!',item:ITEM_ISNOW,noBig:true,names:['wombat4','procoptodon','genyornis','megalania','thylacoleo','mammoth3','sloth4','cavebear'],pages:[
+ {t:'Woolly takes Fuzz to a hot, red land. It is Australia!',a:'ia11'},
+ {t:'A giant wombat munches gum leaves. It is a Diprotodon!',a:'ia12'},
+ {game:'count'},{game:'add'},
+ {t:'Boing! A giant kangaroo hops past.',a:'ia13'},
+ {game:'name'},
+ {t:'A big bird runs by. A huge lizard licks the air!',a:'ia14'},
+ {game:'read'},
+ {t:'A marsupial lion is asleep. Shhh! Everyone tiptoes past.',a:'ia15'},
+ {fact:true,t:'Did you know? Diprotodon was as big as a car. It had a pouch, like a kangaroo!',a:'ia12'}],
+ countTip:'Count the snowballs, from 30 down!',countWin:'Great counting! Now some sums.',addN:3,addMin:2,addMax:8,addTip:'Count the snowballs, then tap the answer.',addWin:'Great sums! Tap Next. Who is hopping?',
+ nameTip:'Which Ice Age animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know them all! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
+ end:'You explored the Outback, Ronan!',endArt:'ia12',reward:'dino-wombat',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('wombat1',{size:1.6})}</svg>`,rewardText:'A wombat<br>joins your Den!'};
+const ILEVEL4={title:'The Tar Pits',count:35,countStyle:'snow',winText:'You made all<br>the snowballs!',item:ITEM_ISNOW,noBig:true,names:['sabre3','direwolf','mammoth3','cavebear','woollyrhino','megaloceros','sloth4','thylacoleo'],pages:[
+ {t:'Woolly and Fuzz go to a sunny field. Watch out for the sticky tar!',a:'ia16'},
+ {t:'A dire wolf howls. Awoooo!',a:'ia17'},
+ {game:'count'},{game:'add'},
+ {t:'A sabre-tooth cat has long, sharp fangs. Roar!',a:'ia18'},
+ {game:'name'},
+ {t:'Oh no! Fuzz steps in the tar. He is stuck!',a:'ia19'},
+ {game:'read'},
+ {t:'Woolly pulls Fuzz out with her trunk. Pop! Hooray!',a:'ia20'},
+ {fact:true,t:'Did you know? Lots of Ice Age bones were found in tar pits!',a:'ia18'}],
+ countTip:'Count the snowballs, from 35 down!',countWin:'Great counting! Now some sums.',addN:3,addMin:3,addMax:9,addTip:'Count the snowballs, then tap the answer.',addWin:'Super sums! Tap Next. Who has big fangs?',
+ nameTip:'Which Ice Age animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'Amazing! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
+ end:'You helped Fuzz, Ronan!',endArt:'ia20',reward:'dino-sabre',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('sabre1',{size:1.6})}</svg>`,rewardText:'A sabre-tooth kitten<br>joins your Den!'};
+const ILEVEL5={title:'The Cosy Cave',count:40,countStyle:'snow',winText:'You made all<br>the snowballs!',item:ITEM_ISNOW,noBig:true,names:['glyptodon','doedicurus','macrauchenia','mammoth3','sloth4','sabre3','wombat4','megalania'],pages:[
+ {t:'A Glyptodon has a shell as big as a car!',a:'ia21'},
+ {t:'A Doedicurus swings its spiky tail. Thwack!',a:'ia22'},
+ {game:'count'},{game:'add'},
+ {t:'A giant eagle swoops over. Whoosh!',a:'ia23'},
+ {game:'name'},
+ {t:'It starts to snow. They find a cosy cave with a fire.',a:'ia24'},
+ {game:'read'},
+ {t:'Everyone sits by the fire. Fuzz falls asleep. Night night!',a:'ia25'},
+ {fact:true,t:'Did you know? Long ago, people painted mammoths on cave walls!',a:'ia24'}],
+ countTip:'Count the snowballs, from 40 down!',countWin:'Great counting! Now some sums.',addN:3,addMin:3,addMax:9,addTip:'Count the snowballs, then tap the answer.',addWin:'Great sums! Tap Next. What is flying up high?',
+ nameTip:'Which Ice Age animal is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know all the giants! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
+ end:'You finished Ice Age Giants, Ronan!',endArt:'ia25',reward:'dino-glypto',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('glyptodon',{size:1.6})}</svg>`,rewardText:'A Glyptodon<br>joins your Den!'};
+const ILEVELS=[ILEVEL1,ILEVEL2,ILEVEL3,ILEVEL4,ILEVEL5];
+const ILV=[{n:'Snowy Tundra',x:140,y:460},{n:'The Big Glacier',x:330,y:290},{n:'Ancient Outback',x:540,y:450},{n:'The Tar Pits',x:720,y:290},{n:'The Cosy Cave',x:890,y:460}];
+const IMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#eef6fc" stroke="#4a7aa8" stroke-width="10"/><path d="M8 200 L120 90 L200 170 L300 60 L420 190 L8 190Z" fill="#d6e8f6"/><path d="M120 90 l-24 24 h48Z M300 60 l-30 30 h60Z" fill="#fff"/><path d="M430 612 Q470 520 560 520 Q660 520 700 612Z" fill="#e0703a" opacity=".55"/><g fill="#5a8a4a">${[[470,560],[640,560]].map(([x,y])=>`<path d="M${x} ${y} v-34" stroke="#c8c0b0" stroke-width="6"/><circle cx="${x}" cy="${y-44}" r="20"/>`).join('')}</g><ellipse cx="720" cy="190" rx="70" ry="20" fill="#2a2a30" opacity=".75"/><path d="M820 600 Q850 520 940 520 L990 600Z" fill="#8a7060"/><path d="M880 600 q20 -40 40 0Z" fill="#3a2a20"/><g fill="#fff">${[[200,320],[600,120],[860,160],[450,330],[100,560]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g><g fill="#3f7a5a">${[[60,380],[950,340],[260,560]].map(([x,y])=>`<path d="M${x} ${y} l-24 40 h48Z M${x} ${y+20} l-28 44 h56Z"/>`).join('')}</g><path d="M140 460 Q230 330 330 290 Q470 280 540 450 Q620 330 720 290 Q840 300 890 460" stroke="#7aa8d0" stroke-width="16" fill="none" stroke-dasharray="4 24" stroke-linecap="round" opacity=".85"/>`;
+const BATIMG={"fx_impact":{"u":"mm_afcf1a3287.webp","r":0.6729},"fx_dust":{"u":"mm_c7ee904515.webp","r":0.6667},"fx_dizzy":{"u":"mm_a4da0837d0.webp","r":0.5042},"fx_roar":{"u":"mm_1762ae3f41.webp","r":0.9417},"fx_shield":{"u":"mm_1734eb4aae.webp","r":1.0},"medal_gold":{"u":"mm_03a75ed7bf.webp","r":1.0934}};
+const BT_TEAMS=()=>{const L=LVL();if(L.mine){const own=CHAINS.filter(ownsChain).map(c=>c.stages[shownStage(c)]).filter(x=>SPECIES[x]&&!FLYERS.has(x));own.sort((a,b)=>(SPECIES[b].size||1)-(SPECIES[a].size||1));const t=[...new Set(own)].slice(0,3);for(const f of ['trex','monkey4','sabre3'])if(t.length<3&&!t.includes(f))t.push(f);return [t,L.foes]}return [L.team,L.foes]};
+function battleGame(pg){
+ const L=LVL(),[A,B]=BT_TEAMS(),HPA=3,HPB=2,BG=L.bg;let ia=0,ib=0,ha=HPA,hb=HPB,busy=false,qn=0,lastT='';
+ const fx=(k,x,y,w,cls='')=>{const I=BATIMG[k];return `<image class="bfx ${cls}" href="${I.u}" x="${x-w/2}" y="${y-w*I.r/2}" width="${w}" height="${w*I.r}"/>`};
+ const fighter=(sp,side)=>`<g class="bfg" id="bf${side}" style="transform-box:view-box;transform-origin:${side==='a'?150:450}px 250px"><svg x="${side==='a'?10:310}" y="70" width="280" height="${280*220/300}" viewBox="0 0 300 220" overflow="visible">${side==='b'?`<g transform="translate(300 0) scale(-1 1)">${drawDino(sp,{size:1.5})}</g>`:drawDino(sp,{size:1.5})}</svg></g>`;
+ const hearts=(h,max,x)=>`<g>${Array.from({length:max},(_,i)=>`<text x="${x+i*30}" y="40" font-size="26">${i<h?'❤️':'🤍'}</text>`).join('')}</g>`;
+ const chip=(sp,i,cur,out)=>`<span class="bchip${cur?' cur':''}${out?' out':''}"><svg viewBox="0 30 300 190">${drawDino(sp,{})}</svg>${out?'<i>✖</i>':''}</span>`;
+ const stage=()=>`<svg class="bstage" viewBox="0 0 600 300" id="bsv">${BGIMG[BG]?`<image href="${BGIMG[BG]}" x="0" y="-60" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>`:''}<rect width="600" height="300" fill="#000" opacity=".08"/>${hearts(ha,HPA,24)}${hearts(hb,HPB,600-24-HPB*30)}<text x="300" y="44" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#fff" stroke="#7a2a0a" stroke-width="6" paint-order="stroke">VS</text>${fighter(A[ia],'a')}${fighter(B[ib],'b')}<g id="bfx"></g></svg>`;
+ const draw=()=>{pg.innerHTML=`<div class="btl"><div class="bteams"><div class="bt bta">${A.map((sp,i)=>chip(sp,i,i===ia,i<ia)).join('')}</div><b class="bvs">${esc(L.teamName||'Your team')} <span>vs</span> ${esc(L.foeName||'Rivals')}</b><div class="bt btb">${B.map((sp,i)=>chip(sp,i,i===ib,i<ib)).join('')}</div></div>${stage()}<div class="bq" id="bq"></div></div>`;ask()};
+ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),shuf=a=>a.sort(()=>Math.random()-.5);
+ const opts=(ans,lo=0,hi=20)=>{const o=new Set([ans]);while(o.size<3){const v=ans+[-2,-1,1,2,3][rnd(0,4)];if(v>=lo&&v<=hi)o.add(v)}return shuf([...o])};
+ const ask=()=>{const types=['sum','count','word'],t=types[(qn+(L.qs||0))%3];qn++;lastT=t;const box=$('bq');let ans,html,q,sayq;
+  const dot=c=>`<svg class="bdot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
+  if(t==='sum'){const a=rnd(1,5),b=rnd(1,Math.min(5,10-a));ans=a+b;q=`${a} + ${b} = ?`;sayq=`What is ${a} plus ${b}?`;html=`<div class="bvis">${dot('#e0503a').repeat(a)}<span class="bsign">+</span>${dot('#3a7ad8').repeat(b)}</div><div class="beq">${q}</div><div class="bans">${opts(ans,1,12).map(o=>`<button class="stone" type="button" data-a="${o}">${o}</button>`).join('')}</div>`}
+  else if(t==='count'){ans=rnd(4,Math.min(12,6+ib*2));q='How many bones?';sayq='Count the bones. How many?';html=`<div class="bvis bclaws">${'<span class="bclaw">🦴</span>'.repeat(ans)}</div><div class="beq">${q}</div><div class="bans">${opts(ans,1,15).map(o=>`<button class="stone" type="button" data-a="${o}">${o}</button>`).join('')}</div>`}
+  else{const pool=CVCW.filter(w=>w.length===3),w=pool[rnd(0,pool.length-1)];const o=new Set([w]);while(o.size<3){const v=pool[rnd(0,pool.length-1)];if(v[1]===w[1]||Math.random()<.4)o.add(v)}ans=w;q='Tap the word you hear!';sayq=`Tap the word: ${w}.`;html=`<div class="beq">${q} <button class="hear ic" type="button" id="bhear" aria-label="Hear it">🔊</button></div><div class="bans">${shuf([...o]).map(x=>`<button class="stone bword" type="button" data-a="${x}">${x}</button>`).join('')}</div>`}
+  box.innerHTML=html;$('tip').textContent=qn===1?`${SPECIES[A[ia]].n} vs ${SPECIES[B[ib]].n}! Get it right to attack!`:'Get it right to attack!';
+  const hb_=$('bhear');if(hb_)hb_.onclick=()=>say(sayq,.8);later(()=>say(sayq,.85,false,true),350);
+  box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(busy)return;if(String(b.dataset.a)===String(ans)){busy=true;b.classList.add('ok');noteStat(t==='word'?'lit':'mth',t,true);hit(true)}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');noteStat(t==='word'?'lit':'mth',t,false);busy=true;box.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);hit(false);later(()=>{box.querySelectorAll('[data-a]').forEach(x=>x.disabled=false);busy=false},1500)}})};
+ const lunge=(side,dx)=>{const g=$('bf'+side);if(!g)return;g.style.transition='transform .18s ease-out';g.style.transform=`translateX(${dx}px)`;later(()=>{g.style.transform=''},220)};
+ const shake=side=>{const g=$('bf'+side);if(!g)return;g.classList.remove('bshake');void g.getBBox();g.classList.add('bshake')};
+ const fxAt=(k,x,y,w,ms=700,cls='')=>{const F=$('bfx');if(!F)return;F.insertAdjacentHTML('beforeend',fx(k,x,y,w,cls));const el=F.lastElementChild;later(()=>el&&el.remove(),ms)};
+ const hit=ok=>{
+  if(ok){lunge('a',90);fxAt('fx_roar',230,170,110,600);later(()=>{fxAt('fx_impact',450,190,170,600,'bpop');shake('b');chime([392,523,784],.2);hb--;refreshHearts();
+    if(hb<=0){fxAt('fx_dizzy',450,110,170,1400);const g=$('bfb');later(()=>{if(g){g.style.transition='transform .6s, opacity .6s';g.style.transform='rotate(18deg) translateY(30px)';g.style.opacity='.25'}},500);
+     say(`${SPECIES[B[ib]].n} is knocked out!`,.9);$('tip').textContent=`${SPECIES[B[ib]].n} is out!`;
+     later(()=>{ib++;if(ib>=B.length){win();return}hb=HPB;busy=false;draw()},2200)}
+    else{$('tip').textContent=['Pow! Great hit!','Bam! Super!','Smash! Well done!'][rnd(0,2)];later(()=>{busy=false;ask()},1100)}},200)}
+  else{lunge('b',-90);later(()=>{fxAt('fx_dust',150,230,200,700);shake('a');chime([330,262],.12);ha--;refreshHearts();
+    if(ha<=0){fxAt('fx_dizzy',150,110,170,1400);say(`${SPECIES[A[ia]].n} needs a rest!`,.9);later(()=>{ia++;if(ia>=A.length){ia=0;$('tip').textContent='Ref Rex says: everyone back up! Try again!';say('Everyone back up! Try again!',.9)}ha=HPA;busy=false;draw()},2000)}
+    else $('tip').textContent='Oops! Listen again and have another go.'},200)}};
+ const refreshHearts=()=>{const sv=$('bsv');if(!sv)return;const hs=sv.querySelectorAll(':scope>g:not(.bfg):not(#bfx)');if(hs[0])hs[0].outerHTML=hearts(ha,HPA,24);const hs2=sv.querySelectorAll(':scope>g:not(.bfg):not(#bfx)');if(hs2[1])hs2[1].outerHTML=hearts(hb,HPB,600-24-HPB*30)};
+ const win=()=>{const box=$('bq');box.innerHTML=`<div class="bwin"><img src="${BATIMG.medal_gold.u}" alt=""><b>${esc(L.teamName||'Your team')} win!</b></div>`;coinRain(18);chime([784,988,1175,1568]);say(`${L.teamName||'Your team'} win! Hooray!`,.9);if(!done.has(at)){done.add(at);addCoins(L.coin||5)}$('next').hidden=false;$('tip').textContent='You won the battle! Tap Next.'};
+ draw()}
+
+const REF=(x,y,w)=>`<use href="#refS" x="${x}" y="${y}" width="${w}" height="${w*170/200}"/>`;
+const BTXT=(t,x,y,c='#fff')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="40" fill="${c}" stroke="#7a2a0a" stroke-width="8" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const BINTRO=(bg,A,B)=>`${bgImg(bg)}${A.map((s,i)=>D(s,-10+i*70,150+i*12,210,{size:1.5})).reverse().join('')}${B.map((s,i)=>`<g transform="translate(600 0) scale(-1 1)">${D(s,-10+i*70,150+i*12,210,{size:1.5})}</g>`).reverse().join('')}${REF(220,40,160)}${BTXT('VS',300,40)}`;
+const BWIN=(bg,A,prize)=>`${bgImg(bg)}${A.map((s,i)=>D(s,40+i*170,170,230,{size:1.5})).join('')}${PROP(prize,250,30,100)}${REF(440,20,150)}`;
+const XBLV=[
+ {k:'b1',title:'Apes vs Raptors',bg:'animal_jungle',team:['monkey2','monkey3','monkey4'],foes:['velo','deino','utah'],teamName:'The Apes',foeName:'The Raptors',prize:'prop_medal_gold',reward:'bt-medal1',rewardText:'You won<br>a gold medal!',
+  intro:'Ref Rex says: Apes against raptors! Who will win?',win:'The apes win! Big Bo beats his chest. Thump, thump!',fact:'Did you know? A gorilla is about ten times stronger than a person!'},
+ {k:'b2',title:'Sharks vs Sea Reptiles',bg:'sea_blue',team:['thresher','tigershark','gwhite'],foes:['plesio','tylo','mosa'],teamName:'The Sharks',foeName:'The Sea Reptiles',prize:'prop_medal_gold',reward:'bt-medal2',rewardText:'You won<br>a gold medal!',
+  intro:'Splash! Sharks against sea reptiles!',win:'The sharks win! Chomp, chomp!',fact:'Did you know? Sharks have lived in the sea for longer than trees have lived on land!'},
+ {k:'b3',title:'Big Cats vs Horned Dinos',bg:'animal_savanna',team:['cheetah','leopard','lion'],foes:['centro','styraco','tri'],teamName:'The Big Cats',foeName:'The Horned Dinos',prize:'prop_trophy_bronze',reward:'bt-bronze',rewardText:'You won<br>a bronze trophy!',
+  intro:'Roar! Big cats against horned dinos!',win:'The big cats win! The lion gives a big roar.',fact:'Did you know? A lion\'s roar can be heard from far, far away!'},
+ {k:'b4',title:'Crocs vs Snakes',bg:'reptile_river',team:['gharial','gator','saltie'],foes:['cobra','anaconda','titanoboa'],teamName:'The Crocs',foeName:'The Snakes',prize:'prop_medal_gold',reward:'bt-medal3',rewardText:'You won<br>a gold medal!',
+  intro:'Snap! Crocs against snakes!',win:'The crocs win! Snap, snap, snap!',fact:'Did you know? A saltwater crocodile has the strongest bite of any animal!'},
+ {k:'b5',title:'Ice Age vs Armoured Dinos',bg:'ice_tundra',team:['direwolf','woollyrhino','mammoth3'],foes:['minmi','stego','ankylo'],teamName:'The Ice Age Giants',foeName:'The Armoured Dinos',prize:'prop_medal_gold',reward:'bt-medal4',rewardText:'You won<br>a gold medal!',
+  intro:'Brrr! Ice Age giants against armoured dinos!',win:'The Ice Age giants win! Woolly trumpets. Toot!',fact:'Did you know? Ankylosaurus lived millions of years before mammoths. They never met!'},
+ {k:'b6',title:'Robots vs Dragons',bg:'shadow_mountains',team:['rhampho','pteranodon','quetzal'],foes:['babydragon','wyvern','firedragon'],teamName:'The Robots',foeName:'The Dragons',prize:'prop_trophy_silver',reward:'bt-silver',rewardText:'You won<br>a silver trophy!',
+  intro:'Beep boop! Robots against dragons!',win:'The robots win! Beep, beep, hooray!',fact:'Did you know? Real robots can fly. They are called drones!'},
+ {k:'b7',title:'Dinos vs Ice Age Hunters',bg:'dino_valley',team:['allo','spino','trex'],foes:['sabre3','cavebear','sabre4'],teamName:'The Meat-eaters',foeName:'The Ice Age Hunters',prize:'prop_trophy_gold',reward:'bt-gold',rewardText:'You won<br>a gold trophy!',
+  intro:'Stomp! Meat-eaters against Ice Age hunters!',win:'The meat-eaters win! T. rex gives a mighty roar!',fact:'Did you know? T. rex had teeth as big as bananas!'},
+ {k:'b8',title:'The Grand Final',bg:'battle_arena',mine:true,foes:['giga','megalodon','dragonking'],teamName:'Team Ronan',foeName:'The Champions',prize:'prop_champion_belt',reward:'bt-belt',rewardText:'You are the<br>CHAMPION!',
+  intro:'The Grand Final! Your creatures against the champions!',win:'Team Ronan wins! You are the champion!',fact:'Did you know? Giganotosaurus was even longer than T. rex!'}];
+const ALLBT=new Set();XBLV.forEach(v=>{(v.team||[]).forEach(x=>ALLBT.add(x));v.foes.forEach(x=>ALLBT.add(x))});
+XBLV.forEach((v,i)=>{art[v.k+'a']=()=>BINTRO(v.bg,v.mine?BT_TEAMS_FOR():v.team,v.foes);art[v.k+'b']=()=>BWIN(v.bg,v.mine?BT_TEAMS_FOR():v.team,v.prize)});
+function BT_TEAMS_FOR(){try{const own=CHAINS.filter(ownsChain).map(c=>c.stages[shownStage(c)]).filter(x=>SPECIES[x]&&!FLYERS.has(x));own.sort((a,b)=>(SPECIES[b].size||1)-(SPECIES[a].size||1));const t=[...new Set(own)].slice(0,3);for(const f of ['trex','monkey4','sabre3'])if(t.length<3&&!t.includes(f))t.push(f);return t}catch(e){return ['trex','monkey4','sabre3']}}
+const XLEVELS=XBLV.map((v,i)=>({title:v.title,count:10+i*5,countStyle:'star',winText:'Warm-up<br>done!',item:ITEM_BONE,noBig:true,bg:v.bg,team:v.team,foes:v.foes,mine:v.mine,teamName:v.teamName,foeName:v.foeName,qs:i,coin:5+i,
+ names:[...new Set([...(v.team||['trex','monkey4','sabre3']),...v.foes,'trex','monkey4','sabre3','mammoth3','megalodon'])].slice(0,8),
+ pages:[{t:v.intro,a:v.k+'a'},{game:'name'},{game:'count'},{game:'battle'},{t:v.win,a:v.k+'b'},{fact:true,t:v.fact,a:v.k+'b'}],
+ countTip:`Warm up! Count down from ${10+i*5}.`,countWin:'Warmed up! Tap Next. Time to battle!',nameTip:'Who is fighting? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know the fighters! Tap Next.',
+ end:v.win,endArt:v.k+'b',reward:v.reward,rewardArt:()=>`<svg viewBox="0 0 200 200"><image href="${PROPIMG[v.prize].u}" x="30" y="10" width="140" height="${Math.min(180,140*PROPIMG[v.prize].r)}"/></svg>`,rewardText:v.rewardText}));
+const XLV=[{n:'Apes vs Raptors',x:150,y:440},{n:'Sharks vs Sea Reptiles',x:230,y:270},{n:'Big Cats vs Horned Dinos',x:370,y:470},{n:'Crocs vs Snakes',x:490,y:270},{n:'Ice Age vs Armoured Dinos',x:630,y:470},{n:'Robots vs Dragons',x:750,y:270},{n:'Dinos vs Ice Age Hunters',x:890,y:470},{n:'The Grand Final',x:900,y:130}];
+const XMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#f6dca8" stroke="#a8502a" stroke-width="10"/><ellipse cx="500" cy="330" rx="420" ry="230" fill="#e8c084" stroke="#c89050" stroke-width="8"/><ellipse cx="500" cy="330" rx="330" ry="160" fill="#f0d29a"/><g>${[[120,90,'#e0503a'],[300,60,'#3a7ad8'],[500,50,'#ffcf4a'],[700,60,'#3aa858'],[880,90,'#a85ac8']].map(([x,y,c])=>`<path d="M${x} ${y+60} V${y}" stroke="#6a4a2a" stroke-width="6"/><path d="M${x} ${y} l44 12 l-44 12Z" fill="${c}"/>`).join('')}</g><g fill="#ff8a2a">${[[60,560],[940,560],[60,200],[940,300]].map(([x,y])=>`<path d="M${x} ${y} v-40" stroke="#6a4a2a" stroke-width="10"/><path d="M${x-12} ${y-40} q12 -40 24 0Z"/>`).join('')}</g><path d="M150 440 Q170 320 230 270 Q330 280 370 470 Q420 300 490 270 Q590 280 630 470 Q680 300 750 270 Q850 290 890 470 Q980 300 900 130" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="4 24" stroke-linecap="round" opacity=".9"/>`;
+
+const BATTLENAMES=[...ALLBT].filter(x=>SPECIES[x]).slice(0,14);
+
 const ALV=[{n:"Bongo's Jungle",x:140,y:450},{n:'The Savanna',x:330,y:290},{n:'The Icy North',x:540,y:450},{n:'Night Safari',x:720,y:290},{n:'Monkey Treetops',x:890,y:460}];
 const AMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#f2d8a6" stroke="#b8741a" stroke-width="10"/><g fill="#3f8a46">${[[80,120],[160,90],[250,130],[100,220],[200,230]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="56"/>`).join('')}</g><path d="M560 600 Q620 480 760 470 Q900 470 990 380 V612 Z" fill="#f4faff"/><path d="M700 520 l30 -40 l30 40Z" fill="#e8f4ff"/><circle cx="880" cy="110" r="40" fill="#2a2a5a"/><circle cx="866" cy="100" r="36" fill="#f2d8a6"/><g fill="#5a8a3a">${[[420,160],[560,200],[480,520]].map(([x,y])=>`<path d="M${x} ${y} v-40 M${x-30} ${y-40} h60" stroke="#7a5a3a" stroke-width="8"/><ellipse cx="${x}" cy="${y-46}" rx="40" ry="12"/>`).join('')}</g>
 <g fill="#3f8a46">${[[960,520],[830,560],[950,380]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="50"/>`).join('')}</g><path d="M140 450 Q230 330 330 290 Q470 280 540 450 Q620 330 720 290 Q840 300 890 460" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="4 24" stroke-linecap="round" opacity=".85"/>`;
@@ -4270,15 +4482,15 @@ Object.assign(art,{
 });
 const BLEVEL1={title:'Sky Base',count:30,countStyle:'gear',winText:'You found all<br>the gears!',item:ITEM_BATT,noBig:true,pet:{id:'sparkyS',n:'Sparky',w:100,h:62},names:['rhampho','pteranodon','quetzal','dimorpho','pterodactyl','tapejara'],
   pages:[
-   {t:'Ronan, meet Bolt! Bolt is a robot who lives on a sky base, high above the clouds. Beep, boop! His job is to look after the robot flying reptiles.',a:'rb1'},
-   {t:'A little robot with a long tail and a pointy beak zooms in. "Beep!" it says. "I am Sparky, a robo Rhamphorhynchus. My battery is low!"',a:'rb2'},
+   {t:'Meet Bolt the robot! He lives on a sky base. Beep, boop!',a:'rb1'},
+   {t:'Zoom! It is Sparky the robo Rhamphorhynchus. "My battery is low!"',a:'rb2'},
    {game:'count'},{game:'add'},
-   {t:'Bolt plugs Sparky in to charge. Zap! Then a big robo Pteranodon lands on the base with a clank. It has a long crest on its head, and its wings are shiny metal.',a:'rb3'},
+   {t:'Bolt plugs Sparky in. Zap! A robo Pteranodon lands. Clank!',a:'rb3'},
    {game:'name'},
-   {t:'Then the whole base shakes. The biggest robot of all flies in. It is a robo Quetzalcoatlus! Its wings are as wide as a plane. Whoosh!',a:'rb4'},
+   {t:'The base shakes. A huge robo Quetzalcoatlus flies in! Whoosh!',a:'rb4'},
    {game:'read'},
-   {t:'Sparky is all charged up. Ding! "Thank you, Bolt!" he beeps. All the robo flyers zoom around the base together, flashing their lights. What a show!',a:'rb5'},
-   {fact:true,t:'Did you know? The real Quetzalcoatlus was one of the biggest flying animals ever. Its wings were as wide as a small plane! Pterosaurs were not dinosaurs. They were flying reptiles.',a:'rb6'}
+   {t:'Ding! Sparky is charged. All the robots zoom and flash!',a:'rb5'},
+   {fact:true,t:'Did you know? Quetzalcoatlus had wings as wide as a small plane!',a:'rb6'}
   ],
   countTip:'Bolt dropped his gears! Count them down from 30.',countWin:'You found the gears! Now let\'s do some battery sums.',
   addN:3,addMin:1,addMax:9,addTip:'Count the batteries, then tap the answer.',addWin:'Great sums! Tap Next to charge up Sparky.',
@@ -4311,41 +4523,41 @@ Object.assign(art,{
  rb22:()=>`${SPACE()}${STATION(300,200,1.3)}<g transform="translate(140 300)"><rect x="-20" y="-40" width="40" height="70" rx="16" fill="#5a7ab8"/><circle cy="-56" r="18" fill="#f4d2b8"/><path d="M-20 -50 H20" stroke="#5a7ab8" stroke-width="4"/></g>`
 });
 const BLEVEL2={title:'Storm Clouds',count:35,countStyle:'gear',winText:'You found all<br>the gears!',item:ITEM_BATT,noBig:true,pet:{id:'sparkyS',n:'Sparky',w:100,h:62},names:['tapejara','dimorpho','rhampho','pteranodon','quetzal','pterodactyl'],pages:[
- {t:'Bolt looks at his screen. Beep, beep! A big storm is coming. Dark clouds fill the sky, and the wind starts to blow. Whoosh!',a:'rb7'},
- {t:'Sparky was out flying, and now he is lost in the storm! "We must find him," says Bolt. A robo Tapejara with a big pink crest flies up. "I will help!"',a:'rb8'},
+ {t:'Beep, beep! A big storm is coming. Whoosh!',a:'rb7'},
+ {t:'Sparky is lost in the storm! A robo Tapejara says, "I will help!"',a:'rb8'},
  {game:'count'},{game:'add'},
- {t:'They fly into the dark clouds. Flash! Lightning lights up the sky. Boom goes the thunder! A little robo Dimorphodon is hiding in a cloud, shaking.',a:'rb9'},
+ {t:'Flash! Boom! A little robo Dimorphodon hides in a cloud.',a:'rb9'},
  {game:'name'},
- {t:'Then Bolt sees a tiny blinking light. Blink, blink! It is Sparky\'s light! He is stuck on top of a tall rock. The robo Tapejara swoops down and picks him up.',a:'rb10'},
+ {t:'Blink, blink! It is Sparky\'s light! The Tapejara picks him up.',a:'rb10'},
  {game:'read'},
- {t:'They all fly back to the sky base as the storm ends. The sun comes out, and a big rainbow fills the sky. "Thank you for finding me!" beeps Sparky.',a:'rb11'},
- {fact:true,t:'Did you know? Lightning is about five times hotter than the outside of the sun! You see lightning before you hear thunder, because light goes faster than sound.',a:'rb9'}],
+ {t:'The sun comes out. A big rainbow! "Thank you!" beeps Sparky.',a:'rb11'},
+ {fact:true,t:'Did you know? You see lightning before you hear thunder!',a:'rb9'}],
  countTip:'The storm blew the gears around! Count them down from 35.',countWin:'You found the gears! Now let\'s do some battery sums.',addN:3,addMin:1,addMax:9,addTip:'Count the batteries, then tap the answer.',addWin:'Great sums! Tap Next to fly into the storm.',
  nameTip:'Which robot flyer is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your robot flyers! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You found Sparky in the storm, Ronan!',endArt:'rb11',reward:'dino-robo2',rewardArt:()=>`<svg viewBox="0 10 320 200">${drawDino('pterodactyl',{size:1.6})}</svg>`,rewardText:'You built a robo<br>Pterodactylus!'};
 const BLEVEL3={title:'Robot Factory',count:40,countStyle:'gear',winText:'You found all<br>the gears!',item:ITEM_BATT,noBig:true,pet:{id:'sparkyS',n:'Sparky',w:100,h:62},names:['dsung','hatzeg','rhampho','tapejara','dimorpho','quetzal'],pages:[
- {t:'Today Bolt takes the robo flyers to the Robot Factory. Big metal arms whirr and clank, building shiny new parts. Clank, clank, whirr!',a:'rb12'},
- {t:'There is a big box with a sign that says New Robot! Bolt opens it. Inside is a robo Dsungaripterus with a curvy beak. "It needs a power core to wake up," says Bolt.',a:'rb13'},
+ {t:'Bolt goes to the Robot Factory. Clank, clank, whirr!',a:'rb12'},
+ {t:'A big box says New Robot! It needs a power core.',a:'rb13'},
  {game:'count'},{game:'add'},
- {t:'They look all over the factory for a power core. They check the belts and the big machines. Then Sparky beeps. "Over here! I found it!"',a:'rb14'},
+ {t:'They look all over. "I found it!" beeps Sparky.',a:'rb14'},
  {game:'name'},
- {t:'Bolt pops the glowing core into the new robot. Zap! Its eyes light up blue. "Beep boop! Hello!" says the robo Dsungaripterus, flapping its new metal wings.',a:'rb15'},
+ {t:'Zap! The new robo Dsungaripterus wakes up. "Beep boop! Hello!"',a:'rb15'},
  {game:'read'},
- {t:'Then a giant robo Hatzegopteryx rolls out of the factory doors. It is huge, with a big strong beak! All the robots cheer. What a great day at the factory!',a:'rb16'},
- {fact:true,t:'Did you know? Real robots help people build cars, explore space and look deep under the sea! Some robots are smaller than a coin, and some are bigger than a bus.',a:'rb12'}],
+ {t:'A giant robo Hatzegopteryx rolls out. All the robots cheer!',a:'rb16'},
+ {fact:true,t:'Did you know? Some robots are smaller than a coin!',a:'rb12'}],
  countTip:'Count the gears on the belt, from 40 down!',countWin:'You found the gears! Now let\'s do some battery sums.',addN:3,addMin:1,addMax:9,addTip:'Count the batteries, then tap the answer.',addWin:'Great sums! Tap Next to find the power core.',
  nameTip:'Which robot flyer is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your robot flyers! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You built a new robot, Ronan!',endArt:'rb16',reward:'dino-robo3',rewardArt:()=>`<svg viewBox="0 10 320 200">${drawDino('dsung',{size:1.3})}</svg>`,rewardText:'You built a robo<br>Dsungaripterus!'};
 const BLEVEL4={title:'Space Station',count:50,countStyle:'gear',winText:'You found all<br>the gears!',item:ITEM_BATT,noBig:true,pet:{id:'sparkyS',n:'Sparky',w:100,h:62},names:['goldquetz','quetzal','pteranodon','hatzeg','dsung','rhampho'],pages:[
- {t:'Bolt has a big surprise. "Today we are going to space!" A rocket stands on the sky base. Three, two, one... blast off! Whoosh!',a:'rb17'},
- {t:'Up, up they go, past the clouds and into the dark sky full of stars. The Earth looks like a big blue and green ball. They can see the moon!',a:'rb18'},
+ {t:'"We are going to space!" Three, two, one... blast off!',a:'rb17'},
+ {t:'Up, up they go! The Earth looks like a big blue ball.',a:'rb18'},
  {game:'count'},{game:'add'},
- {t:'They dock at the space station. Everything floats! Sparky floats upside down and does a flip. The robo Quetzalcoatlus spins around and around.',a:'rb19'},
+ {t:'Everything floats in the space station! Sparky does a flip.',a:'rb19'},
  {game:'name'},
- {t:'Out of the window, they see a broken satellite. "We must fix it," says Bolt. The robo flyers zoom out into space with their tools. Zap, click, done!',a:'rb20'},
+ {t:'A satellite is broken. Zap, click! They fix it!',a:'rb20'},
  {game:'read'},
- {t:'The satellite lights up and starts to blink. "Great job, team!" says Bolt. As a prize, he builds a shiny golden robo Quetzalcoatlus. What an adventure!',a:'rb21'},
- {fact:true,t:'Did you know? Astronauts float on a space station because it is falling around the Earth all the time! They sleep in sleeping bags tied to the wall.',a:'rb22'}],
+ {t:'"Great job, team!" Bolt makes a gold robo Quetzalcoatlus!',a:'rb21'},
+ {fact:true,t:'Did you know? Astronauts sleep in bags tied to the wall!',a:'rb22'}],
  countTip:'The gears are floating in space! Count them down from 50.',countWin:'You found the gears! Now let\'s do some battery sums.',addN:3,addMin:1,addMax:9,addTip:'Count the batteries, then tap the answer.',addWin:'Great sums! Tap Next to float around the station.',
  nameTip:'Which robot flyer is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your robot flyers! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished Robo Sky, Ronan!',endArt:'rb21',reward:'dino-robo4',rewardArt:()=>`<svg viewBox="0 0 320 210">${drawDino('goldquetz',{size:1.2})}</svg>`,rewardText:'You built a golden<br>robo Quetzalcoatlus!'};
@@ -4490,15 +4702,15 @@ Object.assign(art,{
 });
 const MLEVEL1={title:"Skulk's Cave",count:30,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['skulk','troll','orc','goblin','rider','warg','babydragon','wyvern','firedragon'],
   pages:[
-   {t:'Ronan, meet Bram! Bram is a brave little dwarf with a big red beard. Today he is going deep into the dark mountain to look for treasure.',a:'mt1'},
-   {t:'In the cave, Bram hears a voice. "My shiny! Where is my shiny?" It is a skinny cave creature with big, round eyes. His name is Skulk.',a:'mt2'},
+   {t:'Meet Bram the dwarf! He has a big red beard.',a:'mt1'},
+   {t:'"My shiny! Where is my shiny?" It is Skulk!',a:'mt2'},
    {game:'count'},{game:'add'},
-   {t:'"I lost my shiny ring," says Skulk. "Will you help me find it?" Bram lights his lamp, and they creep down a long, dark tunnel. Drip, drip, drip.',a:'mt3'},
+   {t:'"I lost my ring," says Skulk. They creep down a dark tunnel.',a:'mt3'},
    {game:'name'},
-   {t:'Stomp! A big troll is sitting in the tunnel. It has a club and a huge nose. But it is fast asleep. Snore! Bram and Skulk tiptoe past.',a:'mt4'},
+   {t:'A big troll is asleep. Snore! They tiptoe past.',a:'mt4'},
    {game:'read'},
-   {t:'At the end of the tunnel, something shines on the floor. "My shiny!" cries Skulk. He puts on his ring and does a funny little dance. "Thank you, Bram!"',a:'mt5'},
-   {fact:true,t:'Did you know? Trolls come from old stories from Norway. People said that if a troll stayed out in the sunshine, it would turn to stone!',a:'mt6'}
+   {t:'"My shiny!" Skulk finds his ring. He does a little dance!',a:'mt5'},
+   {fact:true,t:'Did you know? In old stories, trolls turn to stone in the sun!',a:'mt6'}
   ],
   countTip:'Bram dropped his bag of gems! Count them down from 30.',countWin:'You found the gems! Now let\'s do some treasure sums.',
   addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next to look for the shiny ring.',
@@ -4528,41 +4740,41 @@ Object.assign(art,{
  mt22:()=>`<rect width="600" height="420" fill="#cfeac0"/><g transform="translate(260 200)"><ellipse rx="40" ry="10" fill="#8a7a4a"/><path d="M-10 0 Q-60 -30 -90 0 Q-60 20 -10 6Z M10 0 Q60 -30 90 0 Q60 20 10 6Z" fill="#e8a84a"/><circle cx="44" cy="-4" r="8" fill="#8a7a4a"/></g><path d="M0 330 H600 V420 H0Z" fill="#8ac070"/>`
 });
 const MLEVEL2={title:'The Orc Fort',count:35,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['orc','goblin','troll','skulk','warg','rider','wyvern','gilddragon'],pages:[
- {t:'Bram and Skulk walk to a big wooden fort on a hill. It is the Orc Fort! Orcs with spiky helmets march up and down. Stomp, stomp, stomp.',a:'mt7'},
- {t:'Little goblins run around the gate, giggling and shouting. "The Orc Chief has taken the dwarf king\'s golden axe," says Bram. "We must get it back!"',a:'mt8'},
+ {t:'Bram and Skulk find the Orc Fort. Stomp, stomp!',a:'mt7'},
+ {t:'"The Orc Chief has the king\'s gold axe," says Bram.',a:'mt8'},
  {game:'count'},{game:'add'},
- {t:'Skulk is small and sneaky. He creeps past the guards and into the fort. There is the Orc Chief, snoring on a big chair, with the golden axe beside him.',a:'mt9'},
+ {t:'Skulk is sneaky. The Orc Chief is asleep in his chair.',a:'mt9'},
  {game:'name'},
- {t:'Skulk tiptoes up and grabs the axe. But a goblin sees him! "Hey!" Skulk runs as fast as he can, and Bram opens the gate. They race out together!',a:'mt10'},
+ {t:'Skulk grabs the axe! "Hey!" says a goblin. Run!',a:'mt10'},
  {game:'read'},
- {t:'Back at the dwarf hall, the dwarf king gives them a big cheer. "Hooray for Bram! Hooray for Skulk!" Skulk smiles a big, toothy smile.',a:'mt11'},
- {fact:true,t:'Did you know? Long ago, real forts were made of wood or stone, with tall walls to keep people safe. Some old stone forts are still standing today, hundreds of years later!',a:'mt7'}],
+ {t:'The dwarf king cheers. "Hooray for Bram and Skulk!"',a:'mt11'},
+ {fact:true,t:'Did you know? Long ago, forts had tall walls to keep people safe.',a:'mt7'}],
  countTip:'Count the gems in the fort, from 35 down!',countWin:'You found the gems! Now let\'s do some treasure sums.',addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next. Can Skulk sneak in?',
  nameTip:'Which creature is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your creatures! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You got the golden axe back, Ronan!',endArt:'mt11',reward:'dino-troll',rewardArt:()=>`<svg viewBox="60 40 180 180">${drawDino('goblin')}</svg>`,rewardText:'You found a<br>goblin!'};
 const MLEVEL3={title:'The Shadow Riders',count:40,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['rider','warg','orc','troll','goblin','skulk','babydragon','firedragon'],pages:[
- {t:'Night falls on the mountains. The wind howls. Bram and Skulk see dark shapes on the hill. They are the Shadow Riders, with long hoods and glowing blue eyes!',a:'mt12'},
- {t:'"Whooo goes there?" whispers a rider. Bram is scared, but he holds up his lamp. The light shines bright, and the riders step back. They do not like the light!',a:'mt13'},
+ {t:'It is night. Shadow Riders stand on the hill!',a:'mt12'},
+ {t:'Bram holds up his lamp. The riders do not like the light!',a:'mt13'},
  {game:'count'},{game:'add'},
- {t:'A big grey wolf runs up beside them. But it is friendly! "I will help you," it growls softly. "The riders are afraid of light. Let\'s light the fire on top of the hill!"',a:'mt14'},
+ {t:'A big grey wolf runs up. "I will help you!"',a:'mt14'},
  {game:'name'},
- {t:'Bram, Skulk and the wolf climb the hill. Bram strikes his flint. Spark, spark! Whoosh! The big fire blazes up into the sky.',a:'mt15'},
+ {t:'They climb the hill. Spark! Whoosh! A big fire!',a:'mt15'},
  {game:'read'},
- {t:'The bright light fills the valley, and the Shadow Riders fade away into the night. The wolf howls a happy howl. Awoooo! Skulk howls too!',a:'mt16'},
- {fact:true,t:'Did you know? Long ago, people lit big fires called beacons on hilltops to send messages. One fire could be seen from the next hill, so that hill lit a fire too!',a:'mt15'}],
+ {t:'The riders fade away. Awoooo! The wolf howls.',a:'mt16'},
+ {fact:true,t:'Did you know? Long ago, people lit fires on hills to send messages.',a:'mt15'}],
  countTip:'Count the gems shining in the dark, from 40 down!',countWin:'You found the gems! Now let\'s do some treasure sums.',addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next. Who is running up?',
  nameTip:'Which creature is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your creatures! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You chased away the Shadow Riders, Ronan!',endArt:'mt16',reward:'dino-wolf',rewardArt:()=>`<svg viewBox="20 40 300 180">${drawDino('warg',{size:1.4})}</svg>`,rewardText:'You found a<br>giant wolf!'};
 const MLEVEL4={title:"The Dragon's Gold",count:50,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['firedragon','wyvern','babydragon','gilddragon','troll','orc','rider','skulk'],pages:[
- {t:'At the very top of the mountain is a huge cave. Inside, a giant fire dragon is sleeping on a mountain of gold. Snore... snore...',a:'mt17'},
- {t:'"That is the biggest pile of gold I have ever seen," whispers Bram. "My shiny!" says Skulk, but Bram puts a finger to his lips. Shhh!',a:'mt18'},
+ {t:'A huge fire dragon sleeps on a pile of gold. Snore!',a:'mt17'},
+ {t:'"My shiny!" says Skulk. "Shhh!" says Bram.',a:'mt18'},
  {game:'count'},{game:'add'},
- {t:'The dragon opens one big yellow eye. "Who is in my cave?" it rumbles. Smoke puffs from its nose. Bram is very brave. "We came to say hello!" he says.',a:'mt19'},
+ {t:'The dragon opens one eye. "Who is in my cave?"',a:'mt19'},
  {game:'name'},
- {t:'The dragon laughs a big, smoky laugh. "No one ever says hello," it says. "Here, take a gift." It gives Bram a little golden dragon egg!',a:'mt20'},
+ {t:'The dragon laughs. It gives Bram a gold egg!',a:'mt20'},
  {game:'read'},
- {t:'Crack! The egg hatches, and out pops a tiny golden dragon. It sneezes a little puff of fire. Achoo! Bram, Skulk and the baby dragon cheer. What a quest!',a:'mt21'},
- {fact:true,t:'Did you know? There are no real dragons, but there is a real lizard called the flying dragon! It has flaps of skin that let it glide from tree to tree.',a:'mt22'}],
+ {t:'Crack! Out pops a baby dragon. Achoo! A puff of fire!',a:'mt21'},
+ {fact:true,t:'Did you know? A real lizard called the flying dragon can glide!',a:'mt22'}],
  countTip:'The dragon has so many gems! Count them down from 50.',countWin:'You counted the gems! Now let\'s do some treasure sums.',addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next. Is the dragon waking up?',
  nameTip:'Which creature is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your creatures! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished The Dragon\'s Gold, Ronan!',endArt:'mt21',reward:'dino-gold',rewardArt:()=>`<svg viewBox="40 40 260 180">${drawDino('gilddragon',{size:1.5})}</svg>`,rewardText:'You hatched a<br>golden dragon!'};
@@ -4584,28 +4796,28 @@ Object.assign(art,{
  mt32:()=>`${SCAVE()}${CHEST(300,330,true)}<g font-size="34">${[[60,90,'⭐'],[180,60,'💎'],[420,70,'👑'],[520,120,'🌟'],[120,170,'⚡'],[470,200,'🔥']].map(([x,y,e])=>`<text x="${x}" y="${y}">${e}</text>`).join('')}</g>${BRAM(30,230,150)}${D('skulk',420,210,170,{size:1.4})}${D('orc',190,120,180,{size:1})}`
 });
 const MLEVEL5={title:'The Painted Cave',count:40,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['firedragon','wyvern','babydragon','gilddragon','troll','orc','rider','skulk'],pages:[
- {t:'Skulk leads Bram to a secret cave. On the walls are old paintings of dragons and wolves! "Who painted these?" asks Bram.',a:'mt23'},
- {t:'Skulk finds red berries, blue berries and yellow flowers. "We can make paint!" he says. Squish, squish, squish!',a:'mt24'},
+ {t:'Skulk finds a secret cave. It has old paintings on the walls!',a:'mt23'},
+ {t:'Skulk squishes berries. "We can make paint!"',a:'mt24'},
  {game:'count'},{game:'add'},
- {t:'Bram paints a big red dragon on the wall. Skulk paints with his fingers. Splat, splat! They get paint all over their noses.',a:'mt25'},
+ {t:'Bram paints a red dragon. Splat! Paint on their noses!',a:'mt25'},
  {game:'name'},
- {t:'A big wolf peeks into the cave. It sees the old wolf painting and wags its tail. "That\'s me!" it howls happily.',a:'mt26'},
+ {t:'A wolf sees a wolf painting. "That\'s me!"',a:'mt26'},
  {game:'read'},
- {t:'Soon the whole wall is full of colour. Bram hands you a pot of magic paint. "Now you can paint your creatures too, Ronan!"',a:'mt27'},
- {fact:true,t:'Did you know? A very long time ago, people painted animals on cave walls. They made paint from earth, burnt sticks and plants.',a:'mt23'}],
+ {t:'Bram hands you magic paint. "Paint your creatures, Ronan!"',a:'mt27'},
+ {fact:true,t:'Did you know? Long ago, people painted animals on cave walls.',a:'mt23'}],
  countTip:'Count the shiny gems down from 40!',countWin:'You counted the gems! Now let\'s do some sums.',addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next. Time to paint!',
  nameTip:'Which creature is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your creatures! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished The Painted Cave, Ronan!',endArt:'mt27',reward:'art-paint',rewardArt:()=>`<svg viewBox="0 0 200 140"><path d="M60 50 h80 l-10 70 h-60 z" fill="#8a5a3a" stroke="#4a2a10" stroke-width="4"/><ellipse cx="100" cy="50" rx="40" ry="12" fill="#e0303a"/><path d="M130 20 L160 -10 L172 2 L140 30Z" fill="#ffcf4a" transform="translate(0 30)"/><circle cx="60" cy="30" r="8" fill="#1c9ad8"/><circle cx="150" cy="110" r="8" fill="#3cc04a"/><circle cx="40" cy="100" r="7" fill="#ffd21c"/></svg>`,rewardText:'You got the<br>magic paints!'};
 const MLEVEL6={title:"Skulk's Shiny Box",count:50,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['firedragon','wyvern','babydragon','gilddragon','troll','orc','rider','skulk'],pages:[
- {t:'Skulk has a secret. Under a big rock, he keeps a box of his very best shiny things. "My shiny," he whispers.',a:'mt28'},
- {t:'Inside are shiny stars, gems and crowns! But the box is stuck in the mud. Bram and Skulk pull and pull. Pop! Out it comes.',a:'mt29'},
+ {t:'Skulk has a secret box of shiny things.',a:'mt28'},
+ {t:'Stars, gems and crowns! Pull, pull. Pop! The box comes out.',a:'mt29'},
  {game:'count'},{game:'add'},
- {t:'Oh no! A grumpy orc stomps in. He sees the shiny box. "Mine!" he grunts, and stamps his big feet.',a:'mt30'},
+ {t:'Oh no! A grumpy orc stomps in. "Mine!"',a:'mt30'},
  {game:'name'},
- {t:'Skulk has an idea. He gives the orc a shiny star. The orc smiles a big smile. "Thank you," he says. Sharing is better!',a:'mt31'},
+ {t:'Skulk gives the orc a star. The orc smiles. Sharing is best!',a:'mt31'},
  {game:'read'},
- {t:'Skulk shares his shiny stickers with you too, Ronan! Now you can stick stars, crowns and fire on your creatures.',a:'mt32'},
- {fact:true,t:'Did you know? Gold never goes rusty, so golden treasure can stay shiny for thousands and thousands of years!',a:'mt29'}],
+ {t:'Skulk shares his shiny stickers with you, Ronan!',a:'mt32'},
+ {fact:true,t:'Did you know? Gold never goes rusty!',a:'mt29'}],
  countTip:'Count Skulk\'s gems down from 50!',countWin:'You counted the gems! Now let\'s do some sums.',addN:3,addMin:1,addMax:9,addTip:'Count the gems, then tap the answer.',addWin:'Great sums! Tap Next. Who is that stomping?',
  nameTip:'Which creature is this? Tap a name to hear it. Tap it again to pick it!',nameWin:'You know your creatures! Tap Next.',readTip:'Read the words, then tap the picture that matches!',readWin:'Super reading! Tap Next.',
  end:'You finished the Shadow Mountains, Ronan!',endArt:'mt32',reward:'art-stickers',rewardArt:()=>`<svg viewBox="0 0 200 140"><g font-size="44" text-anchor="middle"><text x="60" y="70">⭐</text><text x="140" y="70">👑</text><text x="100" y="125">💎</text></g></svg>`,rewardText:'You got Skulk\'s<br>shiny stickers!'};
@@ -4722,16 +4934,16 @@ const DLV=[{n:"Rex's Big Egg",x:150,y:450},{n:'The Raptor Run',x:330,y:300},{n:'
 const DLEVELS=[
  {title:"Rex's Big Egg",count:10,countStyle:'egg',winText:'The egg is<br>ready to hatch!',item:ITEM_BONE,noBig:true,
   pages:[
-   {t:'Rex is a dino. Rex is big and green. He has a long tail and a big grin.',a:'d1'},
-   {t:'Rex finds a nest. In the nest is a big egg! It has red spots on it.',a:'d2'},
+   {t:'Rex is a big green dino. He has a big grin.',a:'d1'},
+   {t:'Rex finds a nest. It has a big egg in it!',a:'d2'},
    {game:'count'},
    {game:'add'},
    {t:'Tap, tap, tap! The egg cracks. Out pops a baby dino!',a:'d3'},
    {game:'name'},
-   {t:'It is a baby Archaeoceratops! Rex calls him Archie. Archie is small, but he can run fast.',a:'d4'},
+   {t:'It is Archie the Archaeoceratops. He is small but fast!',a:'d4'},
    {game:'read'},
-   {t:'Archie and Rex sit in the hot sun. Archie has a nap. Rex is a happy dino!',a:'d5'},
-   {fact:true,t:'Did you know? Archaeoceratops was a small dinosaur with a beak like a parrot. It was only about as long as a big dog! It lived a long, long time ago.',a:'d6'}
+   {t:'Archie and Rex sit in the sun. Archie has a nap.',a:'d5'},
+   {fact:true,t:'Did you know? Archaeoceratops had a beak like a parrot. It was as long as a big dog!',a:'d6'}
   ],
   countTip:'The egg is about to hatch! Count down from 10 to help it.',countWin:'The egg is wobbling! Now let\'s count some bones with Rex.',
   addN:3,addMin:1,addMax:9,addTip:'Rex loves bones! Count the bones, then tap the answer.',addWin:'Great sums! Tap Next to see the egg.',
@@ -4754,6 +4966,8 @@ const WORLDS={
  robo:{levels:BLEVELS,nodes:BLV,mapArt:BMAP,mapTitle:'Robo Sky Map',guide:'boltS',gvb:'56 -7 88 88',hello:'Beep boop! Hi Ronan! I am Bolt. Tap the glowing level to start!',done:'You finished all of Robo Sky! Play again to earn more coins.',doneFresh:'You went to space! You finished Robo Sky!'},
  greece:{levels:GLEVELS,nodes:GLV,mapArt:GMAP,mapTitle:'Ancient Greece',guide:'athenaS',hello:'Welcome to Ancient Greece, Princess Livia! I am Athena. Tap the glowing level to begin.',done:'You finished all of Ancient Greece! Play again to earn more coins.',doneFresh:'You visited Mount Olympus! You finished Ancient Greece!'},
  spooky:{levels:HLEVELS,nodes:HLV,mapArt:HMAP,mapTitle:'Spooky Wood',guide:'witchS',hello:'Welcome to Spooky Wood, Princess Livia! I am Willow the witch. Tap the glowing level, if you dare!',done:'You finished all of Spooky Wood! Play again to earn more coins.',doneFresh:'You lit the midnight cauldron! You finished Spooky Wood!'},
+ battle:{levels:XLEVELS,nodes:XLV,mapArt:XMAP,mapTitle:'Battle Championship',guide:'refS',gvb:'96 0 92 92',hello:'Hi Ronan! I am Ref Rex. Get the answers right to win the battles! Tap the glowing level.',done:'You are the champion! Play again to earn more coins.',doneFresh:'You won the Grand Final! You are the CHAMPION!'},
+ ice:{levels:ILEVELS,nodes:ILV,mapArt:IMAP,mapTitle:'Ice Age Giants Map',guide:'mamS',gvb:'80 34 86 86',hello:'Hi Ronan! I am Woolly the mammoth. Tap the glowing level to start!',done:'You finished all of Ice Age Giants! Play again to earn more coins.',doneFresh:'You met all the Ice Age giants! You finished Ice Age Giants!'},
  animal:{levels:ALEVELS,nodes:ALV,mapArt:AMAP,mapTitle:'Animal World Map',guide:'gorS',gvb:'54 -6 92 92',hello:'Hi Ronan! I am Bongo the gorilla. Tap the glowing level to start!',done:'You finished all of Animal World! Play again to earn more coins.',doneFresh:'You made a monkey friend! You finished Animal World!'},
  reptile:{levels:RLEVELS,nodes:RLV,mapArt:RMAP,mapTitle:'Reptile World Map',guide:'chamS',gvb:'114 17 90 90',hello:'Hi Ronan! I am Ziggy the chameleon. Tap the glowing level to start!',done:'You finished all of Reptile World! Play again to earn more coins.',doneFresh:'You rode the giant tortoise! You finished Reptile World!'},
  ocean:{levels:OLEVELS,nodes:OLV,mapArt:OMAP,mapTitle:'Ocean World Map',guide:'turtS',gvb:'147 72 54 54',hello:'Hi Ronan! I am Shelly the sea turtle. Tap the glowing level to dive in!',done:'You finished all of Ocean World! Play again to earn more coins.',doneFresh:'You reached the bottom of the sea! You finished Ocean World!'},
@@ -4777,7 +4991,9 @@ function openWorlds(){PID++;
    <div><button class="wc rp2" type="button" data-w="reptile"><svg class="face" viewBox="114 17 90 90" aria-hidden="true"><use href="#chamS" width="200" height="170"/></svg><b>Reptile World</b><span>with Ziggy · ${Math.min(save.rl||0,RLEVELS.length)} of ${RLEVELS.length} ${RLEVELS.length===1?'level':'levels'}</span></button></div>
    <div><button class="wc an" type="button" data-w="animal"><svg class="face" viewBox="54 -6 92 92" aria-hidden="true"><use href="#gorS" width="200" height="170"/></svg><b>Animal World</b><span>with Bongo · ${Math.min(save.al||0,ALEVELS.length)} of ${ALEVELS.length} ${ALEVELS.length===1?'level':'levels'}</span></button></div>
    <div><button class="wc rb" type="button" data-w="robo"><svg class="face" viewBox="56 -7 88 88" aria-hidden="true"><use href="#boltS" width="200" height="170"/></svg><b>Robo Sky</b><span>with Bolt · ${Math.min(save.bl||0,BLEVELS.length)} of ${BLEVELS.length} ${BLEVELS.length===1?'level':'levels'}</span></button></div>
-   <div><button class="wc sh" type="button" data-w="shadow"><svg class="face" viewBox="54 -3 92 92" aria-hidden="true"><use href="#bramS" width="200" height="170"/></svg><b>Shadow Mountains</b><span>with Bram · ${Math.min(save.ml||0,MLEVELS.length)} of ${MLEVELS.length} ${MLEVELS.length===1?'level':'levels'}</span></button></div>`;
+   <div><button class="wc sh" type="button" data-w="shadow"><svg class="face" viewBox="54 -3 92 92" aria-hidden="true"><use href="#bramS" width="200" height="170"/></svg><b>Shadow Mountains</b><span>with Bram · ${Math.min(save.ml||0,MLEVELS.length)} of ${MLEVELS.length} ${MLEVELS.length===1?'level':'levels'}</span></button></div>
+   <div><button class="wc ic" type="button" data-w="ice"><svg class="face" viewBox="80 34 86 86" aria-hidden="true"><use href="#mamS" width="200" height="170"/></svg><b>Ice Age Giants</b><span>with Woolly · ${Math.min(save.il||0,ILEVELS.length)} of ${ILEVELS.length} ${ILEVELS.length===1?'level':'levels'}</span></button></div>
+   <div><button class="wc bx" type="button" data-w="battle"><svg class="face" viewBox="96 0 92 92" aria-hidden="true"><use href="#refS" width="200" height="170"/></svg><b>Battle Championship</b><span>with Ref Rex · ${Math.min(save.xl||0,XLEVELS.length)} of ${XLEVELS.length} ${XLEVELS.length===1?'level':'levels'}</span></button></div>`;
   $('wcards').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='soon'){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);return}world=w;chime([784,988,1175,1568]);openMap()});
   return;
  }
@@ -4868,7 +5084,7 @@ $('home').onclick=()=>cur==='p'?openCorner():openMap();
 
 
 // ---------- Ronan's Dino Den: hatch, evolve and customise ----------
-const CHAINS=[{id:'cera',stages:['archaeo','tri','styraco'],lv:1,sil:'tri'},{id:'theo',stages:['deino','irri','allo','trex','spino'],evo:[0,20,45,75,110],lv:2,sil:'spino'},{id:'thyreo',stages:['chung','kentro','stego'],lv:3,sil:'stego'},{id:'sauro',stages:['plateo','diplo','brachio','argentino'],evo:[0,20,50,90],lv:4,sil:'argentino'},{id:'anky',stages:['minmi','euoplo','ankylo'],evo:[0,25,60],lv:5,sil:'ankylo'},{id:'plesio',stages:['plesio','elasmo','lio'],evo:[0,25,60],lv:1,sil:'elasmo',sea:1},{id:'shark',stages:['cookie','thresher','gwhite','megalodon'],evo:[0,20,50,90],lv:2,sil:'megalodon',sea:1},{id:'mosa',stages:['platecarpus','tylo','mosa'],evo:[0,25,60],lv:3,sil:'mosa',sea:1},{id:'deep',stages:['angler','giantsquid','squid'],evo:[0,25,60],lv:4,sil:'squid',sea:1},{id:'abyss',stages:['isopod','vampire','frilledshark'],evo:[0,25,60],lv:5,sil:'frilledshark',sea:1},{id:'snake',stages:['grasssnake','cobra','titanoboa'],evo:[0,25,60],lv:1,sil:'titanoboa'},{id:'croc',stages:['gharial','saltie','deino2'],evo:[0,25,60],lv:2,sil:'deino2'},{id:'lizard',stages:['thorny','frilled','komodo'],evo:[0,25,60],lv:3,sil:'komodo'},{id:'turtle',stages:['boxturtle','snapper','tortoise'],evo:[0,25,60],lv:4,sil:'tortoise'},{id:'bigcat',stages:['cheetah','tiger','lion'],evo:[0,25,60],lv:1,sil:'lion'},{id:'gentle',stages:['zebra','giraffe','elephant'],evo:[0,25,60],lv:2,sil:'elephant'},{id:'north',stages:['arcticfox','reindeer','polar'],evo:[0,25,60],lv:3,sil:'polar'},{id:'night',stages:['leopard','jaguar','panther'],evo:[0,25,60],lv:4,sil:'panther'},{id:'monkey',stages:['monkey1','monkey2','monkey3','monkey4'],evo:[0,20,45,75],lv:5,sil:'monkey4'},{id:'robo',stages:['rhampho','pteranodon','quetzal'],evo:[0,25,60],lv:1,sil:'quetzal'},{id:'robo2',stages:['pterodactyl','dimorpho','tapejara'],evo:[0,25,60],lv:2,sil:'tapejara'},{id:'robo3',stages:['dsung','hatzeg','titanhatzeg'],evo:[0,25,60],lv:3,sil:'titanhatzeg'},{id:'robo4',stages:['goldquetz','cosmicquetz'],evo:[0,40],lv:4,sil:'cosmicquetz'},{id:'dragon',stages:['babydragon','wyvern','firedragon'],evo:[0,25,60],lv:1,sil:'firedragon'},{id:'skulk',stages:['skulk0','skulk','skulk2','skulk3','skulk4'],evo:[0,15,35,55,80],lv:1,sil:'skulk4'},{id:'troll',stages:['goblin','orc','troll'],evo:[0,25,60],lv:2,sil:'troll'},{id:'wolf',stages:['warg','direwolf','shadowwolf'],evo:[0,25,60],lv:3,sil:'shadowwolf'},{id:'gold',stages:['gilddragon','jeweldragon','dragonking'],evo:[0,25,60],lv:4,sil:'dragonking'}];
+const CHAINS=[{id:'cera',stages:['archaeo','tri','styraco'],lv:1,sil:'tri'},{id:'theo',stages:['deino','irri','allo','trex','spino'],evo:[0,20,45,75,110],lv:2,sil:'spino'},{id:'thyreo',stages:['chung','kentro','stego'],lv:3,sil:'stego'},{id:'sauro',stages:['plateo','diplo','brachio','argentino'],evo:[0,20,50,90],lv:4,sil:'argentino'},{id:'anky',stages:['minmi','euoplo','ankylo'],evo:[0,25,60],lv:5,sil:'ankylo'},{id:'plesio',stages:['plesio','elasmo','lio'],evo:[0,25,60],lv:1,sil:'elasmo',sea:1},{id:'shark',stages:['cookie','thresher','gwhite','megalodon'],evo:[0,20,50,90],lv:2,sil:'megalodon',sea:1},{id:'mosa',stages:['platecarpus','tylo','mosa'],evo:[0,25,60],lv:3,sil:'mosa',sea:1},{id:'deep',stages:['angler','giantsquid','squid'],evo:[0,25,60],lv:4,sil:'squid',sea:1},{id:'abyss',stages:['isopod','vampire','frilledshark'],evo:[0,25,60],lv:5,sil:'frilledshark',sea:1},{id:'snake',stages:['grasssnake','cobra','titanoboa'],evo:[0,25,60],lv:1,sil:'titanoboa'},{id:'croc',stages:['gharial','saltie','deino2'],evo:[0,25,60],lv:2,sil:'deino2'},{id:'lizard',stages:['thorny','frilled','komodo'],evo:[0,25,60],lv:3,sil:'komodo'},{id:'turtle',stages:['boxturtle','snapper','tortoise'],evo:[0,25,60],lv:4,sil:'tortoise'},{id:'bigcat',stages:['cheetah','tiger','lion'],evo:[0,25,60],lv:1,sil:'lion'},{id:'gentle',stages:['zebra','giraffe','elephant'],evo:[0,25,60],lv:2,sil:'elephant'},{id:'north',stages:['arcticfox','reindeer','polar'],evo:[0,25,60],lv:3,sil:'polar'},{id:'night',stages:['leopard','jaguar','panther'],evo:[0,25,60],lv:4,sil:'panther'},{id:'mammoth',stages:['mammoth1','mammoth2','mammoth3','mammoth4'],evo:[0,20,45,75],lv:1,sil:'mammoth4'},{id:'sloth',stages:['sloth1','sloth2','sloth3','sloth4'],evo:[0,20,45,75],lv:2,sil:'sloth4'},{id:'wombat',stages:['wombat1','wombat2','wombat3','wombat4'],evo:[0,20,45,75],lv:3,sil:'wombat4'},{id:'sabre',stages:['sabre1','sabre2','sabre3','sabre4'],evo:[0,20,45,75],lv:4,sil:'sabre4'},{id:'glypto',stages:['glyptodon','doedicurus'],evo:[0,40],lv:5,sil:'doedicurus'},{id:'monkey',stages:['monkey1','monkey2','monkey3','monkey4'],evo:[0,20,45,75],lv:5,sil:'monkey4'},{id:'robo',stages:['rhampho','pteranodon','quetzal'],evo:[0,25,60],lv:1,sil:'quetzal'},{id:'robo2',stages:['pterodactyl','dimorpho','tapejara'],evo:[0,25,60],lv:2,sil:'tapejara'},{id:'robo3',stages:['dsung','hatzeg','titanhatzeg'],evo:[0,25,60],lv:3,sil:'titanhatzeg'},{id:'robo4',stages:['goldquetz','cosmicquetz'],evo:[0,40],lv:4,sil:'cosmicquetz'},{id:'dragon',stages:['babydragon','wyvern','firedragon'],evo:[0,25,60],lv:1,sil:'firedragon'},{id:'skulk',stages:['skulk0','skulk','skulk2','skulk3','skulk4'],evo:[0,15,35,55,80],lv:1,sil:'skulk4'},{id:'troll',stages:['goblin','orc','troll'],evo:[0,25,60],lv:2,sil:'troll'},{id:'wolf',stages:['warg','direwolf','shadowwolf'],evo:[0,25,60],lv:3,sil:'shadowwolf'},{id:'gold',stages:['gilddragon','jeweldragon','dragonking'],evo:[0,25,60],lv:4,sil:'dragonking'}];
 const EVO=[0,25,70];
 const DCOLS=['#8fd06a','#5aa9e6','#e0503a','#9c6fd8','#ff9f2e','#a8703a','#3a3446','#f2c94c'];
 let denSel=null;
@@ -5038,14 +5254,14 @@ $('roarBtn').onclick=()=>{const d=$('bigDino');d.classList.remove('roar');void d
 $('dback').onclick=openMap;
 
 // treasure games corner: endless practice rounds that earn coins
-const GNAME0={count:'Pyramid Countdown',spell:'Spelling Stones',add:'Fish Sums',read:'Read and Find',hop:'Number Hop',potion:'Potion Maker',memory:'Memory Match',pop:'Bubble Pop',build:'Sentence Builder',dmatch:'Dino Match',trace:'Trace It',heart:'Heart Words'};
-const GNAME=new Proxy({},{get:(_,k)=>world==='mermaid'?({count:'Shell Countdown',add:'Pearl Sums'}[k]||GNAME0[k]):world==='elven'?({count:'Gold Countdown',add:'Leaf Sums'}[k]||GNAME0[k]):world==='shadow'?({count:'Gem Countdown',add:'Treasure Sums',name:'Creature Names',dmatch:'Creature Match'}[k]||GNAME0[k]):world==='crystal'?({count:'Gem Countdown',add:'Gem Sums'}[k]||GNAME0[k]):world==='robo'?({count:'Gear Countdown',add:'Battery Sums',name:'Robot Names',dmatch:'Robot Match'}[k]||GNAME0[k]):world==='greece'?({count:'Coin Countdown',add:'Olive Sums'}[k]||GNAME0[k]):world==='spooky'?({count:'Pumpkin Countdown',add:'Lolly Sums'}[k]||GNAME0[k]):world==='sissi'?({count:'Star Pin Countdown',add:'Cake Sums'}[k]||GNAME0[k]):world==='dino'?({count:'Egg Countdown',add:'Bone Sums',name:'Dino Names'}[k]||GNAME0[k]):world==='animal'?({count:'Banana Countdown',add:'Banana Sums',name:'Animal Names',dmatch:'Animal Match'}[k]||GNAME0[k]):world==='reptile'?({count:'Egg Countdown',add:'Bug Sums',name:'Reptile Names',dmatch:'Reptile Match'}[k]||GNAME0[k]):world==='ocean'?({count:'Shell Countdown',add:'Fish Sums',name:'Sea Names',dmatch:'Sea Match'}[k]||GNAME0[k]):GNAME0[k]});
+const GNAME0={count:'Pyramid Countdown',spell:'Spelling Stones',add:'Fish Sums',read:'Read and Find',hop:'Number Hop',potion:'Potion Maker',memory:'Memory Match',pop:'Bubble Pop',build:'Sentence Builder',dmatch:'Dino Match',trace:'Trace It',heart:'Heart Words',battle:'Battle'};
+const GNAME=new Proxy({},{get:(_,k)=>world==='mermaid'?({count:'Shell Countdown',add:'Pearl Sums'}[k]||GNAME0[k]):world==='elven'?({count:'Gold Countdown',add:'Leaf Sums'}[k]||GNAME0[k]):world==='shadow'?({count:'Gem Countdown',add:'Treasure Sums',name:'Creature Names',dmatch:'Creature Match'}[k]||GNAME0[k]):world==='crystal'?({count:'Gem Countdown',add:'Gem Sums'}[k]||GNAME0[k]):world==='robo'?({count:'Gear Countdown',add:'Battery Sums',name:'Robot Names',dmatch:'Robot Match'}[k]||GNAME0[k]):world==='greece'?({count:'Coin Countdown',add:'Olive Sums'}[k]||GNAME0[k]):world==='spooky'?({count:'Pumpkin Countdown',add:'Lolly Sums'}[k]||GNAME0[k]):world==='sissi'?({count:'Star Pin Countdown',add:'Cake Sums'}[k]||GNAME0[k]):world==='dino'?({count:'Egg Countdown',add:'Bone Sums',name:'Dino Names'}[k]||GNAME0[k]):world==='ice'?({count:'Snowball Countdown',add:'Snowball Sums',name:'Ice Age Names',dmatch:'Animal Match'}[k]||GNAME0[k]):world==='animal'?({count:'Banana Countdown',add:'Banana Sums',name:'Animal Names',dmatch:'Animal Match'}[k]||GNAME0[k]):world==='reptile'?({count:'Egg Countdown',add:'Bug Sums',name:'Reptile Names',dmatch:'Reptile Match'}[k]||GNAME0[k]):world==='ocean'?({count:'Shell Countdown',add:'Fish Sums',name:'Sea Names',dmatch:'Sea Match'}[k]||GNAME0[k]):GNAME0[k]});
 let lastG='count';
 function startPractice(g){
  if(g==='review'){startReview();return}
  lastG=g;PRAC.review=false;PRAC.phon=undefined;
  const sh=a=>[...a].sort(()=>Math.random()-.5);
- Object.assign(PRAC,{title:GNAME[g],item:world==='mermaid'?ITEM_PEARL:world==='elven'?ITEM_GLEAF:world==='shadow'?ITEM_TREAS:world==='crystal'?ITEM_GEM:world==='robo'?ITEM_BATT:world==='greece'?ITEM_OLIVE:world==='spooky'?ITEM_CANDY:world==='sissi'?ITEM_CAKE:world==='dino'?ITEM_BONE:world==='animal'?ITEM_BANANA:world==='reptile'?ITEM_RBUG:world==='ocean'?ITEM_SEAFISH:ITEM_FISH,countStyle:world==='mermaid'?'shell':world==='elven'?'coin':world==='shadow'?'gem':world==='crystal'?'gem':world==='robo'?'gear':world==='greece'?'coin':world==='spooky'?'pumpkin':world==='sissi'?'pins':world==='dino'?'egg':world==='ocean'?'shell':'',noBig:RON(),names:world==='shadow'?SHADNAMES:world==='robo'?ROBONAMES:world==='ocean'?SEANAMES:world==='reptile'?REPNAMES:world==='animal'?ANIMNAMES:undefined,pages:[{game:g},{game:g},{game:g}],
+ Object.assign(PRAC,{title:GNAME[g],item:world==='mermaid'?ITEM_PEARL:world==='elven'?ITEM_GLEAF:world==='shadow'?ITEM_TREAS:world==='crystal'?ITEM_GEM:world==='robo'?ITEM_BATT:world==='greece'?ITEM_OLIVE:world==='spooky'?ITEM_CANDY:world==='sissi'?ITEM_CAKE:world==='dino'?ITEM_BONE:world==='animal'?ITEM_BANANA:world==='ice'?ITEM_ISNOW:world==='battle'?ITEM_BONE:world==='reptile'?ITEM_RBUG:world==='ocean'?ITEM_SEAFISH:ITEM_FISH,countStyle:world==='mermaid'?'shell':world==='elven'?'coin':world==='shadow'?'gem':world==='crystal'?'gem':world==='robo'?'gear':world==='greece'?'coin':world==='spooky'?'pumpkin':world==='sissi'?'pins':world==='dino'?'egg':world==='ocean'?'shell':world==='ice'?'snow':world==='battle'?'star':'',noBig:RON(),names:world==='shadow'?SHADNAMES:world==='robo'?ROBONAMES:world==='ocean'?SEANAMES:world==='reptile'?REPNAMES:world==='animal'?ANIMNAMES:world==='ice'?ICENAMES:world==='battle'?BATTLENAMES:undefined,pages:[{game:g},{game:g},{game:g}],
   count:()=>RON()?10+Math.floor(Math.random()*11):Math.min(100,(2+Math.floor(Math.random()*9))*10+Math.floor(Math.random()*6)),
   countTip:N=>`Count down from ${N}! Be careful when you cross the tens.`,countWin:'Great counting! Tap Next for another round.',winText:'Treasure!',
   spell:()=>{if(world==='mermaid'){const e=sh(['blue','true','clue','glue','sea','fish']);return [e[0],e[1],sh(['mermaid','seahorse','pearl'])[0]]}if(world==='elven'){const e=sh(['claw','yawn','draw','dawn','paw','gold']);return [e[0],e[1],sh(['dragon','princess','castle'])[0]]}if(world==='crystal'){const e=sh(['her','silver','under','gem','gold','ring']);return [e[0],e[1],sh(['crystal','diamond','glitter'])[0]]}if(world==='greece'){const e=sh(['horn','fork','storm','corn','owl','sea']);return [e[0],e[1],sh(['Pegasus','Athena','olive'])[0]]}if(world==='spooky'){const e=sh(['moon','broom','boot','spoon','bat','cat']);return [e[0],e[1],sh(['pumpkin','witch','spooky'])[0]]}const e=sh(world==='sissi'?['tree','queen','ship','sand','fish','gold','chest']:['ship','sand','lamp','chest','fish','gold']);return [e[0],e[1],sh(world==='sissi'?['Sissi','Egypt','temple','splash']:['Egypt','pyramid','temple','camel','splash','Cleopatra'])[0]]},
@@ -5065,7 +5281,7 @@ function pracEnd(pg){
 function openCorner(){PID++;
  try{speechSynthesis.cancel()}catch(e){}
  {const tc=document.querySelector('.gc[data-g=trace]');if(tc)tc.hidden=!RON()}
- ['map','story'].forEach(i=>$(i).hidden=true);$('corner').hidden=false;{const sb=document.querySelector('.gc[data-g=spell],.gc[data-g=name]');sb.dataset.g=RON()?'name':'spell';sb.querySelector('b').textContent=world==='shadow'?'Creature Names':world==='robo'?'Robot Names':world==='animal'?'Animal Names':world==='reptile'?'Reptile Names':world==='ocean'?'Sea Names':world==='dino'?'Dino Names':'Spelling Stones';sb.querySelector('span').textContent=world==='ocean'?'Name the sea creatures':world==='dino'?'Name the dinos':'Build words';if(!window.__spIcon)window.__spIcon=sb.querySelector('svg').innerHTML;sb.querySelector('svg').innerHTML=RON()?`<svg x="10" y="0" width="100" height="80" viewBox="0 0 300 220">${drawDino(world==='ocean'?'megalodon':world==='reptile'?'titanoboa':world==='animal'?'elephant':world==='robo'?'pteranodon':world==='shadow'?'troll':'trex')}</svg>`:window.__spIcon}$('gnCount').textContent=GNAME.count;$('gnAdd').textContent=GNAME.add;if(!window.__fishIcon)window.__fishIcon=$('gcAdd').innerHTML;if(!window.__cntIcon){window.__cntIcon=$('gcCount').innerHTML;window.__readIcon=$('gcRead').innerHTML}
+ ['map','story'].forEach(i=>$(i).hidden=true);$('corner').hidden=false;{const sb=document.querySelector('.gc[data-g=spell],.gc[data-g=name]');sb.dataset.g=RON()?'name':'spell';sb.querySelector('b').textContent=world==='shadow'?'Creature Names':world==='robo'?'Robot Names':world==='animal'?'Animal Names':world==='ice'?'Ice Age Names':world==='battle'?'Fighter Names':world==='reptile'?'Reptile Names':world==='ocean'?'Sea Names':world==='dino'?'Dino Names':'Spelling Stones';sb.querySelector('span').textContent=world==='ocean'?'Name the sea creatures':world==='dino'?'Name the dinos':'Build words';if(!window.__spIcon)window.__spIcon=sb.querySelector('svg').innerHTML;sb.querySelector('svg').innerHTML=RON()?`<svg x="10" y="0" width="100" height="80" viewBox="0 0 300 220">${drawDino(world==='ocean'?'megalodon':world==='reptile'?'titanoboa':world==='battle'?'trex':world==='ice'?'mammoth3':world==='animal'?'elephant':world==='robo'?'pteranodon':world==='shadow'?'troll':'trex')}</svg>`:window.__spIcon}$('gnCount').textContent=GNAME.count;$('gnAdd').textContent=GNAME.add;if(!window.__fishIcon)window.__fishIcon=$('gcAdd').innerHTML;if(!window.__cntIcon){window.__cntIcon=$('gcCount').innerHTML;window.__readIcon=$('gcRead').innerHTML}
  $('gcCount').innerHTML=RON()?[[10,48],[38,48],[66,48],[24,10],[52,10],[80,10]].map(([x,y],i)=>`<svg x="${x}" y="${y}" width="30" height="34" viewBox="0 0 100 100">${pieceSvg(world==='ocean'?'shell':'egg',i+1)}</svg>`).join(''):world==='greece'||world==='crystal'||world==='elven'?[[10,48],[38,48],[66,48],[24,10],[52,10],[80,10]].map(([x,y],i)=>`<svg x="${x}" y="${y}" width="30" height="34" viewBox="0 0 100 100">${pieceSvg(world==='crystal'?'gem':'coin',i+1)}</svg>`).join(''):world==='spooky'?[[10,48],[38,48],[66,48],[24,10],[52,10],[80,10]].map(([x,y],i)=>`<svg x="${x}" y="${y}" width="30" height="34" viewBox="0 0 100 100">${pieceSvg('pumpkin',i+1)}</svg>`).join(''):world==='sissi'?[[10,48],[38,48],[66,48],[24,10],[52,10],[80,10]].map(([x,y],i)=>`<svg x="${x+(y<20?0:0)}" y="${y}" width="30" height="40" viewBox="0 0 100 130">${pinSvg(i+1)}</svg>`).join(''):window.__cntIcon;
  $('gcRead').innerHTML=RON()?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene(world==='ocean'?'shell':'nest',world==='ocean'?'by':'in')}</svg>`:world==='elven'?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene('toadstool','by')}</svg>`:world==='crystal'?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene('geode','by')}</svg>`:world==='greece'?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene('urn','by')}</svg>`:world==='spooky'?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene('cauldron','by')}</svg>`:world==='sissi'?`<svg x="10" y="0" width="100" height="90" viewBox="0 0 200 160">${rscene('cup','in')}</svg>`:window.__readIcon;$('gcAdd').innerHTML=world==='dino'?`<rect x="4" y="14" width="112" height="62" rx="16" fill="#f3ead6" stroke="#c9a872" stroke-width="4"/><svg x="8" y="30" width="40" height="20" viewBox="${ITEM_BONE.vb}">${ITEM_BONE.svg}</svg><svg x="72" y="30" width="40" height="20" viewBox="${ITEM_BONE.vb}">${ITEM_BONE.svg}</svg><text x="60" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#a14a00">+</text>`:world==='sissi'?`<rect x="4" y="14" width="112" height="62" rx="16" fill="#fffafc" stroke="#f7b6c8" stroke-width="4"/><svg x="10" y="24" width="34" height="30" viewBox="${ITEM_CAKE.vb}">${ITEM_CAKE.svg}</svg><svg x="78" y="24" width="34" height="30" viewBox="${ITEM_CAKE.vb}">${ITEM_CAKE.svg}</svg><text x="62" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#a14a00">+</text>`:window.__fishIcon;
  const goal=ITEMS.filter(it=>it.price&&!owns(it)).sort((a,b)=>a.price-b.price).find(it=>it.price>save.coins)||ITEMS.find(it=>it.price&&!owns(it));
@@ -5454,8 +5670,8 @@ function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replac
  played();keep()}
 function noteStat(kind,key,ok){if(DEV())return;const s=ST();if(kind==='rd'){s.rd=s.rd||[0,0];s.rd[ok?0:1]++}else{const v=s[kind][key]||[0,0];v[ok?0:1]++;s[kind][key]=v}played();keep()}
 const dueWords=()=>{ST();const now=Date.now();return Object.keys(save.tw).filter(w=>save.tw[w].due<=now).sort((a,b)=>save.tw[a].due-save.tw[b].due)};
-const LIV_W=['egypt','sissi','spooky','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow'];
-const WKEY={egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml'};
+const LIV_W=['egypt','sissi','spooky','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle'];
+const WKEY={egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml',ice:'il',battle:'xl'};
 const livWords=()=>{const s=new Set();LIV_W.forEach(w=>(WORLDS[w]&&WORLDS[w].levels||[]).forEach(l=>{if(l.phon){(l.phon.words||[]).forEach(x=>s.add(String(x).toLowerCase()));(l.phon.check||[]).flat().forEach(x=>s.add(String(x).toLowerCase()))}}));return [...s].filter(x=>/^[a-z]+$/.test(x))};
 function startReview(){const due=dueWords().slice(0,6);if(!due.length){openCorner();return}lastG='review';
  const pool=RON()?CVCW:livWords();
