@@ -866,7 +866,7 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
     <rect x="30" y="80" width="26" height="300" fill="#f3e5c4"/><rect x="344" y="80" width="26" height="300" fill="#f3e5c4"/><rect x="30" y="120" width="26" height="8" fill="#2ec4b6"/><rect x="344" y="120" width="26" height="8" fill="#2ec4b6"/>
     <rect y="380" width="400" height="120" fill="#e3a45a"/><ellipse cx="200" cy="470" rx="150" ry="26" fill="#c2334a"/><ellipse cx="200" cy="466" rx="132" ry="19" fill="#e0405a"/><ellipse cx="200" cy="466" rx="112" ry="13" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="10 7"/>
    </svg>
-   <svg id="doll" viewBox="0 0 240 420" aria-label="Princess Livia"></svg>
+   <svg id="doll" viewBox="-45 0 330 420" style="overflow:visible" aria-label="Princess Livia"></svg>
   </div>
   <div class="ward">
    <div class="tabs" id="tabs"></div>
@@ -946,7 +946,7 @@ function livSym(){let base='livS2';try{const d=save&&save.wear&&save.wear.dress;
  if(!document.getElementById(id)){let box=document.getElementById('livAcc');if(!box){document.body.insertAdjacentHTML('beforeend','<svg id="livAcc" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>');box=document.getElementById('livAcc')}
   const im=(k)=>{const p=A[k],I=PARTIMG[k],w=p.w,hh=w*I.r,[X,Y]=accXY(ACC.find(a=>a.id===k),p,base.replace('livP_',''));return `<g transform="translate(${X} ${Y}) scale(${p.f?-1:1} 1)"><image href="${I.u}" x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}"/></g>`};
   const back=ks.filter(k=>ACC.find(a=>a.id===k).b).map(im).join(''),front=ks.filter(k=>!ACC.find(a=>a.id===k).b).map(im).join('');
-  box.querySelector('defs').insertAdjacentHTML('beforeend',`<symbol id="${id}" viewBox="0 0 160 300" style="overflow:visible">${back}<use href="#${base}" width="160" height="300"/>${hairLayer(base.replace('livP_',''))}${front}</symbol>`)}
+  box.querySelector('defs').insertAdjacentHTML('beforeend',`<g id="${id}">${back}<use href="#${base}" width="160" height="300"/>${hairLayer(base.replace('livP_',''))}${front}</g>`)}
  return id}catch(e){}return base}
 function livPic(){}
 
@@ -1117,6 +1117,9 @@ const PALM=(...a)=>'';
 const WAVES=(...a)=>'';
 const CHAND=(...a)=>'';
 const BASE=(...a)=>'';
+function livWrap(svg){if(!svg)return;svg.querySelectorAll('use').forEach(u=>{const h=u.getAttribute('href')||'';if(!/^#livA_/.test(h))return;const NS='http://www.w3.org/2000/svg',w=document.createElementNS(NS,'svg');
+ for(const a of ['x','y','width','height','transform','style','class'])if(u.hasAttribute(a))w.setAttribute(a,u.getAttribute(a));if(!w.hasAttribute('width'))w.setAttribute('width','160');if(!w.hasAttribute('height'))w.setAttribute('height','300');
+ w.setAttribute('viewBox','0 0 160 300');w.setAttribute('overflow','visible');w.style.overflow='visible';const nu=document.createElementNS(NS,'use');nu.setAttribute('href',h);w.appendChild(nu);u.replaceWith(w)})}
 function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{const bg=svg.querySelector(':scope>image[data-bg]');if(bg&&/robo_storm|robo_space/.test(bg.getAttribute('data-bg')||''))return}const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||vb.width!==600)return;
  const M=svg.getScreenCTM();if(!M)return;const I=M.inverse(),NS='http://www.w3.org/2000/svg';
  const toL=r=>{const p=svg.createSVGPoint();p.x=r.left;p.y=r.top;const a=p.matrixTransform(I);p.x=r.right;p.y=r.bottom;const b=p.matrixTransform(I);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}};
@@ -3078,7 +3081,7 @@ function show(){
  pg.classList.remove('in');void pg.offsetWidth;pg.classList.add('in');
  if(at>=pages.length){
   if(cur==='p'){pracEnd(pg);return}
-  pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[LVL().endArt]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div class="end"><svg class="star" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#7a3f1d"/><circle cx="60" cy="50" r="4" fill="#7a3f1d"/><path d="M40 62 Q50 70 60 62" stroke="#7a3f1d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>Level ${cur+1} complete!</h3><p>${LVL().end}</p>${wlv()>cur?'':`<div class="reward">${LVL().rewardArt()}<span>${LVL().rewardText}</span></div>`}<button class="big ic" id="again" type="button" aria-label="See my map">🗺️</button></div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),LVL().endArt)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
+  pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[LVL().endArt]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div class="end"><svg class="star" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#7a3f1d"/><circle cx="60" cy="50" r="4" fill="#7a3f1d"/><path d="M40 62 Q50 70 60 62" stroke="#7a3f1d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>Level ${cur+1} complete!</h3><p>${LVL().end}</p>${wlv()>cur?'':`<div class="reward">${LVL().rewardArt()}<span>${LVL().rewardText}</span></div>`}<button class="big ic" id="again" type="button" aria-label="See my map">🗺️</button></div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),LVL().endArt)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{livWrap(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
   $('tip').textContent=`Clever ${KID()}! I am so proud of you.`;$('next').hidden=true;$('prev').disabled=false;
   $('again').onclick=openMap;coinRain(24);chime([784,988,1175,1568,1976]);
   if(wlv()<=cur&&!DEV()){save[wkey()]=cur+1;if(String(LVL().reward).startsWith('dino-')){save.dStart=save.dStart||{};save.dStart[LVL().reward.slice(5)]=save.earned||0}save.items=[...(save.items||[]),LVL().reward];addCoins(10,700);fresh=true}
@@ -3088,7 +3091,7 @@ function show(){
  if(p.game){$('next').hidden=!DEV();guardGame(pg,p.game);({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino')})[p.game](pg);dots();return}
  $('next').hidden=false;
  const txt=`<p class="text${p.t.length>110?' long':''}">${words(p.t)}</p>`;
- pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[p.a]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div>${p.fact?`<div class="fact"><b>${GN()}'s fact</b>${txt}<button class="hear ic" id="hear" type="button" aria-label="Hear the fact">🔊</button></div>`:txt}</div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),p.a)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
+ pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[p.a]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div>${p.fact?`<div class="fact"><b>${GN()}'s fact</b>${txt}<button class="hear ic" id="hear" type="button" aria-label="Hear the fact">🔊</button></div>`:txt}</div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),p.a)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{livWrap(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
  $('tip').textContent=p.fact?"This one is a bit harder. Tap 'Hear the fact' and I will read it to you.":LVL().phon&&new RegExp(LVL().phon.pat,'i').test(p.t)?`Can you spot the ${LVL().phon.pat} words? The ${LVL().phon.pat} is coloured in. Tap gold words if they are tricky.`:"Gold words are tricky. Tap them to hear them.";
  if(p.fact)$('hear').onclick=()=>say(p.t,.85);
  dots();
@@ -5102,11 +5105,11 @@ const ACC=[
  {id:'acc_tiara_crystal',n:'Crystal tiara',price:15,x:80,y:34,w:50,b:0},
  {id:'acc_flowercrown',n:'Flower crown',price:10,x:80,y:36,w:64,b:0},
  {id:'acc_unicornhorn',n:'Unicorn headband',price:20,x:80,y:30,w:62,b:0},
- {id:'acc_necklace',n:'Heart necklace',price:10,x:80,y:88,w:38,b:0},
+ {id:'acc_necklace',n:'Heart necklace',price:10,x:82,y:89,w:36,b:0},
  {id:'acc_bird',n:'Little bluebird',price:15,x:128,y:88,w:40,b:0},
- {id:'acc_wand',n:'Magic wand',price:10,x:140,y:150,w:30,b:0},
+ {id:'acc_wand',n:'Magic wand',price:10,x:131,y:142,w:28,b:0},
  {id:'acc_bouquet',n:'Flower bouquet',price:10,x:28,y:166,w:46,b:0},
- {id:'acc_handbag',n:'Sparkly handbag',price:15,x:136,y:184,w:44,b:0},
+ {id:'acc_handbag',n:'Sparkly handbag',price:15,x:131,y:176,w:38,b:0},
  {id:'acc_fairywings',n:'Fairy wings',price:20,x:80,y:112,w:210,b:1},
  {id:'acc_butterflywings',n:'Butterfly wings',price:25,x:80,y:108,w:200,b:1},
  {id:'acc_cape',n:'Royal cape',price:25,x:80,y:175,w:175,b:1}];
@@ -5118,7 +5121,7 @@ const HAIRS=[['gold','Golden','#e8c25a',null],['red','Bright red','#e0202a',[[.3
 const hairNow=()=>{const h=who==='livia'&&save&&save.wear&&save.wear.hair;return h&&h!=='gold'&&HAIRS.find(x=>x[0]===h&&x[3])?h:null};
 const hairLayer=d=>{const h=hairNow(),c=HAIRCUT[d];if(!h||!c)return '';if(h==='rainbow')return `<rect x="-40" y="0" width="240" height="300" fill="url(#hairRB)" mask="url(#hm_${d})"/><image href="${c.u}" ${c.a} filter="url(#hairF_shade)" style="mix-blend-mode:multiply"/>`;return `<image href="${c.u}" ${c.a} filter="url(#hairF_${h})"/>`};
 const ITEMACC={band:[80,40,52,0],tiara:[80,33,56,0],moon:[80,31,58,0],stars:[80,30,66,0],crystaltiara:[80,31,58,0],shellcrown:[80,33,58,0],olivecrown:[80,38,62,0],witchhat:[80,20,96,0],
- collar:[80,90,66,0],scarab:[80,92,34,0],pearlnecklace:[80,85,33,0],elfpendant:[80,88,34,0],firenecklace:[80,88,36,0],goldmedal:[80,104,40,0],bracelets:[124,154,26,0],
+ collar:[82,94,46,0],scarab:[82,93,30,0],pearlnecklace:[82,89,34,0],elfpendant:[82,91,32,0],firenecklace:[82,89,34,0],goldmedal:[82,100,30,0],bracelets:[127.5,158,8,0],
  sandals:[80,279,46,0],goldsandals:[80,279,46,0],slippers:[80,280,46,0],shellsandals:[80,279,46,0],elfslippers:[80,280,46,0],crystalslippers:[80,279,46,0],witchboots:[80,281,52,0],
  wings:[80,110,215,1],pegwings:[80,106,215,1],elfwings:[80,106,200,1],crystalwings:[80,110,190,1],batwings:[80,104,205,1],cape:[80,175,172,1]};
 for(const [id,[x,y,w,b]] of Object.entries(ITEMACC)){const it=ITEMS.find(i=>i.id===id);if(it&&DRESSIMG[id])ACC.push({id,n:it.n,price:it.price||0,x,y,w,b,item:it})}
@@ -5130,19 +5133,21 @@ const accDress=()=>{const d=outfit().dress;return d&&document.getElementById('li
 const accXY=(a,p,d)=>{const o=(DRESSDY[d]||{})[accSlot(a)]||0;return [p.x,p.y+o]};
 let accSel=null;
 const accOwn=a=>a.id==='petcrown'?(DEV()||(save.items||[]).some(x=>x==='petcrown'||x==='boots')):a.item?owns(a.item):(!a.price||DEV()||(save.items||[]).includes(a.id));
-let accFixed=false;const accWorn=()=>{const w=outfit();if(!w.acc||Array.isArray(w.acc))w.acc={};if(!accFixed&&typeof ACC!=='undefined'){accFixed=true;for(const [k,q] of Object.entries(w.acc)){const a=ACC.find(x=>x.id===k);if(a&&q&&Math.hypot(q.x-a.x,q.y-a.y)<40){q.x=a.x;q.y=a.y;if(Math.abs(q.w-a.w)>a.w*.5)q.w=a.w}}}return w.acc};
+let accFixed=false;const accWorn=()=>{const w=outfit();if(!w.acc||Array.isArray(w.acc))w.acc={};if(!accFixed&&typeof ACC!=='undefined'){accFixed=true;for(const [k,q] of Object.entries(w.acc)){const a=ACC.find(x=>x.id===k);if(a&&q&&!q.v2&&/^(collar|scarab|pearlnecklace|elfpendant|firenecklace|goldmedal|bracelets|acc_necklace|acc_wand|acc_handbag)$/.test(k)){q.x=a.x;q.y=a.y;q.w=a.w;q.v2=1}else if(a&&q&&Math.hypot(q.x-a.x,q.y-a.y)<40){q.x=a.x;q.y=a.y;if(Math.abs(q.w-a.w)>a.w*.5)q.w=a.w}}}return w.acc};
 const accSvg=(back)=>{const W=accWorn(),D=accDress();return ACC.filter(a=>W[a.id]&&!!a.b===back).map(a=>{const p=W[a.id],I=PARTIMG[a.id];if(!I)return '';const w=p.w,h=w*I.r,[X,Y]=accXY(a,p,D);return `<g transform="translate(${X} ${Y}) scale(${p.f?-1:1} 1)"><image href="${I.u}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`+(accSel===a.id?`<rect x="${X-w/2-3}" y="${Y-h/2-3}" width="${w+6}" height="${h+6}" rx="6" fill="none" stroke="#e05aa8" stroke-width="2" stroke-dasharray="5 4"/>`:'')}).join('')};
 function accControls(){const el=$('sws');if(cat!=='acc'||!accSel||!accWorn()[accSel]){el.innerHTML=cat==='acc'?'<span class="acchint">Tap a treasure to wear it. Then drag it to move it!</span>':'';return}
  el.innerHTML=`<span class="acchint">Drag it to move it!</span><button type="button" class="accb" data-aa="big">➕</button><button type="button" class="accb" data-aa="small">➖</button><button type="button" class="accb" data-aa="flip">↔️</button><button type="button" class="accb" data-aa="off">❌</button>`}
+const accGrp=a=>{const sl=accSlot(a);return sl==='head'||sl==='neck'||sl==='feet'||sl==='back'?sl:null};
+function accSwap(a){const W=accWorn(),g=accGrp(a);if(!g)return '';const gone=[];for(const k of Object.keys(W)){if(k===a.id)continue;const o=ACC.find(x=>x.id===k);if(o&&accGrp(o)===g){gone.push(o.n);delete W[k]}}return gone.length?` (It swapped for your ${gone.join(' and ')}.)`:''}
 function accPick(a,b){const W=accWorn();
  if(!accOwn(a)&&a.item&&!a.item.price){noFx(b);asking=null;$('rtip').textContent=`This is a special prize. Finish ${a.item.world?a.item.world+'\'s ':''}Level ${a.item.lv} to win it!`;return}
  if(!accOwn(a)){
   if(save.coins<a.price){noFx(b);$('rtip').textContent=`You have ${save.coins} coins. You need ${a.price-save.coins} more! Play a level to earn some.`;asking=null;drawWard();return}
   if(asking!==a.id){asking=a.id;chime([988,1175]);$('rtip').textContent=`The ${a.n} costs ${a.price} coins. Tap it again to buy it!`;drawWard();return}
   const before=save.coins;save.items=[...(save.items||[]),a.id];asking=null;let left=a.price;const tick=()=>{if(left-->0){save.coins--;$('cnt').textContent=save.coins;setTimeout(tick,40)}else keep()};tick();
-  chime([784,988,1175,1568,1976]);coinRain(8);$('rtip').textContent=`You bought it! You had ${before} coins. ${before} take away ${a.price} is ${before-a.price}.`;W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;keep();drawDoll();drawWard();return}
+  chime([784,988,1175,1568,1976]);coinRain(8);$('rtip').textContent=`You bought it! You had ${before} coins. ${before} take away ${a.price} is ${before-a.price}.`;accSwap(a);W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;keep();drawDoll();drawWard();return}
  asking=null;if(W[a.id]){delete W[a.id];if(accSel===a.id)accSel=null;$('rtip').textContent='Taken off. Try something else!';chime([988,784])}
- else{W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;$('rtip').textContent=`Lovely! Drag the ${a.n.toLowerCase()} to move it.`;chime([1319,1760]);const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,8)}
+ else{accSwap(a);W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;$('rtip').textContent=`Lovely! Drag the ${a.n.toLowerCase()} to move it.`;chime([1319,1760]);const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,8)}
  keep();drawDoll();drawWard()}
 (function(){
  const doll=$('doll');let drag=null;
