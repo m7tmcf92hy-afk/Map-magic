@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>The Magic Map</title>
+<title>The Magic Map</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a1b5e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Magic Map"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A storybook learning game for young children with a who's-playing screen, a Dino World where dinosaurs hatch, evolve and get scary horns, spikes and teeth, a choose-your-world screen (Ancient Egypt with Cleopatra, Empress Sissi's Austria, more coming) and a Dino World coming soon. A friendly Cleopatra greets the player beside pyramids and the Nile, then picture-book story levels (a lost cat, secrets inside a pyramid, sailing the Nile past a crocodile, a golden tomb) each opening with a phonics sound lesson (ck, ch, sh, igh) whose words are highlighted in the story, with read-and-find picture puzzles, a treasure games corner of endless practice rounds that earn coins, fish adding and taking-away sums, a pyramid counting-down game and a letter-tile spelling game opens from a level map along the Nile, plus a dress-up room where the princess tries on crowns, dresses, jewellery, shoes and wings bought with coins or won as prizes, and design studios for painting her own dress and building her own jewelled tiara, where longer words can be tapped to hear it read aloud and pages earn gold coins. Like a kids' reading app or interactive early-reader e-book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6992,3 +6992,7 @@ function litReport(o,ron,nm,boy){if(boy===undefined)boy=ron;
  return {html,text}}
 }
 </script>
+<script>(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost')||/claude|anthropic/.test(location.hostname))return;
+navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.mm!=='offline-ready')return;try{if(localStorage.getItem('lw.offline')===d.v)return;localStorage.setItem('lw.offline',d.v)}catch(err){}
+ const t=document.createElement('div');t.textContent='✓ The Magic Map is saved on this device. It now works without internet!';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#2a1b5e;color:#fff6d6;font:800 17px Nunito,sans-serif;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:3px solid #ffcf4a;max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),7000)});
+window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))})();</script>
