@@ -116,11 +116,70 @@ Object.assign(art,{
  sb5:()=>`${BTREE()}<use href="#queenS" x="420" y="90" width="150" height="235"/><use href="#witchS" x="30" y="110" width="140" height="219"/>${LIVH(200,150,100)}<use href="#vampS" x="320" y="170" width="80" height="160"/>${CAULDRON(320,360,.5,true)}${[[80,60],[300,40],[540,40]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffe97a"/>`).join('')}`,
  sb6:()=>`${SPOOK()}<svg x="200" y="130" width="200" height="233" viewBox="0 0 120 140"><use href="#catS" width="120" height="140"/></svg>${[[120,120],[480,240],[160,300]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(2)" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffe97a"/>`).join('')}<text x="300" y="400" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#ffe97a">Good luck!</text>`
 });
+// ---------- Light the Witch's Lanterns: an igh sound game for The Witches' Ball ----------
+// A witch lantern, hanging from its hook at 0,0. Add the class "lit" to light it.
+const LTN=(id='')=>`<g class="ltn"${id?` id="${id}"`:''}><circle class="lth" cx="0" cy="48" r="48" fill="url(#ltglo)"/><path d="M0 0 V8" stroke="#3a2a1a" stroke-width="3"/><circle cx="0" cy="12" r="5" fill="none" stroke="#d8a444" stroke-width="3"/><path d="M-14 27 Q0 11 14 27Z" fill="#d8a444"/><circle cx="0" cy="17" r="2.5" fill="#f4d27a"/><rect x="-18" y="25" width="36" height="6" rx="2.5" fill="#a8742a"/><path class="glass" d="M-15 31 H15 L12 66 H-12Z"/><g class="flame"><path d="M0 61 Q-9 52 0 37 Q9 52 0 61Z" fill="#ff9a2a"/><path d="M0 59 Q-4.5 53 0 45 Q4.5 53 0 59Z" fill="#fff6c0"/></g><path d="M-5 31 L-4 66 M5 31 L4 66" stroke="#a8742a" stroke-width="2.4"/><path d="M-15 31 H15 L12 66 H-12Z" fill="none" stroke="#d8a444" stroke-width="3" stroke-linejoin="round"/><rect x="-16" y="65" width="32" height="6" rx="2.5" fill="#a8742a"/><path d="M-6 71 L0 79 L6 71Z" fill="#d8a444"/></g>`;
+const LTGLO='<radialGradient id="ltglo"><stop offset="0" stop-color="#fff0a0" stop-opacity=".85"/><stop offset=".45" stop-color="#ffcf4a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb02a" stop-opacity="0"/></radialGradient>';
+// the string of six lanterns over the dance floor, for the game and its story page
+const LTHOOK=[[70,30,26],[160,24,48],[250,36,20],[350,46,44],[440,36,22],[530,24,42]];
+const LTSKY=()=>`<defs><linearGradient id="ltsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1440"/><stop offset=".7" stop-color="#5a3a8a"/><stop offset="1" stop-color="#8a5ab8"/></linearGradient>${LTGLO}</defs><rect width="600" height="210" fill="url(#ltsk)"/><circle cx="298" cy="172" r="22" fill="#fff4c8" opacity=".9"/><g fill="#fff" opacity=".85">${[[40,90],[110,150],[205,110],[290,80],[395,120],[480,160],[575,100],[20,180],[560,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g><path d="M0 210 Q150 186 300 198 Q450 210 600 188 V210Z" fill="#3a2a5a"/><use href="#batS" x="90" y="160" width="42" height="28"/><use href="#batS" x="470" y="150" width="36" height="24"/><path d="M-12 40 Q110 12 240 34 Q370 58 470 32 Q545 14 612 24" stroke="#4a3020" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M-12 36 Q110 8 240 30 Q370 54 470 28 Q545 10 612 20" stroke="#7a5236" stroke-width="4" fill="none" stroke-linecap="round"/><g>${[[20,30,-20],[95,18,30],[200,28,-10],[300,44,20],[395,46,-30],[500,24,15],[585,20,-15]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 Q9 -12 0 -24 Q-9 -12 0 0Z" fill="#e89a2a"/><path transform="translate(${x+8} ${y+2}) rotate(${r+70})" d="M0 0 Q7 -9 0 -18 Q-7 -9 0 0Z" fill="#c8741a"/>`).join('')}</g>${LTHOOK.map(([x,y,d],i)=>`<path d="M${x} ${y} V${y+d}" stroke="#3a2a1a" stroke-width="2.5"/><g transform="translate(${x} ${y+d})"><g class="sway" style="animation-delay:-${i*.7}s">${LTN('ltL'+i)}</g></g>`).join('')}`;
+Object.assign(art,{
+ sb2l:()=>`${SPOOK()}<path d="M70 92 Q300 160 530 92" stroke="#3a2a1a" stroke-width="3" fill="none"/>${[[120,104],[200,124],[300,132],[400,124],[480,104]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(.9)">${LTN()}</g>`).join('')}<use href="#witchS" x="50" y="150" width="150" height="235"/>${LIVH(420,200,90)}<use href="#batS" x="250" y="230" width="70" height="46"/>`
+});
+// the igh words, each with two look-alike words that do not have igh
+const LTW=[['night','nit','net'],['light','lit','let'],['high','hit','hay'],['bright','brick','bring'],['fright','frog','fret'],['sight','sit','set'],['tight','tip','tent'],['flight','flag','flat']];
+const ltMark=w=>esc(w).replace(/igh/i,m=>`<span class="ph">${m}</span>`);
+const ltBtn=(o,label)=>`<button class="phw ltb" type="button" data-o="${o}"><svg viewBox="-30 -2 60 86" aria-hidden="true"><defs>${LTGLO}</defs>${LTN()}</svg><span>${label}</span></button>`;
+function lanternGame(pg){
+ const LL=LVL(),R=6,pick=shuf(LTW),lit=new Set();let r=0,tm=0;
+ // the lesson first, like the other sound lessons
+ pg.innerHTML=`<div class="ad"><p class="prompt">Light the Witch's Lanterns!</p><div class="phbig">igh</div><p class="phrule">The lanterns have gone dark! Find the igh words to light them. When i, g and h are together, the g and h are quiet, and they say "eye", like in night.</p>
+  <div class="phwords">${['night','light','high','bright'].map(w=>`<button class="phw" type="button" data-w="${w}">${ltMark(w)}</button>`).join('')}</div>
+  <div class="pbtns"><button class="hear ic" id="lts" type="button" aria-label="Hear the sound">🔊</button><button class="big ic" id="ltgo" type="button" aria-label="Next">➜</button></div></div>`;
+ $('tip').textContent=`${GN()} needs igh words to light the lanterns! Tap each word to hear it, then tap the arrow.`;
+ const rule='The lanterns have gone dark! To light them, we need words with i, g, h. When i, g and h are together, the g and h are quiet, and they say eye. Like in night.';
+ $('lts').onclick=()=>say(rule,.85);later(()=>say(rule,.9,false,true),300);
+ pg.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say(b.dataset.w,.75);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
+ $('ltgo').onclick=()=>{chime([784,988]);round()};
+ function round(){
+  const fill=r>=4,set=pick[r],w=set[0];let miss=0;
+  // rounds 1 to 4: listen and find the igh word. Rounds 5 and 6: pick the letters that finish the word.
+  const i=w.indexOf('igh'),pre=w.slice(0,i),post=w.slice(i+3),opts=fill?shuf(['igh',...shuf(['ee','oa','ai','oo']).slice(0,2)]):shuf(set);
+  pg.innerHTML=`<div class="ad lt"><p class="prompt">${fill?'Which lantern finishes the word?':'Listen, then light the lantern with that word.'}</p>
+   <svg class="ltsky" id="ltsky" viewBox="0 0 600 210" aria-hidden="true">${LTSKY()}</svg>
+   ${fill?`<div class="ltgap">${esc(pre)}<span class="ltslot" id="ltslot">?</span>${esc(post)}</div>`:''}
+   <div class="ltopts">${opts.map(o=>ltBtn(o,esc(o))).join('')}</div>
+   <div class="adf"><button class="hear ic" id="lth" type="button" aria-label="Hear the word">🔊</button><span>Lantern ${r+1} of ${R}</span></div></div>`;
+  lit.forEach(k=>{const L=$('ltL'+k);if(L)L.classList.add('lit')});
+  $('tip').textContent=fill?`Listen: ${w}. Which letters say "eye"?`:r===0?'Listen carefully, then tap the lantern with the word you hear!':'Listen... which lantern says the word?';
+  const hear=()=>say(w,.75,true),hearQ=()=>say(w,.75,true,true);$('lth').onclick=hear;later(hearQ,r===0?600:400);
+  pg.querySelectorAll('.ltb').forEach(b=>b.onclick=()=>{
+   const o=b.dataset.o;
+   if(fill?o==='igh':o===w){
+    pg.querySelectorAll('.ltb').forEach(x=>x.onclick=null);tm+=Math.min(miss,2);noteWord(w,miss>0);noteStat('snd','igh',miss===0);
+    b.classList.add('ok');b.querySelector('.ltn').classList.add('lit');if(fill){const s=$('ltslot');s.innerHTML='<span class="ph">igh</span>';s.classList.add('f')}else b.querySelector('span').innerHTML=ltMark(w);
+    okFx(b);say(w,.8);
+    later(()=>{const L=$('ltL'+r);if(L){L.classList.add('lit');const rc=L.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,14)}lit.add(r);chime([660+r*80,880+r*80],.12);r++;
+     if(r<R){$('tip').textContent=`Yes! ${w} has the igh sound. ${R-r} ${R-r===1?'lantern':'lanterns'} to go!`;later(round,1500)}
+     else{$('ltsky').classList.add('all');chime([784,988,1175,1568]);$('tip').textContent='You lit every lantern! What a bright night!';say('You lit all the lanterns! What a bright night!',.9,false,true);later(()=>gWin(LL.lanternWin||'You lit every lantern! Tap Next. The ball can begin!',null,tm),1600)}
+    },700);
+   } else {
+    miss++;noFx(b);
+    $('tip').textContent=fill?`Not that one. Listen: ${w}. Which letters say "eye"?`:`That one says ${o}. Listen again for the igh word!`;
+    if(!fill)say(o,.75);later(hearQ,fill?300:1100);
+    if(miss>=2){const h=pg.querySelector(`.ltb[data-o="${fill?'igh':w}"]`);if(h)h.classList.add('hint')}
+   }
+  });
+ }
+}
+GUARDED.push('lantern');
 const HLEVEL4={title:"The Witches' Ball",count:100,countStyle:'potion',winText:'You counted all<br>the potions!',item:ITEM_MSTAR,
   pages:[
    {game:'phon'},
    {t:'Tonight is the Witches\' Ball! Willow wears her best purple dress, and Livia twirls in her sparkly bat wings. "We must fly to the ball before midnight," says Willow. "Hurry!"',a:'sb1'},
    {t:'The ball is in a huge old tree in the middle of Spooky Wood. Lanterns hang from every branch. Witches fly in from all over, with black cats on their brooms and capes that swirl and curl.',a:'sb2'},
+   {t:'Willow points up. A long string of witch lanterns hangs over the dance floor, but every one is dark. "We need light for the ball tonight," says Willow. "Can you make them shine bright?"',a:'sb2l'},
+   {game:'lantern'},
    {game:'count'},
    {game:'add'},
    {t:'Count Batley is there, with the little mouse and Squeak the bat. Then the Witch Queen floats in. Her hair is silver, and her gown sparkles like the night sky. "Who will light the midnight cauldron?" she asks.',a:'sb3'},
