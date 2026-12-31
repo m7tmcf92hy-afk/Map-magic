@@ -1,0 +1,299 @@
+<meta charset="utf-8">
+<base href="../">
+<title>The Magic Map (test copy)</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2a1b5e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Magic Map"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A storybook learning game for young children with a who's-playing screen, a Dino World where dinosaurs hatch, evolve and get scary horns, spikes and teeth, a choose-your-world screen (Ancient Egypt with Cleopatra, Empress Sissi's Austria, more coming) and a Dino World coming soon. A friendly Cleopatra greets the player beside pyramids and the Nile, then picture-book story levels (a lost cat, secrets inside a pyramid, sailing the Nile past a crocodile, a golden tomb) each opening with a phonics sound lesson (ck, ch, sh, igh) whose words are highlighted in the story, with read-and-find picture puzzles, a treasure games corner of endless practice rounds that earn coins, fish adding and taking-away sums, a pyramid counting-down game and a letter-tile spelling game opens from a level map along the Nile, plus a dress-up room where the princess tries on crowns, dresses, jewellery, shoes and wings bought with coins or won as prizes, and design studios for painting her own dress and building her own jewelled tiara, where longer words can be tapped to hear it read aloud and pages earn gold coins. Like a kids' reading app or interactive early-reader e-book.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="preview/css/style.css">
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="satin" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset in="b" dx="-5" dy="-7" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feFlood flood-color="#2a0a20" flood-opacity=".38"/><feComposite in2="e" operator="in" result="sh"/><feOffset in="b" dx="5" dy="6" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="e2"/><feFlood flood-color="#ffffff" flood-opacity=".35"/><feComposite in2="e2" operator="in" result="hi"/><feTurbulence type="fractalNoise" baseFrequency=".03 .004" numOctaves="2" seed="7" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -.72" result="sa"/><feComposite in="sa" in2="SourceAlpha" operator="in" result="sheen"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sheen"/><feMergeNode in="hi"/><feMergeNode in="sh"/></feMerge></filter><filter id="shine" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="3.5" specularConstant="1" specularExponent="24" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".8" k4="0" result="lit"/><feDropShadow in="lit" dx="0" dy="1.5" stdDeviation="1" flood-color="#000" flood-opacity=".25"/></filter><filter id="skA" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix type="matrix" values="0.62 0.08 0 0 0  0.05 0.72 0.03 0 0  0 0.05 0.45 0 0  0 0 0 1 0"/></filter><filter id="skB" x="-15%" y="-15%" width="130%" height="130%"><feColorMatrix type="matrix" values="0.32 0.28 0.08 0 0.04  0.12 0.22 0.06 0 0  0.32 0.38 0.2 0 0.08  0 0 0 1 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="#8a3aff" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="c"/></feMerge></filter><symbol id="cleoS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_b372e09ea8.webp" x="35.6" y="18.0" width="228.8" height="448.0"/></symbol>
+
+  <symbol id="livP_elfgown" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_2d2841ce03.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_mermaidtail" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_0f21b1b07b.webp" x="-17.4" y="10" width="194.8" height="290"/></symbol><symbol id="livP_witchdress" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_f52408d24c.webp" x="-16.0" y="8" width="192.1" height="292"/></symbol><symbol id="livP_stargown" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_1388e1daef.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_midnight" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_d3e93fb027.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_linen" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_eed37ecc6d.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_greekgown" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_08f9387c05.webp" x="-13.0" y="20" width="186" height="280"/></symbol><symbol id="livP_snowgown" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_36a1ffcf08.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_def" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_e7b4bd1a4e.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="moS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_5474e8fe6a.webp" x="53.3" y="18.0" width="193.4" height="448.0"/></symbol><symbol id="splodgeS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_8934a99122.webp" x="16.8" y="4.0" width="166.5" height="166.0"/></symbol><symbol id="novaS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_f2babd8a20.webp" x="44.3" y="18.0" width="211.3" height="448.0"/></symbol><symbol id="zaprS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_a7f9c02a2f.webp" x="8.0" y="31.3" width="184.0" height="138.7"/></symbol><symbol id="livP_snow" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_2a440cad75.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="pineS" viewBox="0 0 100 100" style="overflow:visible"><image href="mm_faa3d6ee2c.webp" x="2.0" y="-4.4" width="96.0" height="104.4"/></symbol><symbol id="claraS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_4ea65e75bb.webp" x="19.6" y="18.0" width="260.8" height="448.0"/></symbol><symbol id="theoS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_b44e334cf4.webp" x="56.3" y="18.0" width="187.4" height="448.0"/></symbol><symbol id="mbabyS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_b141dacb90.webp" x="31.8" y="4.0" width="136.4" height="166.0"/></symbol><symbol id="kaiS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_c68d799f4d.webp" x="55.2" y="18.0" width="189.7" height="448.0"/></symbol><symbol id="rumbS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_ceb12c3427.webp" x="28.9" y="4.0" width="142.3" height="166.0"/></symbol><symbol id="aureliaS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_e9a9a540ef.webp" x="2.1" y="18.0" width="295.8" height="448.0"/></symbol><symbol id="argentaS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_34239e0abd.webp" x="3.5" y="18.0" width="293.0" height="448.0"/></symbol><symbol id="glimS" viewBox="0 0 120 120" style="overflow:visible"><image href="mm_c6e15822fd.webp" x="1.6" y="0.0" width="116.9" height="116.0"/></symbol><symbol id="livP_goldsilver" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_292f649894.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livP_rainbow" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_9096aa5d0f.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livS2" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_8e66a87d97.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol><symbol id="livS" viewBox="0 0 160 300" style="overflow:visible"><image href="mm_8e66a87d97.webp" x="-13.2" y="20" width="186.4" height="280"/></symbol>
+
+  <symbol id="turtS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_86c7581e6e.webp" x="2.0" y="75.6" width="196.0" height="94.4"/></symbol>
+  <symbol id="chamS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_b16349808e.webp" x="2.0" y="28.3" width="196.0" height="141.7"/></symbol>
+  <symbol id="gorS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_fe2764312b.webp" x="21.4" y="3.4" width="157.1" height="166.6"/></symbol><symbol id="mamS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_8f9e20651c.webp" x="8.0" y="47.2" width="184.0" height="122.8"/></symbol><symbol id="refS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_7e17de6d62.webp" x="8.0" y="47.3" width="184.0" height="122.7"/></symbol><symbol id="calfS" viewBox="40 20 280 190" style="overflow:visible"><image href="mm_90c9be8ad2.webp" x="65.0" y="55.2" width="230.0" height="154.8"/></symbol>
+  <symbol id="boltS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_186c0cd202.webp" x="42.1" y="3.4" width="115.9" height="166.6"/></symbol>
+  <symbol id="bramS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_374f9e66c7.webp" x="36.8" y="3.4" width="126.5" height="166.6"/></symbol>
+  <symbol id="dinoS" viewBox="0 0 200 170" style="overflow:visible"><image href="mm_642e939106.webp" x="2.0" y="87.6" width="196.0" height="82.4"/></symbol>
+
+  
+<symbol id="witchS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_c1bb4ee220.webp" x="15.2" y="18.0" width="269.6" height="448.0"/></symbol>
+  <symbol id="coralS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_ceca45b753.webp" x="50.4" y="18.0" width="199.2" height="448.0"/></symbol>
+  <symbol id="seahorseS" viewBox="0 0 80 110" style="overflow:visible"><image href="mm_108b09fc3f.webp" x="6.0" y="-5.5" width="68.0" height="115.5"/></symbol>
+  <symbol id="elowenS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_0523304a74.webp" x="3.6" y="18.0" width="292.8" height="448.0"/></symbol>
+  <symbol id="queenElfS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_4a6880dcba.webp" x="5.6" y="18.0" width="288.8" height="448.0"/></symbol>
+  <symbol id="foxS" viewBox="0 0 120 100" style="overflow:visible"><image href="mm_11c225b5b2.webp" x="12.3" y="-5.0" width="95.4" height="105.0"/></symbol>
+  <symbol id="opalS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_64d88cfc4a.webp" x="5.6" y="18.0" width="288.8" height="448.0"/></symbol>
+  <symbol id="moleS" viewBox="0 0 120 100" style="overflow:visible"><image href="mm_6b859006d0.webp" x="2.4" y="-30" width="115.1" height="130"/></symbol>
+  <symbol id="owlS" viewBox="0 0 100 110" style="overflow:visible"><image href="mm_a62d571e56.webp" x="-2.5" y="1.7" width="105.0" height="108.3"/></symbol>
+  <symbol id="athenaS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_cd29ccf081.webp" x="62.4" y="18.0" width="175.2" height="448.0"/></symbol>
+  <symbol id="queenS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_24d949d93b.webp" x="2.8" y="18.0" width="294.4" height="448.0"/></symbol>
+  <symbol id="vampS" viewBox="0 0 200 400" style="overflow:visible"><image href="mm_dbff3cd216.webp" x="0.0" y="87.9" width="200.0" height="312.1"/></symbol>
+  <symbol id="batS" viewBox="0 0 120 80" style="overflow:visible"><image href="mm_8bddc8e257.webp" x="14.9" y="-2.0" width="90.3" height="84.0"/></symbol>
+  <symbol id="sissiS" viewBox="0 0 300 470" style="overflow:visible"><image href="mm_3de1263779.webp" x="1.6" y="18.0" width="296.8" height="448.0"/></symbol>
+  <symbol id="dogS" viewBox="0 0 120 120" style="overflow:visible"><image href="mm_538da03e96.webp" x="9.1" y="-6.0" width="101.8" height="126.0"/></symbol>
+  <symbol id="catS" viewBox="0 0 120 140" style="overflow:visible"><image href="mm_a754d6053d.webp" x="11.4" y="-7.0" width="97.2" height="147.0"/></symbol>
+ </defs>
+</svg>
+
+<div id="grown" hidden><div class="gcard" id="gcard"></div></div>
+<div class="coins" id="coins" aria-label="Gold coins" hidden><span class="coin">★</span><span id="cnt">0</span></div>
+
+<div id="bobbin" aria-live="polite"><div class="bb-say"><span id="bbSay"></span><button type="button" id="bbX" aria-label="Send Bobbin away">✕</button></div><button type="button" id="bbBtn" aria-label="Bobbin the cotton reel"><svg viewBox="0 0 100 130"><rect x="14" y="10" width="72" height="14" rx="6" fill="#c8945a"/><rect x="14" y="106" width="72" height="14" rx="6" fill="#c8945a"/><rect x="22" y="24" width="56" height="82" fill="#ff7ab0"/><g stroke="#e85a98" stroke-width="2.5"><path d="M22 34 H78"/><path d="M22 46 H78"/><path d="M22 58 H78"/><path d="M22 70 H78"/><path d="M22 82 H78"/><path d="M22 94 H78"/></g><path d="M78 60 Q100 52 96 30 L92 6" stroke="#ff7ab0" stroke-width="3" fill="none"/><path d="M92 4 L94 26" stroke="#a8acb8" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="52" r="12" fill="#fff" stroke="#2a1240" stroke-width="2"/><circle cx="62" cy="52" r="12" fill="#fff" stroke="#2a1240" stroke-width="2"/><circle class="bbp" cx="41" cy="55" r="5.5" fill="#2a1240"/><circle class="bbp" cx="59" cy="49" r="5.5" fill="#2a1240"/><path d="M38 76 Q50 88 62 76" stroke="#2a1240" stroke-width="3.5" fill="#fff" stroke-linecap="round"/><path d="M22 70 Q6 66 8 52 M78 70 Q92 74 90 86" stroke="#2a1240" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
+<div id="players">
+ <svg class="logo" viewBox="0 0 520 220" role="img" aria-label="The Magic Map">
+  <defs><linearGradient id="lgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#f2cf8a"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#f0a92a"/></linearGradient></defs>
+  <g transform="translate(18 26)">
+   <path d="M10 18 L58 6 L106 18 L154 6 L154 150 L106 162 L58 150 L10 162Z" fill="url(#lgP)" stroke="#b5651d" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M58 6 V150 M106 18 V162" stroke="#d9a35a" stroke-width="3"/>
+   <path d="M30 132 Q52 100 44 78 Q38 56 70 52 Q104 50 98 84 Q94 108 126 100" stroke="#b5651d" stroke-width="4" fill="none" stroke-dasharray="3 9" stroke-linecap="round"/>
+   <path d="M118 90 l14 14 M132 90 l-14 14" stroke="#e0405a" stroke-width="6" stroke-linecap="round"/>
+   <path d="M34 40 l10 -16 l10 16Z" fill="#e3a95a"/><circle cx="30" cy="132" r="6" fill="#3fc1c9"/>
+   <g transform="translate(130 30)"><path d="M0 -22 L6 -6 22 0 6 6 0 22 -6 6 -22 0 -6 -6Z" fill="url(#lgG)" stroke="#fff" stroke-width="2"/></g>
+   <g fill="#fff6c8"><path transform="translate(8 0) scale(.6)" d="M0 -12 L3 -3 12 0 3 3 0 12 -3 3 -12 0 -3 -3Z"/><path transform="translate(160 150) scale(.7)" d="M0 -12 L3 -3 12 0 3 3 0 12 -3 3 -12 0 -3 -3Z"/></g>
+  </g>
+  <text x="196" y="92" font-family="Cinzel Decorative,Georgia,serif" font-weight="900" font-size="34" fill="#fff6d6">The</text>
+  <text x="194" y="150" font-family="Cinzel Decorative,Georgia,serif" font-weight="900" font-size="62" fill="url(#lgG)" stroke="#b5651d" stroke-width="2.5" paint-order="stroke">Magic</text>
+  <text x="300" y="206" font-family="Cinzel Decorative,Georgia,serif" font-weight="900" font-size="54" fill="url(#lgG)" stroke="#b5651d" stroke-width="2.5" paint-order="stroke">Map</text>
+  <g fill="#fff6c8"><path transform="translate(470 120) scale(.8)" d="M0 -12 L3 -3 12 0 3 3 0 12 -3 3 -12 0 -3 -3Z"/><path transform="translate(280 60) scale(.55)" d="M0 -12 L3 -3 12 0 3 3 0 12 -3 3 -12 0 -3 -3Z"/></g>
+ </svg>
+ <h1>Who's playing?</h1>
+ <div class="cards">
+  <button class="pc" type="button" data-p="livia"><svg viewBox="8 6 144 160" aria-hidden="true"><use href="#livS" width="160" height="300"/></svg><span>Livia</span><small>Princesses, witches, elves and more</small></button>
+  <button class="pc dn" type="button" data-p="ronan"><svg id="ronAv" viewBox="0 0 200 170" aria-hidden="true"><use href="#dinoS" width="200" height="170"/></svg><span>Ronan</span><small>Dinos, sea, robots and more</small></button>
+ </div>
+</div>
+
+<div id="dino" hidden>
+ <svg id="dscene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f2"/><stop offset="1" stop-color="#e6f7c4"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#dsky)"/>
+  <g fill="#fff" opacity=".85"><ellipse cx="300" cy="160" rx="110" ry="38"/><ellipse cx="360" cy="140" rx="70" ry="40"/><ellipse cx="1250" cy="120" rx="120" ry="36"/></g>
+  <path d="M520 640 L760 300 L840 300 L1080 640Z" fill="#9a6a4a"/><path d="M800 300 L840 300 L1080 640 L900 640Z" fill="#7a4f36"/>
+  <path d="M760 300 Q800 330 840 300 L812 380 L790 350 L772 400Z" fill="#ff6a2e"/>
+  <g fill="#cfc4bd" opacity=".9"><circle cx="800" cy="250" r="34"/><circle cx="840" cy="200" r="44"/><circle cx="790" cy="150" r="50"/></g>
+  <path d="M0 640 Q400 580 800 630 T1600 610 V1000 H0Z" fill="#7fcf6a"/>
+  <path d="M0 760 Q500 700 1000 760 T1600 740 V1000 H0Z" fill="#5fb85a"/>
+  <g fill="#3f9a48"><path d="M120 760 Q60 620 200 560 Q140 640 160 760Z"/><path d="M160 760 Q220 600 330 600 Q240 650 200 760Z"/><path d="M1420 740 Q1360 600 1500 540 Q1440 620 1460 740Z"/><path d="M1460 740 Q1520 600 1620 590 Q1540 640 1500 740Z"/></g>
+  <g transform="translate(520 860)"><ellipse rx="70" ry="90" fill="#fff8e6"/><path d="M38 -70 Q70 -20 60 30 Q40 -10 20 -50Z" fill="#efe2c4"/><g fill="#7fcf6a"><circle cx="-26" cy="-30" r="12"/><circle cx="20" cy="10" r="16"/><circle cx="-14" cy="40" r="10"/></g><path d="M-40 -50 L-20 -36 L-30 -20 L-8 -10" stroke="#9a6a4a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </svg>
+ <header class="top"><h1 class="world"><small>Ronan's Learning Worlds</small>Dino World</h1><button class="swap" type="button" data-swap>Change player</button></header>
+ <section class="talk"><div class="bubble"><span class="who">Rex the dinosaur</span>Roar! Hi Ronan! I'm Rex. Dino World is still hatching from its egg. Come back soon for dino adventures!</div></section>
+ <svg id="rex" viewBox="0 0 200 170" aria-label="Rex the dinosaur"><use href="#dinoS" width="200" height="170"/></svg>
+</div>
+
+<div id="worlds" hidden>
+ <div class="wtop"><button class="swap" type="button" data-swap>Change player</button> <button class="swap" type="button" id="toGrown">Grown-ups</button> <button class="swap" type="button" id="toAvatar" hidden>My avatar</button> <button class="swap" type="button" id="toStick">📖 Stickers</button></div>
+ <h1>Choose your world</h1>
+ <div class="wcards" id="wcards"></div>
+</div>
+
+<div id="welcome" hidden>
+ <svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b5e"/><stop offset=".45" stop-color="#9c4f9e"/><stop offset=".72" stop-color="#f07f7a"/><stop offset=".9" stop-color="#ffc95c"/></linearGradient>
+   <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8d9"/><stop offset="1" stop-color="#1f4f99"/></linearGradient>
+   <linearGradient id="sand1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b66a"/><stop offset="1" stop-color="#e3914a"/></linearGradient>
+   <linearGradient id="sand2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9cf86"/><stop offset="1" stop-color="#eba862"/></linearGradient>
+   <radialGradient id="sun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g fill="#fff6d6" id="stars"></g>
+  <circle cx="560" cy="600" r="210" fill="url(#sun)"/>
+  <circle cx="560" cy="600" r="95" fill="#fff0b0"/>
+  <path d="M0 640 Q300 580 600 630 T1200 610 T1600 630 V1000 H0Z" fill="#f2b98a" opacity=".75"/>
+  <path d="M700 650 L900 400 L1000 650Z" fill="#f7c66d"/><path d="M900 400 L1000 650 L1110 650Z" fill="#c47a3c"/>
+  <path d="M1040 660 L1200 455 L1275 660Z" fill="#f4bb62"/><path d="M1200 455 L1275 660 L1370 660Z" fill="#b86e35"/>
+  <path d="M560 665 L660 540 L710 665Z" fill="#f2b45f" opacity=".9"/><path d="M660 540 L710 665 L765 665Z" fill="#b5703a" opacity=".9"/>
+  <path d="M900 400 L884 420 L916 420Z" fill="#ffe9a8"/>
+  <path d="M0 720 Q400 690 800 712 T1600 705 V800 Q1200 820 800 805 T0 815Z" fill="url(#nile)"/>
+  <g fill="#cfeeff" opacity=".8" class="twinkle"><rect x="300" y="740" width="70" height="5" rx="3"/><rect x="760" y="760" width="110" height="5" rx="3"/><rect x="1180" y="735" width="60" height="5" rx="3"/><rect x="520" y="785" width="50" height="4" rx="2"/></g>
+  <g transform="translate(980 728)"><path d="M-70 10 Q0 40 70 10 Q60 -2 0 2 Q-60 -2 -70 10Z" fill="#7a3f1d"/><path d="M0 2 V-70" stroke="#5a2e14" stroke-width="5"/><path d="M4 -66 Q50 -36 4 -6Z" fill="#fff6e0"/></g>
+  <path d="M0 800 Q400 770 800 810 T1600 790 V1000 H0Z" fill="url(#sand2)"/>
+  <path d="M0 880 Q500 840 900 900 T1600 870 V1000 H0Z" fill="url(#sand1)"/>
+  <g stroke="#3f7a3a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M120 820 Q125 760 110 720"/><path d="M140 822 Q150 750 170 710"/><path d="M160 825 Q160 770 150 735"/></g>
+  <g fill="#6e4520"><ellipse cx="110" cy="718" rx="8" ry="18"/><ellipse cx="170" cy="708" rx="8" ry="18"/><ellipse cx="150" cy="732" rx="7" ry="15"/></g>
+  <g id="palm" transform="translate(330 860)">
+   <path d="M0 0 Q-10 -120 20 -240" stroke="#7b4a24" stroke-width="22" fill="none" stroke-linecap="round"/>
+   <path d="M0 0 Q-10 -120 20 -240" stroke="#a0683a" stroke-width="8" fill="none" stroke-dasharray="14 12"/>
+   <g fill="#2f7a3e"><path d="M20 -240 Q-60 -280 -130 -220 Q-60 -250 20 -232Z"/><path d="M20 -240 Q100 -290 170 -215 Q90 -250 20 -232Z"/><path d="M20 -240 Q-20 -320 -90 -320 Q-20 -290 16 -236Z"/><path d="M20 -240 Q70 -330 130 -315 Q60 -290 24 -236Z"/><path d="M20 -240 Q-50 -220 -100 -150 Q-30 -210 20 -236Z"/></g>
+   <g fill="#4fa257"><path d="M20 -240 Q-40 -265 -110 -228 Q-50 -248 20 -236Z"/><path d="M20 -240 Q80 -275 150 -222 Q80 -248 20 -236Z"/></g>
+   <circle cx="12" cy="-232" r="9" fill="#5a3412"/><circle cx="28" cy="-228" r="9" fill="#5a3412"/>
+  </g>
+  <use href="#palm" transform="translate(1180 -40) scale(.75)"/>
+ </svg>
+ <header class="top"><h1 class="world"><small>Livia's Learning Worlds</small>Ancient Egypt</h1><button class="swap" type="button" data-worlds>Change world</button> <button class="swap" type="button" data-swap>Change player</button></header>
+ <section class="talk">
+  <div class="bubble" aria-live="polite"><span class="who">Cleopatra</span><span id="say">Welcome, Princess Livia, my darling daughter! Egypt is full of secrets. Will you help me find them?</span></div>
+  <button id="go" class="big" type="button">Let's explore!</button>
+ </section>
+ <svg id="cleo" viewBox="0 0 300 470" aria-label="Cleopatra, Queen of Egypt"><use href="#cleoS"/></svg>
+</div>
+
+<div id="map" hidden>
+ <div class="bar">
+  <button class="home" id="mback" type="button" aria-label="Back to Cleopatra"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <div style="flex:1"><h2>Egypt Adventure Map</h2><div class="prog"><div class="pbar"><span id="pfill" style="width:0"></span></div><b id="ptxt">0 of 4 levels</b></div></div>
+  <button class="mgrown" id="mGrown" type="button">Grown-ups</button>
+ </div>
+ <div class="frieze"></div>
+ <div class="mwrap">
+  <svg id="msvg" viewBox="0 0 1000 620" role="group" aria-label="Level map">
+   <rect x="8" y="8" width="984" height="604" rx="34" fill="#f7d79c" stroke="#ffcf4a" stroke-width="10"/>
+   <path d="M-10 600 C180 540 250 610 400 540 S620 420 690 330 S860 140 1010 100" stroke="#3d86c6" stroke-width="64" fill="none"/>
+   <path d="M-10 600 C180 540 250 610 400 540 S620 420 690 330 S860 140 1010 100" stroke="#7cc0ea" stroke-width="26" fill="none" opacity=".7"/>
+   <g transform="translate(560 470)"><path d="M-34 6 Q0 22 34 6 Q28 0 0 1 Q-28 0 -34 6Z" fill="#7a3f1d"/><path d="M0 2 V-36" stroke="#5a2e14" stroke-width="3"/><path d="M2 -34 Q26 -18 2 -4Z" fill="#fff6e0"/></g>
+   <circle cx="90" cy="90" r="44" fill="#fff0b0"/>
+   <g transform="translate(470 120)"><path d="M0 120 L80 20 L120 120Z" fill="#f7c66d"/><path d="M80 20 L120 120 L165 120Z" fill="#c47a3c"/><path d="M130 120 L180 60 L205 120Z" fill="#f4bb62"/><path d="M180 60 L205 120 L235 120Z" fill="#b86e35"/></g>
+   <g transform="translate(70 300)"><rect x="0" y="40" width="160" height="80" fill="#f3e5c4"/><rect x="0" y="30" width="160" height="14" fill="#2ec4b6"/><rect x="20" y="60" width="18" height="60" fill="#dcc79c"/><rect x="72" y="60" width="18" height="60" fill="#dcc79c"/><rect x="124" y="60" width="18" height="60" fill="#dcc79c"/><path d="M-10 30 L80 0 L170 30Z" fill="#ffcf4a"/></g>
+   <g transform="translate(860 400)"><rect x="-70" y="0" width="140" height="90" fill="#c47a3c"/><rect x="-26" y="30" width="52" height="60" rx="26" fill="#2a1b5e"/><rect x="-80" y="-14" width="160" height="16" fill="#ffcf4a"/><circle cx="0" cy="58" r="6" fill="#ffcf4a"/></g>
+   <g fill="#3f8a46"><path d="M300 200 q-30 -30 -60 -10 q30 -8 60 10Z M300 200 q30 -34 64 -14 q-34 -6 -64 14Z M300 200 q-6 -40 20 -56 q-14 24 -20 56Z"/><path d="M296 200 q4 40 -2 74" stroke="#7b4a24" stroke-width="8" fill="none"/></g>
+   <path d="M170 470 Q260 320 410 300 Q560 290 640 430 Q720 300 860 200" stroke="#a8622c" stroke-width="9" stroke-dasharray="2 20" stroke-linecap="round" fill="none"/>
+   <g id="nodes"></g>
+  </svg>
+ </div>
+ <div class="nav"><div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" width="300" height="470"/></svg><span id="mtip">Tap the glowing level to start!</span></div><button class="big ic" id="toReview" type="button" aria-label="Tricky words" hidden>✨<i>1</i></button><button class="big ic" id="toCorner" type="button" aria-label="Treasure games">🎲</button><button class="big ic" id="toRoom" type="button" aria-label="Dress-up room">👗</button></div>
+</div>
+
+<div id="corner" hidden>
+ <div class="bar">
+  <button class="home" id="cback" type="button" aria-label="Back to the map"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <h2>Treasure Games</h2>
+ </div>
+ <div class="frieze"></div>
+ <div class="cbody">
+  <p class="goal" id="goal"></p>
+  <div class="gcards">
+   <button class="gc" type="button" data-g="count"><svg viewBox="0 0 120 90" aria-hidden="true" id="gcCount"><g fill="#e3a95a" stroke="#c4873e" stroke-width="2"><rect x="12" y="62" width="22" height="18" rx="3"/><rect x="37" y="62" width="22" height="18" rx="3"/><rect x="62" y="62" width="22" height="18" rx="3"/><rect x="87" y="62" width="22" height="18" rx="3"/><rect x="25" y="41" width="22" height="18" rx="3"/><rect x="50" y="41" width="22" height="18" rx="3"/><rect x="75" y="41" width="22" height="18" rx="3"/><rect x="37" y="20" width="22" height="18" rx="3"/><rect x="62" y="20" width="22" height="18" rx="3"/></g><rect x="49" y="0" width="22" height="18" rx="3" fill="#ffcf4a" stroke="#e89a1c" stroke-width="2"/><text x="60" y="14" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="12" fill="#7a3f1d">1</text></svg><b id="gnCount">Pyramid Countdown</b><span>Count backwards</span></button>
+   <button class="gc" type="button" data-g="spell"><svg viewBox="0 0 120 90" aria-hidden="true"><g font-family="Andika,sans-serif" font-weight="700" font-size="30" text-anchor="middle"><rect x="8" y="24" width="32" height="40" rx="6" fill="#fbd88e" stroke="#c4873e" stroke-width="3"/><text x="24" y="54" fill="#5a2a00">c</text><rect x="44" y="24" width="32" height="40" rx="6" fill="#c9f5ef" stroke="#2ec4b6" stroke-width="3"/><text x="60" y="54" fill="#5a2a00">a</text><rect x="80" y="24" width="32" height="40" rx="6" fill="#fbd88e" stroke="#c4873e" stroke-width="3"/><text x="96" y="54" fill="#5a2a00">t</text></g></svg><b>Spelling Stones</b><span>Build words</span></button>
+   <button class="gc" type="button" data-g="add"><svg viewBox="0 0 120 90" aria-hidden="true" id="gcAdd"><rect x="4" y="14" width="112" height="62" rx="16" fill="#7cc0ea" stroke="#3d86c6" stroke-width="4"/><g fill="#ffb74d"><path d="M14 36 Q26 26 38 36 Q26 46 14 36Z"/><path d="M14 56 Q26 46 38 56 Q26 66 14 56Z"/><path d="M80 46 Q92 36 104 46 Q92 56 80 46Z"/></g><g fill="#ff8a65"><path d="M37 36 L45 30 V42Z M37 56 L45 50 V62Z M103 46 L111 40 V52Z"/></g><text x="62" y="56" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#a14a00">+</text></svg><b id="gnAdd">Fish Sums</b><span>Add and take away</span></button>
+   <button class="gc" type="button" data-g="read"><svg viewBox="0 0 120 90" aria-hidden="true" id="gcRead"><use href="#catS" x="38" y="2" width="44" height="52"/><path d="M28 40 H92 Q90 70 60 76 Q30 70 28 40Z" fill="#ffcf4a"/><rect x="56" y="74" width="8" height="8" fill="#e8a52a"/><ellipse cx="60" cy="84" rx="18" ry="4" fill="#e89a1c"/></svg><b>Read and Find</b><span>Read and match</span></button>
+   <button class="gc" type="button" data-g="potion"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M26 44 A34 34 0 0 1 94 44" fill="none" stroke="#ff5a6a" stroke-width="5"/><path d="M33 44 A27 27 0 0 1 87 44" fill="none" stroke="#ffe14a" stroke-width="5"/><path d="M40 44 A20 20 0 0 1 80 44" fill="none" stroke="#5ab8ff" stroke-width="5"/><ellipse cx="60" cy="54" rx="30" ry="7" fill="#2a2a3a"/><path d="M32 54 Q28 84 52 86 H68 Q92 84 88 54Z" fill="#2a2a3a"/><ellipse cx="60" cy="54" rx="25" ry="5" fill="#b388eb"/></svg><b>Potion Maker</b><span>Magic sums</span></button>
+   <button class="gc" type="button" data-g="hop"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M6 64 H114" stroke="#c9a872" stroke-width="5"/><circle cx="14" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="14" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">8</text><circle cx="38" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="38" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">7</text><circle cx="62" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="62" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">6</text><circle cx="86" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="86" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">5</text><circle cx="110" cy="64" r="10" fill="#fffaf0" stroke="#c4873e" stroke-width="3"/><text x="110" y="69" font-family="Nunito" font-weight="900" font-size="13" text-anchor="middle" fill="#5a2a00">4</text><path d="M86 46 Q74 20 62 46" stroke="#e89a1c" stroke-width="4" fill="none" stroke-dasharray="5 4"/><circle cx="86" cy="40" r="8" fill="#ffcf4a"/></svg><b>Number Hop</b><span>Hop on the line</span></button>
+   <button class="gc" type="button" data-g="memory"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="12" width="46" height="34" rx="8" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><text x="31" y="36" font-family="Nunito" font-weight="900" font-size="16" text-anchor="middle" fill="#5a2a00">3+4</text><rect x="66" y="12" width="46" height="34" rx="8" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><text x="89" y="37" font-family="Nunito" font-weight="900" font-size="20" text-anchor="middle" fill="#5a2a00">7</text><rect x="8" y="52" width="46" height="30" rx="8" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4"/><rect x="66" y="52" width="46" height="30" rx="8" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4"/></svg><b>Memory Match</b><span>Find the pairs</span></button>
+   <button class="gc" type="button" data-g="pop"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="34" cy="44" r="26" fill="#bfe6ff" stroke="#7cc0ea" stroke-width="3"/><circle cx="86" cy="38" r="22" fill="#bfe6ff" stroke="#7cc0ea" stroke-width="3"/><circle cx="26" cy="34" r="5" fill="#fff"/><circle cx="80" cy="30" r="4" fill="#fff"/><text x="34" y="51" font-family="Andika,sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#1d2f5a">cat</text><text x="86" y="45" font-family="Andika,sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#1d2f5a">hat</text></svg><b>Bubble Pop</b><span>Listen and pop</span></button>
+   <button class="gc" type="button" data-g="heart"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 84 C30 62 14 46 14 28 C14 14 24 6 36 6 C46 6 52 12 60 20 C68 12 74 6 84 6 C96 6 106 14 106 28 C106 46 90 62 60 84Z" fill="#ff6a8a" stroke="#c8325a" stroke-width="4"/><text x="60" y="46" text-anchor="middle" font-family="Andika,Nunito,sans-serif" font-weight="900" font-size="26" fill="#fff">the</text></svg><b>Heart Words</b><span>Words to know by heart</span></button>
+   <button class="gc" type="button" data-g="trace"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="6" width="100" height="78" rx="14" fill="#fffaf0" stroke="#e89a1c" stroke-width="4"/><path d="M40 70 L60 18 L80 70 M48 52 H72" fill="none" stroke="#e8dcc6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 70 L60 18 L72 50" fill="none" stroke="#2ec4b6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="70" r="7" fill="#4ac080"/></svg><b>Trace It</b><span>Letters and numbers</span></button>
+   <button class="gc" type="button" data-g="clock"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="39" fill="#f7a8c8"/><circle cx="60" cy="45" r="34" fill="#fffdf6"/><g font-family="Nunito" font-weight="900" font-size="11" text-anchor="middle" fill="#4a2a5a"><text x="60" y="22">12</text><text x="86" y="49">3</text><text x="60" y="76">6</text><text x="34" y="49">9</text></g><line x1="60" y1="45" x2="60" y2="68" stroke="#e24a6a" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="45" x2="73" y2="35" stroke="#2b5fb8" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="45" r="4" fill="#4a2a5a"/></svg><b>Clock Time</b><span>Tell the time</span></button><button class="gc" type="button" data-g="money"><svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="42" cy="48" r="28" fill="#d6dbe2" stroke="#98a2ae" stroke-width="3"/><text x="42" y="56" font-family="Nunito" font-weight="900" font-size="20" text-anchor="middle" fill="#4a5562">20c</text><circle cx="86" cy="38" r="20" fill="#e8b840" stroke="#a87a18" stroke-width="3"/><text x="86" y="45" font-family="Nunito" font-weight="900" font-size="17" text-anchor="middle" fill="#7a5410">$2</text></svg><b>Money Shop</b><span>Coins and shopping</span></button><button class="gc" type="button" data-g="snd"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="8" width="60" height="44" rx="10" fill="#fff" stroke="#c0306a" stroke-width="4"/><text x="60" y="40" font-family="Nunito" font-weight="900" font-size="26" text-anchor="middle" fill="#c0306a">sh</text><rect x="6" y="60" width="34" height="24" rx="6" fill="#fbd88e"/><rect x="43" y="60" width="34" height="24" rx="6" fill="#fbd88e"/><rect x="80" y="60" width="34" height="24" rx="6" fill="#2ec4b6"/></svg><b>Sound Hunt</b><span>Find the sound</span></button><button class="gc" type="button" data-g="bond"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="20" width="104" height="44" rx="6" fill="#f4e6c8" stroke="#8a5a2a" stroke-width="3"/><ellipse cx="19.0" cy="32" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="39.5" cy="32" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="60.0" cy="32" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="80.5" cy="32" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="101.0" cy="32" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="19.0" cy="52" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="39.5" cy="52" rx="7" ry="8.5" fill="#fff3d6" stroke="#b88a3e" stroke-width="2"/><ellipse cx="60.0" cy="52" rx="7" ry="8.5" fill="#ffd24a" stroke="#d08a10" stroke-width="2"/><ellipse cx="80.5" cy="52" rx="7" ry="8.5" fill="#ffd24a" stroke="#d08a10" stroke-width="2"/><ellipse cx="101.0" cy="52" rx="7" ry="8.5" fill="#ffd24a" stroke="#d08a10" stroke-width="2"/><text x="60" y="84" font-family="Nunito" font-weight="900" font-size="14" text-anchor="middle" fill="#5a2a00">7 + 3 = 10</text></svg><b>Make Ten</b><span>Number bonds</span></button>
+   <button class="gc" type="button" data-g="build"><svg viewBox="0 0 120 90" aria-hidden="true"><g font-family="Andika,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#2b1640"><rect x="6" y="30" width="44" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="28.0" y="50">Max</text><rect x="46" y="30" width="34" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="63.0" y="50">is</text><rect x="74" y="30" width="34" height="28" rx="7" fill="#fffaf0" stroke="#f0d39a" stroke-width="3"/><text x="91.0" y="50">in</text></g><rect x="20" y="66" width="80" height="6" rx="3" fill="#7cc47a"/></svg><b>Sentence Builder</b><span>Words in order</span></button>
+  </div>
+ </div>
+ <div class="nav"><div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" width="300" height="470"/></svg><span id="ctip">Play any game as many times as you like. Every round earns coins!</span></div></div>
+</div>
+
+<div id="room" hidden>
+ <div class="bar">
+  <button class="home" id="rback" type="button" aria-label="Back to the map"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <h2>Livia's Dress-up Room</h2>
+  <button class="big ic" id="toPaintL" type="button" aria-label="Paint your princess">🎨</button><button class="big ic" id="toSceneL" type="button" aria-label="Make a scene">🏰</button><button class="big ic" id="toSky" type="button" aria-label="My sky friends">🌟</button><button class="big ic" id="toPalace" type="button" aria-label="My palace">👑</button><button class="big ic" id="toPicsL" type="button" aria-label="My pictures">🖼️</button>
+ </div>
+ <div class="frieze"></div>
+ <div class="rbody">
+  <div class="stagec">
+   <svg class="bg" id="roomBg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="400" height="500" fill="#f3dfb4"/><rect width="400" height="40" fill="#1f3a93"/>
+    <path d="M120 360 V130 Q200 40 280 130 V360Z" fill="#f7c66d" opacity=".5"/>
+    <path d="M140 340 V140 Q200 70 260 140 V340Z" fill="#9c4f9e"/><path d="M140 250 H260 V340 H140Z" fill="#f4b66a"/>
+    <circle cx="225" cy="200" r="16" fill="#fff0b0"/><path d="M150 300 L195 240 L225 300Z" fill="#f7c66d"/><path d="M195 240 L225 300 L245 300Z" fill="#c47a3c"/>
+    <rect x="30" y="80" width="26" height="300" fill="#f3e5c4"/><rect x="344" y="80" width="26" height="300" fill="#f3e5c4"/><rect x="30" y="120" width="26" height="8" fill="#2ec4b6"/><rect x="344" y="120" width="26" height="8" fill="#2ec4b6"/>
+    <rect y="380" width="400" height="120" fill="#e3a45a"/><ellipse cx="200" cy="470" rx="150" ry="26" fill="#c2334a"/><ellipse cx="200" cy="466" rx="132" ry="19" fill="#e0405a"/><ellipse cx="200" cy="466" rx="112" ry="13" fill="none" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="10 7"/>
+   </svg>
+   <svg id="doll" viewBox="-45 0 330 420" style="overflow:visible" aria-label="Princess Livia"></svg>
+  </div>
+  <div class="ward">
+   <div class="tabs" id="tabs"></div>
+   <div class="items" id="items"></div>
+   <div class="swatches" id="sws"></div>
+  </div>
+ </div>
+ <div class="nav"><div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" width="300" height="470"/></svg><span id="rtip">Tap a treasure to try it on!</span></div></div>
+</div>
+
+<div id="studio" hidden>
+ <div class="bar">
+  <button class="home" id="sback" type="button" aria-label="Back to the dress-up room"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <h2 id="stitle">Dress Design Studio</h2>
+ </div>
+ <div class="frieze"></div>
+ <div class="rbody">
+  <div class="stagec st"><svg id="sdoll" viewBox="0 0 240 420" aria-label="Your design"></svg></div>
+  <div class="spanel" id="spanel"></div>
+ </div>
+ <div class="nav"><div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" width="300" height="470"/></svg><span id="stip"></span></div><button class="big ic" id="sSave" type="button" aria-label="Save to wardrobe">✓</button></div>
+</div>
+
+<div id="den" hidden>
+ <div class="bar">
+  <button class="home" id="dback" type="button" aria-label="Back to the map"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <h2>Ronan's Dino Den</h2>
+ </div>
+ <div class="frieze"></div>
+ <div class="rbody">
+  <div style="display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
+   <div class="dstage"><svg class="bg" id="denBg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M250 170 L320 50 L350 50 L400 170Z" fill="#8a6a5a"/><path d="M320 50 Q335 64 350 50 L342 80 L335 64 L328 86Z" fill="#ff6a2e"/><g fill="#3f8a46"><path d="M20 170 Q0 90 50 70 Q20 120 40 170Z"/><path d="M40 170 Q80 100 120 96 Q70 130 60 170Z"/></g></svg><svg id="bigDino" viewBox="0 0 300 220" aria-label="Your dinosaur"></svg></div>
+   <div class="evo" id="evo"></div>
+  </div>
+  <div class="dpanel" id="dpanel"></div>
+ </div>
+ <div class="nav"><div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" width="300" height="470"/></svg><span id="dtip">Pick a creature and make it scary!</span></div><button class="big" id="roarBtn" type="button">ROAR!</button></div>
+</div>
+
+<div id="story" hidden>
+ <div class="bar">
+  <button class="home" id="home" type="button" aria-label="Back to Egypt"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 26 L15 4 L27 26Z" fill="#ffcf4a"/><path d="M15 4 L27 26 L19 26Z" fill="#e89a1c"/></svg></button>
+  <h2>Cleopatra's Lost Cat</h2>
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="frieze"></div>
+ <div class="page" id="page"></div>
+ <div class="nav">
+  <button class="back" id="prev" type="button" aria-label="Previous page">‹</button>
+  <div class="tip"><svg viewBox="80 30 140 140" aria-hidden="true"><use href="#cleoS" x="0" y="0" width="300" height="470"/></svg><span id="tip">Read the page. Tap a word if it's tricky!</span></div>
+  <button class="big ic" id="next" type="button" aria-label="Next">➜</button>
+ </div>
+</div>
+
+<script src="preview/js/pictures.js"></script>
+<script src="preview/js/core.js"></script>
+<script src="preview/js/scenes.js"></script>
+<script src="preview/worlds/egypt.js"></script>
+<script src="preview/js/games.js"></script>
+<script src="preview/js/creatures.js"></script>
+<script src="preview/js/story.js"></script>
+<script src="preview/worlds/sissi.js"></script>
+<script src="preview/worlds/dino.js"></script>
+<script src="preview/worlds/ocean.js"></script>
+<script src="preview/worlds/spooky.js"></script>
+<script src="preview/worlds/reptile.js"></script>
+<script src="preview/worlds/greece.js"></script>
+<script src="preview/worlds/animal.js"></script>
+<script src="preview/worlds/ice.js"></script>
+<script src="preview/js/battle-game.js"></script>
+<script src="preview/worlds/battle.js"></script>
+<script src="preview/worlds/league.js"></script>
+<script src="preview/worlds/crystal.js"></script>
+<script src="preview/worlds/robo.js"></script>
+<script src="preview/worlds/elven.js"></script>
+<script src="preview/worlds/shadow.js"></script>
+<script src="preview/worlds/mermaid.js"></script>
+<script src="preview/worlds/palace-rooms.js"></script>
+<script src="preview/worlds/bobbin.js"></script>
+<script src="preview/worlds/goldsilver.js"></script>
+<script src="preview/worlds/monster.js"></script>
+<script src="preview/worlds/starsky.js"></script>
+<script src="preview/worlds/myth.js"></script>
+<script src="preview/worlds/snow.js"></script>
+<script src="preview/worlds/mutant.js"></script>
+<script src="preview/worlds/slime.js"></script>
+<script src="preview/js/map.js"></script>
+<script src="preview/js/den.js"></script>
+<script src="preview/js/corner.js"></script>
+<script src="preview/js/dressup.js"></script>
+<script src="preview/js/progress.js"></script>
+<script src="preview/js/extras.js"></script>
