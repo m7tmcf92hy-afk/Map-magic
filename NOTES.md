@@ -1,0 +1,78 @@
+# Notes for working on The Magic Map
+
+These notes are for anyone (a person or Claude) picking up the game later. The short guide to where files live is in `README.md`.
+
+## What the game is
+
+The Magic Map is a storybook learning game that Kat made for her two children, Livia and Ronan, to play on the family iPad. Each child picks a world from a map, reads short story pages, and plays phonics, reading, spelling and maths mini-games along the way. They earn coins, dress-up items, creatures and pictures as they go.
+
+It's a plain web page with no build step. GitHub Pages serves it straight from the `main` branch of this repository. Opening the site goes to `index.html`, which sends the browser to `Index.html.html`, the game itself. Keep both file names as they are, because the iPad's home-screen icon and the saved progress depend on that address.
+
+## How the files are laid out
+
+- `Index.html.html`: the page. It holds the screens, buttons and shared drawings (the guide characters are `<symbol>`s here), then loads the code files in order.
+- `css/style.css`: all the colours, sizes and layout.
+- `js/`: code shared by every world (start-up, saves, sounds, mini-games, creatures, the map, the dress-up room, the Dino Den, progress tracking).
+- `worlds/`: one file per world, holding its levels, story pages, scene drawings and level map.
+- Pictures: all `.webp` files sit in the top folder, named `mm_` plus 10 letters and numbers, for example `mm_86c7581e6e.webp`. The `part_*.png` files are creature body parts for the Dino Den.
+- `sw.js`: keeps the game working without internet (see below).
+- `preview/`: a test copy of the game (see below).
+
+All the code files share one set of names, so the order of the `<script>` lines in `Index.html.html` matters. A file can use anything from the files above it.
+
+## The worlds
+
+Livia's worlds (princess style): Egypt (`egypt`), Sissi's Palace Gardens (`sissi`), Spooky Wood (`spooky`), Bobbin's Sewing Box (`bobbin`), The Gold and Silver Kingdoms (`goldsilver`), Starlight Sky (`starsky`), Winterhold (`snow`), Ancient Greece (`greece`), Crystal Caves (`crystal`), Elven Kingdom (`elven`), Mermaid Lagoon (`mermaid`).
+
+Ronan's worlds (creatures and dinosaurs): Dino World (`dino`), Ocean World (`ocean`), Reptile World (`reptile`), Animal World (`animal`), Robo Sky (`robo`), Shadow Mountains (`shadow`), Ice Age Giants (`ice`), Battle Championship (`battle`), Dino League (`league`), Monster Island (`monster`), Myth Island (`myth`), Mutant Dino Lab (`mutant`), Slime City (`slime`), The Stinky Swamp (`stinky`), Bug Hollow (`bugs`).
+
+Each world's code is in `worlds/<name>.js`. `worlds/palace-rooms.js` adds the palace-room levels to several of Livia's worlds.
+
+## Adding a new world
+
+1. Put the world's levels, pages, scene drawings and map in a new file, `worlds/<name>.js`. A recent world such as `worlds/bugs.js` is a good model.
+2. Add `<script src="worlds/<name>.js"></script>` to `Index.html.html`, after the other worlds and before `js/map.js`.
+3. Register the world:
+   - In `js/map.js`: add it to `WORLDS` (levels, map nodes, map art, title, guide) and give it a button on the world picker.
+   - In `js/progress.js`: add it to `LIV_W` or `RON_W` and give it a save name in `WKEY`.
+   - In `js/games.js`: add it to `wkey()`, plus `RON()` and the related checks for Ronan's worlds, and `GN()` for the guide's name.
+   - Add any special practice-game names to `js/corner.js`, and a card colour to `css/style.css`.
+4. Add the file to the `SPLIT` list in `sw.js` and change `V` there (see offline play below).
+
+The save name in `WKEY` must stay the same once children have played the world, or their progress in it will look lost.
+
+## Adding pictures
+
+- Shrink each picture to a small `.webp` before adding it. As a guide: backgrounds 960 × 640, level maps 1100 wide, guide characters 600 tall, props up to 460, creatures up to 560, coins about 120. Trim see-through edges off props and creatures first.
+- Name it `mm_` plus 10 letters and numbers, and put it in the top folder.
+- List it where the game looks it up:
+  - `js/pictures.js` for props, dress-up items and body parts (`PROPIMG`, `DRESSIMG`, `PARTIMG`)
+  - `js/scenes.js` for backgrounds (`BGIMG`)
+  - `js/creatures.js` for creatures (`IMG`)
+  - `Index.html.html` for guide characters (a `<symbol>`)
+- The `r` number next to a picture is its height divided by its width. Keep it matching the real picture, or the picture will look stretched.
+- Add the file name to the `FILES` list in `sw.js` so it's saved for offline play.
+
+## Saved progress
+
+Progress is saved in the iPad's browser (local storage), under names that start with `lw.`: one per player (`lw.livia`, `lw.ronan`, and one per extra player) plus a few settings. The saves don't depend on how the code files are split, but they do depend on the site address and on the save names in `WKEY`. If Safari clears the site's data, progress is lost, so don't ask anyone to clear site data to fix a problem.
+
+## Offline play
+
+`sw.js` saves the game and all its pictures on the iPad so it works without internet.
+
+- When online, the page and the code files always load fresh from the site, and pictures come from the saved copy.
+- Whenever pictures or code files are added, update the `FILES` or `SPLIT` list in `sw.js` and change the `V` version name. That makes iPads download the new set.
+
+## The test copy
+
+`preview/Index.html.html` is a copy of the game for trying changes on the iPad before they go live. It's at `/Map-magic/preview/Index.html.html` on the site.
+
+- It uses the pictures in the top folder and its own code in `preview/`.
+- It doesn't turn on offline saving, so it can't replace the real game's offline copy.
+- It shares saved progress with the real game, so anything played there counts.
+- After trying it, open the real game once while online.
+
+## Making changes live
+
+Changes are made on a branch and put up as a pull request. They go live, by merging into `main`, only after Kat has tried them on the iPad (usually in the test copy) and said yes. The children play whatever is on `main`, so `main` should always be a working game.

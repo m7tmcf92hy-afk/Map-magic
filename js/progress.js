@@ -1,0 +1,147 @@
+// ===== progress tracking, tricky words, cloud backup, progress page, sticker book, tracing =====
+var CLOUD={db:null,ok:false,t:0,err:'',pt:{}};
+function cloudPush(n){if(!CLOUD.db)return;let raw=null;try{raw=localStorage.getItem('lw.'+n)}catch(e){}if(!raw)return;let o;try{o=JSON.parse(raw)}catch(e){return}
+ CLOUD.db.doc('progress/'+n).set({data:raw,t:o.t||Date.now()}).then(()=>{CLOUD.ok=true;CLOUD.t=Date.now();CLOUD.err=''}).catch(e=>{CLOUD.err=(e&&e.code)||'error'})}
+function cloudLater(n){if(!CLOUD||!CLOUD.db)return;clearTimeout(CLOUD.pt[n]);CLOUD.pt[n]=setTimeout(()=>cloudPush(n),2000)}
+(async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db');if(!db)return;CLOUD.db=db;const adopted=[];
+ for(const n of ['livia','ronan']){let snap;try{snap=await db.doc('progress/'+n).get()}catch(e){CLOUD.err=(e&&e.code)||'error';continue}
+  let local=null;try{local=JSON.parse(localStorage.getItem('lw.'+n)||'null')}catch(e){}
+  const rem=snap.exists?snap.data():null;let remO=null;if(rem&&typeof rem.data==='string'){try{remO=JSON.parse(rem.data)}catch(e){}}
+  const lt=local?(local.t||0):-1,rt=remO?(rem.t||remO.t||0):-1;
+  if(remO&&(!local||rt>lt)){try{localStorage.setItem('lw.'+n,rem.data)}catch(e){}adopted.push(n);CLOUD.ok=true;CLOUD.t=Date.now()}
+  else if(local&&(!remO||lt>rt)){if(!(snap.metadata&&snap.metadata.fromCache))cloudPush(n)}
+  else{CLOUD.ok=true;CLOUD.t=Date.now()}}
+ try{setRonAv()}catch(e){}
+ if(adopted.includes(who)&&(!$('worlds').hidden||!$('map').hidden)){const onMap=!$('map').hidden;load(who);if(onMap)openMap();else openWorlds()}
+}catch(e){}})();
+
+const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ST=(sv=save)=>{sv.st=sv.st||{};const s=sv.st;s.snd=s.snd||{};s.mth=s.mth||{};s.nm=s.nm||{};s.days=s.days||{};s.trc=s.trc||{};s.lit=s.lit||{};sv.tw=sv.tw||{};sv.mastered=sv.mastered||[];return s};
+const DAYMS=864e5,BOX=[1,3,7];
+const played=()=>{const s=ST();s.days[today()]=(s.days[today()]||0)+1};
+function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replace(/[^a-z']/g,'');if(!w)return;ST();const tw=save.tw,now=Date.now(),e=tw[w];
+ if(missed)tw[w]={b:0,due:now+DAYMS*.8,miss:((e&&e.miss)||0)+1};
+ else if(e&&e.due<=now){e.b++;if(e.b>=BOX.length){delete tw[w];if(!save.mastered.includes(w))save.mastered.push(w)}else e.due=now+BOX[e.b]*DAYMS*.95}
+ played();keep()}
+function noteStat(kind,key,ok){if(DEV())return;const s=ST();if(kind==='rd'){s.rd=s.rd||[0,0];s.rd[ok?0:1]++}else{const v=s[kind][key]||[0,0];v[ok?0:1]++;s[kind][key]=v}played();keep()}
+const dueWords=()=>{ST();const now=Date.now();return Object.keys(save.tw).filter(w=>save.tw[w].due<=now).sort((a,b)=>save.tw[a].due-save.tw[b].due)};
+const LIV_W=['egypt','sissi','spooky','bobbin','goldsilver','starsky','snow','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle','league','monster','myth','mutant','slime','stinky','bugs'];
+const WKEY={snow:'sqw',starsky:'ssw',goldsilver:'gsw',bobbin:'bbw',egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml',ice:'il',battle:'xl',league:'lgl',monster:'msl',myth:'myl',mutant:'mzl',slime:'slm',stinky:'swk',bugs:'bgk'};
+const livWords=()=>{const s=new Set();LIV_W.forEach(w=>(WORLDS[w]&&WORLDS[w].levels||[]).forEach(l=>{if(l.phon){(l.phon.words||[]).forEach(x=>s.add(String(x).toLowerCase()));(l.phon.check||[]).flat().forEach(x=>s.add(String(x).toLowerCase()))}}));return [...s].filter(x=>/^[a-z]+$/.test(x))};
+function startReview(){const due=dueWords().slice(0,6);if(!due.length){openCorner();return}lastG='review';
+ const pool=RON()?CVCW:livWords();
+ const sets=due.map(w=>{let near=shuf(pool.filter(x=>x!==w&&Math.abs(x.length-w.length)<=1&&!due.includes(x)));if(near.length<2)near=shuf(pool.filter(x=>x!==w));return [w,...near.slice(0,2)]});
+ const sw=due.filter(w=>/^[a-z]+$/.test(w)).slice(0,3);
+ Object.assign(PRAC,{title:'Tricky words',review:true,phon:{pat:'',words:[],check:sets},pages:RON()||!sw.length?[{game:'pop'}]:[{game:'pop'},{game:'spell'}],spell:()=>sw,
+  starTip:'One more tricky word! Listen carefully.',starDone:'You got it! Brilliant!',spellNext:'All done! Tap Next.',readWin:'You remembered them! Tap Next.'});
+ chime([784,988,1175]);openStory('p')}
+function reviewBtn(){const b=$('toReview');if(!b)return;const n=dueWords().length;b.hidden=!n;b.querySelector('i').textContent=n>9?'9+':n;
+ if(n&&save.revSaid!==today()){save.revSaid=today();keep();later(()=>{$('mtip').textContent=`Some tricky words are back! Tap the sparkly star to practise them.`},1400)}}
+
+// ---------- tracing (Ronan) ----------
+const arcP=(cx,cy,rx,ry,a0,a1)=>{const n=Math.max(6,Math.ceil(Math.abs(a1-a0)/12)),o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return o};
+const TRC={
+ a:[arcP(50,61,18,21,-20,-380),[[68,40],[68,82]]],b:[[[34,8],[34,82]],arcP(50,61,16,21,180,540)],c:[arcP(52,61,18,21,-40,-320)],d:[arcP(50,61,18,21,-20,-380),[[68,8],[68,82]]],
+ e:[[[32,61],[68,61],...arcP(50,61,18,21,0,-310)]],f:[[...arcP(60,22,12,14,-30,-180),[48,82]],[[36,44],[64,44]]],g:[arcP(50,61,18,21,-20,-380),[[68,40],[68,92],...arcP(54,92,14,10,0,170)]],
+ h:[[[34,8],[34,82]],[[34,64],...arcP(50,58,16,16,180,360),[66,82]]],i:[[[50,44],[50,82]],[[50,27],[50,31]]],j:[[[56,44],[56,92],...arcP(44,92,12,10,0,160)],[[56,27],[56,31]]],
+ k:[[[34,8],[34,82]],[[64,42],[36,64],[66,82]]],l:[[[50,8],[50,82]]],m:[[[24,42],[24,82]],[[24,56],...arcP(36,54,12,12,180,360),[48,82]],[[48,56],...arcP(60,54,12,12,180,360),[72,82]]],
+ n:[[[34,42],[34,82]],[[34,60],...arcP(50,58,16,16,180,360),[66,82]]],o:[arcP(50,61,18,21,-90,-450)],p:[[[34,42],[34,104]],arcP(50,61,16,21,180,540)],q:[arcP(50,61,18,21,-20,-380),[[68,40],[68,104]]],
+ r:[[[38,42],[38,82]],[[38,60],...arcP(54,58,16,14,180,300)]],s:[[...arcP(50,50,15,10,-25,-270),...arcP(50,71,16,11,-90,155)]],
+ t:[[[48,14],[48,76],...arcP(58,76,10,6,180,60)],[[34,40],[64,40]]],u:[[[34,42],...arcP(50,64,16,18,180,0),[66,42]],[[66,42],[66,82]]],v:[[[30,42],[50,82],[70,42]]],
+ w:[[[22,42],[36,82],[50,52],[64,82],[78,42]]],x:[[[32,42],[68,82]],[[68,42],[32,82]]],y:[[[32,42],[50,80]],[[68,42],[44,104]]],z:[[[32,42],[68,42],[32,82],[68,82]]],
+ 0:[arcP(50,46,20,36,-90,-450)],1:[[[38,24],[52,10],[52,82]]],2:[[...arcP(50,30,18,18,200,360),[32,82],[70,82]]],3:[[...arcP(48,28,17,17,200,450),...arcP(48,64,20,18,270,520)]],
+ 4:[[[58,10],[28,60],[74,60]],[[58,36],[58,82]]],5:[[[66,10],[36,10],[34,42],...arcP(48,60,20,22,250,510)]],6:[[[64,14],[44,30],[32,56],...arcP(50,62,18,20,180,540)]],
+ 7:[[[30,10],[70,10],[42,82]]],8:[arcP(50,28,15,17,-90,-450),arcP(50,63,19,19,-90,270)],9:[[...arcP(50,30,18,20,-10,-370),[68,30],[64,82]]]};
+const dens=pts=>{const o=[pts[0]];for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/4));for(let k=1;k<=n;k++)o.push([x0+(x1-x0)*k/n,y0+(y1-y0)*k/n])}return o};
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine'];
+function traceGame(pg){
+ const R=2;let r=0;const s0=ST();
+ const pickCh=()=>{const nums='0123456789'.split(''),lets='abcdefghijklmnopqrstuvwxyz'.split('');const pool=Math.random()<.5?nums:lets;const seen=s0.trc;return shuf(pool).sort((a,b)=>(seen[a]||0)-(seen[b]||0))[0]};
+ const round=()=>{
+  const ch=pickCh(),strokes=TRC[ch].map(dens),hit=strokes.map(s=>s.map(()=>false)),prog=strokes.map(()=>-1);let cur=0,ink=[],drawing=false,off=0,oops=0;const isN=/\d/.test(ch);
+  const pth=s=>'M'+s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  pg.innerHTML=`<div class="ad trc"><p class="prompt">${isN?'Trace the number':'Trace the letter'} <b class="tch">${ch}</b></p><svg class="tsvg" viewBox="-5 0 110 112" id="tsvg"><rect x="-5" y="0" width="110" height="112" rx="10" fill="#fffaf0"/><path d="M0 40 H100 M0 82 H100" stroke="#cfe3f5" stroke-width="1" stroke-dasharray="3 3"/><g id="ttrack"></g><path id="tink" fill="none" stroke="#2ec4b6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g id="tstart"></g></svg><div class="adf"><button class="hear ic" id="hearT" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
+  const svg=$('tsvg'),name=isN?NUMW[+ch]:ch;
+  const draw=()=>{$('ttrack').innerHTML=strokes.map((s,i)=>`<path d="${pth(s)}" fill="none" stroke="${i<cur?'#ffcf4a':'#e8dcc6'}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`+(i===cur?`<path d="${pth(s)}" fill="none" stroke="#b9a98c" stroke-width="1.6" stroke-dasharray="3 4"/>`:'')).join('')+strokes.map((s,i)=>i<cur?`<path d="${pth(s)}" fill="none" stroke="#e89a1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:'').join('');
+   if(cur<strokes.length){const s=strokes[cur],[x,y]=s[0],[x2,y2]=s[Math.min(4,s.length-1)],a=Math.atan2(y2-y,x2-x)*180/Math.PI;
+    $('tstart').innerHTML=`<circle cx="${x}" cy="${y}" r="7" fill="#4ac080" stroke="#fff" stroke-width="2" class="tpulse"/><path transform="translate(${x} ${y}) rotate(${a})" d="M10 -4 L17 0 L10 4Z" fill="#2a8a50"/><text x="${x}" y="${y+2.6}" text-anchor="middle" font-size="7" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">${cur+1}</text>`}else $('tstart').innerHTML=''};
+  draw();
+  $('tip').textContent=r===0?`Put your finger on the green dot and follow the path!`:`Start at the green dot!`;
+  $('hearT').onclick=()=>say(name,.8);later(()=>say(name,.8,false,true),500);
+  const pt=e=>{const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [p.x,p.y]};
+  const fail=()=>{drawing=false;hit[cur]=hit[cur].map(()=>false);prog[cur]=-1;off=0;oops++;later(()=>{ink=[];$('tink').setAttribute('d','')},300);chime([330,262],.1);$('tip').textContent=oops>1?'Slowly! Put your finger on the green dot and follow the path.':'Oops! Stay on the path. Start at the green dot.';say(oops>1?'Slowly! Follow the path.':'Oops! Stay on the path.',.85)};
+  const test=p=>{if(cur>=strokes.length)return;const s=strokes[cur],h=hit[cur];let any=false,near=99;for(let i=0;i<s.length;i++){const d=Math.hypot(s[i][0]-p[0],s[i][1]-p[1]);if(d<near)near=d;if(!h[i]&&d<11&&i<=prog[cur]+4&&(prog[cur]>=0||i<=2)){h[i]=true;any=true;if(i>prog[cur])prog[cur]=i}}
+   if(near>17){off++;if(off>8&&off>ink.length*.3){fail();return}}
+   if(any&&h.filter(Boolean).length>=s.length*.82&&h[h.length-1]&&h[0]){cur++;off=0;chime([660+cur*120],.12);ink=[];$('tink').setAttribute('d','');draw();
+    if(cur>=strokes.length){drawing=false;const rc=svg.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,20);chime([784,988,1175,1568]);
+     s0.trc[ch]=(s0.trc[ch]||0)+1;noteStat('trc',ch,true);$('tip').textContent=isN?`Yes! That is ${name}! Clever boy!`:`Yes! That is the letter ${ch}! Clever boy!`;say(isN?`${name}!`:`${ch}!`,.8);r++;
+     if(r<R)later(round,1800);else gWin('Super tracing! Tap Next.')}}};
+  svg.onpointerdown=e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(er){}drawing=true;off=0;const p=pt(e);if(!p)return;ink=[p];test(p)};
+  svg.onpointermove=e=>{if(!drawing)return;const p=pt(e);if(!p)return;ink.push(p);$('tink').setAttribute('d',pth(ink));test(p)};
+  svg.onpointerup=svg.onpointercancel=()=>{drawing=false;if(cur<strokes.length){const h=hit[cur];if(h.filter(Boolean).length<h.length*.82){hit[cur]=h.map(()=>false);prog[cur]=-1;later(()=>{ink=[];$('tink').setAttribute('d','')},350);$('tip').textContent='Nearly! Start at the green dot and follow the path all the way.'}}};
+ };
+ round();
+}
+
+// ---------- sticker book ----------
+function openStickers(){
+ const ron=who==='ronan',ws=CUSTOM()?[...LIV_W,...RON_W]:ron?RON_W:LIV_W,items=save.items||[];let h='',got=0,all=0;
+ const stk=(inner,name,on,rot)=>{all++;if(on)got++;return `<button type="button" class="stk${on?'':' off'}" data-n="${esc(on?name:'')}" style="--r:${rot}deg">${on?inner:`<span class="q">?</span>`}${on?`<small>${esc(name)}</small>`:''}</button>`};
+ ws.forEach(w=>{const W=WORLDS[w];if(!W)return;const lv=save[WKEY[w]]||0;
+  const st=W.levels.map((L,i)=>{const rw=L.reward||'',on=items.includes(rw)||lv>i;let inner='',name=L.title||'';
+   try{if(String(rw).startsWith('dino-')){const c=CHAINS.find(x=>x.id===rw.slice(5));if(c){const sp=c.stages[0];name=SPECIES[sp].n;inner=`<svg viewBox="0 30 300 190">${drawDino(sp)}</svg>`}}
+    else{const it=ITEMS.find(x=>x.id===rw);if(it){name=it.n;inner=`<svg viewBox="${it.vb}">${wa(it.id)}</svg>`}else if(L.rewardArt){inner=L.rewardArt()}}}catch(e){}
+   if(!inner)inner=`<svg viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36Z" fill="#ffcf4a"/></svg>`;
+   return stk(inner,name,on,((i*37+w.length*11)%13)-6)}).join('');
+  h+=`<section><h3>${esc(W.mapTitle||w)}</h3><div class="stks">${st}</div></section>`});
+ if(ron){const own=CHAINS.filter(ownsChain);const grown=own.flatMap(c=>c.stages.slice(1,chainStage(c)+1).filter((s,i,a)=>a.indexOf(s)===i&&s!==c.stages[0]));
+  if(grown.length)h+=`<section><h3>Dinos you have grown</h3><div class="stks">${grown.map((sp,i)=>stk(`<svg viewBox="0 30 300 190">${drawDino(sp)}</svg>`,SPECIES[sp].n,true,(i*29%11)-5)).join('')}</div></section>`}
+ else{const shop=ITEMS.filter(it=>it.price&&items.includes(it.id));if(shop.length)h+=`<section><h3>Treasures you bought</h3><div class="stks">${shop.map((it,i)=>stk(`<svg viewBox="${it.vb}">${wa(it.id)}</svg>`,it.n,true,(i*29%11)-5)).join('')}</div></section>`}
+ const o=document.createElement('div');o.id='stickers';o.className='ovl';
+ o.innerHTML=`<div class="ovc sbook"><div class="ovh"><h2>📖 ${ron?'Ronan':'Livia'}'s sticker book</h2><span class="scount">⭐ ${got} / ${all}</span><button type="button" class="ovx" aria-label="Close">✕</button></div><div class="ovb">${h}</div></div>`;
+ document.body.appendChild(o);chime([784,988,1175]);say(`You have ${got} stickers!`,.95);
+ o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const b=e.target.closest('.stk');if(b){if(b.dataset.n){say(b.dataset.n,.9);b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig')}else{say('Finish more levels to win this sticker!',.95)}}};
+}
+
+// ---------- grown-ups progress page ----------
+function openProgress(){
+ const kid=n=>{let o={};try{o=JSON.parse(localStorage.getItem('lw.'+n)||'{}')}catch(e){}ST(o);return o};
+ const pc=([a,b])=>a+b?Math.round(100*a/(a+b)):null,col=p=>p===null?'#bbb':p>=85?'#2ea86a':p>=65?'#e8a020':'#d8483a';
+ const chip=(label,v)=>{const p=pc(v);return `<span class="pchip" style="--c:${col(p)}"><b>${esc(label)}</b> ${p===null?'–':p+'%'}<em>${v[0]+v[1]} tries</em></span>`};
+ const days=o=>{let x='',n=0;for(let i=13;i>=0;i--){const d=today(new Date(Date.now()-i*DAYMS)),on=(o.st.days[d]||0)>0;if(on)n++;x+=`<i class="pday${on?' on':''}" title="${d}"></i>`}return `<div class="pdays">${x}</div><p class="pnote">Played on ${n} of the last 14 days.</p>`};
+ const sec=(t,b)=>`<div class="psec"><h4>${t}</h4>${b}</div>`;
+ const mins=o=>{const m=o.st.min||{};const td=m[today()]||0;let wk=0;for(let i=0;i<7;i++)wk+=m[today(new Date(Date.now()-i*DAYMS))]||0;return wk?`<p class="pnote">About ${td} minute${td===1?'':'s'} today and ${wk} in the last 7 days. Only time spent tapping counts.</p>`:''};
+ const body=n=>{const o=kid(n),s=o.st,ron=n==='ronan',cus=n!=='livia'&&n!=='ronan',pp=cus?(PL().find(x=>x.id===n)||{}):null,boy=ron||(cus&&pp.kid==='boy'),pnm=cus?(pp.name||'This player'):ron?'Ronan':'Livia',ws=cus?[...LIV_W,...RON_W]:ron?RON_W:LIV_W;let h='';
+  {const R=litReport(o,ron,pnm,boy);h+=`<div class="psec lit"><h4>📖 Reading report</h4>${R.html}<button type="button" class="lcopy" data-copy="${esc(R.text)}">Copy report</button></div>`}
+  h+=sec('Days played',days(o)+mins(o));
+  {const ez=o.ease||{},lv=k=>{const e=ez[k]||0;return `<span class="pchip" style="--c:${e<0?'#2e7ad8':e>0?'#e8a020':'#2ea86a'}"><b>${{math:'Maths',spell:'Spelling',read:'Reading',name:'Names'}[k]}</b> ${EASEW(e)}</span>`};h+=sec('Level right now',`<div class="pchips">${(ron?['math','read','name']:['math','spell','read']).map(lv).join('')}</div><p class="pnote">The app steps down after a game with a few mistakes, and steps up after two perfect games in a row. You can fix maths or spelling in Settings.</p>`)}
+  h+=sec('Worlds',ws.map(w=>{const W=WORLDS[w];if(!W)return '';const t=W.levels.length,d=Math.min(o[WKEY[w]]||0,t);return `<div class="pwb"><span class="pwn">${esc(W.mapTitle)}</span><span class="pwt"><span class="pwf" style="width:${100*d/t}%"></span></span><span class="pwc">${d}/${t}</span></div>`}).join('')+`<p class="pnote">${o.coins||0} coins · ${(o.items||[]).length} prizes</p>`);
+  if(!ron){const HW=hwList('livia'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps; new ones are added as she learns them.</p>')}
+  if(!ron){const snd=Object.entries(s.snd).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101));
+   h+=sec('Phonics sounds',snd.length?`<div class="pchips">${snd.map(([k,v])=>chip(k,v)).join('')}</div><p class="pnote">How often she picked the right word first time in the sound lesson. Trickiest first.</p>`:'<p class="pnote">Nothing yet. Sounds show up here once she has done a sound lesson.</p>')}
+  if(ron||cus){{const R=o.rph||{s:0,w:0},k=Math.min(R.s||0,RPH.length-1);h+=sec('Phonics ladder',`<div class="pladder">${RPH.map((p,i)=>`<span class="${i<k?'k':i===k?'c':''}">${esc(p.pat)}</span>`).join('')}</div><p class="pnote">One sound lesson at the start of each dino and monster level, in the usual school phonics order. Green: learned. Orange: learning now (${esc(RPH[k].pat)}, ${R.w||0} of 2 good lessons done). Grey: still to come.</p>`)}
+   if(ron){const sd=Object.entries(s.snd).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101));if(sd.length)h+=sec('Phonics sounds',`<div class="pchips">${sd.map(([k,v])=>chip(k,v)).join('')}</div><p class="pnote">How often he picked the right word first time in the sound lesson. Trickiest first.</p>`)}
+   const nm=Object.entries(s.nm).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101)).slice(0,10);
+   h+=sec('Creature names',nm.length?`<div class="pchips">${nm.map(([k,v])=>chip(SPECIES[k]?SPECIES[k].n:k,v)).join('')}</div><p class="pnote">Trickiest names first.</p>`:'<p class="pnote">Nothing yet.</p>');
+   if(!cus){const HW=hwList('ronan'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps. New words are added as old ones are learned. Heart words are marked with a little heart in his stories.</p>')}
+   const tr=Object.entries(s.trc).sort();h+=sec('Tracing',tr.length?`<div class="pchips">${tr.map(([k,v])=>`<span class="pchip" style="--c:#3a8ad8"><b>${esc(k)}</b> ${v[0]||0}×</span>`).join('')}</div>`:'<p class="pnote">Nothing yet. Tracing is in the 🎲 games.</p>')}
+  const m=s.mth,ez=['normal','a bit easier','much easier'][(o.ease&&o.ease.math)||0];
+  h+=sec('Sums',(m.add||m.sub||m.bond?`<div class="pchips">${m.add?chip('Adding',m.add):''}${m.sub?chip('Taking away',m.sub):''}${m.bond?chip('Make ten',m.bond):''}</div>`:'<p class="pnote">Nothing yet.</p>')+`<p class="pnote">Right first time. Maths is set to ${esc((o.set&&o.set.math)||'auto')}${(!o.set||o.set.math==='auto')?`, currently ${ez}`:''}.</p>`);
+  if(!ron){const C=o.clk||{},Mo=o.coin||{};
+   h+=sec('Telling the time',(m.clock?`<div class="pchips">${chip('Clocks',m.clock)}</div>`:'')+`<p class="pnote">${m.clock?'Working on':'Starts with'}: ${esc(CLK_LV[C.lv||0])}${m.clock?` (${C.w||0} of 2 good games to move up)`:''}. The steps: o'clock, half past, quarter past and quarter to, then five-minute times.</p>`);
+   h+=sec('Money',(m.coin?`<div class="pchips">${chip('Coins',m.coin)}</div>`:'')+`<p class="pnote">${m.coin?'Working on':'Starts with'}: ${esc(COIN_LV[Mo.lv||0])}${m.coin?` (${Mo.w||0} of 2 good games to move up)`:''}. The steps: naming Australian coins, counting coins, paying the exact price at the shop, then dollars and cents.</p>`);
+   if(s.lit.homo)h+=sec('Sound-alike words',`<div class="pchips">${chip('Homophones',s.lit.homo)}</div><p class="pnote">Words like deer and dear, or there, their and they're.</p>`)}
+  if(s.rd)h+=sec('Reading pictures',`<div class="pchips">${chip('Read and find',s.rd)}</div>`);
+  const now=Date.now(),tw=Object.entries(o.tw).sort((a,b)=>b[1].miss-a[1].miss);
+  h+=sec('Tricky words',(tw.length?`<div class="pchips">${tw.map(([w,e])=>`<span class="pchip" style="--c:${e.due<=now?'#d8483a':'#e8a020'}"><b>${esc(w)}</b> ${'●'.repeat(e.b)}${'○'.repeat(BOX.length-e.b)}<em>${e.due<=now?'due now':'back '+new Date(e.due).toLocaleDateString(undefined,{weekday:'short'})}</em></span>`).join('')}</div>`:'<p class="pnote">No tricky words right now.</p>')
+   +`<p class="pnote">Words ${boy?'he':'she'} got wrong come back after 1, 3 and 7 days in a ✨ bonus round on the map. ${o.mastered.length} word${o.mastered.length===1?'':'s'} learned so far${o.mastered.length?': '+o.mastered.slice(-12).map(esc).join(', '):''}.</p>`);
+  if(boy&&!ron)h=h.replace(/\bshe\b/g,'he').replace(/\bShe\b/g,'He');
+  return h};
+ const cl=CLOUD.db?(CLOUD.err?`⚠️ Backup problem (${esc(CLOUD.err)}). Progress is still saved on this device.`:CLOUD.ok?`☁️ Progress is backed up to your Claude account${CLOUD.t?' (last saved '+new Date(CLOUD.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+')':''}. It will come back on any device where you open the Magic Map.`:'☁️ Connecting to your backup…'):'📱 Progress is saved on this device only. Open the Magic Map from claude.ai to back it up to your account.';
+ const o=document.createElement('div');o.id='prog';o.className='ovl';let tab=who||'livia';const TABS=[...(hasSave('livia')||hasSave('ronan')||!PL().length?[['livia','Livia'],['ronan','Ronan']]:[]),...PL().map(p=>[p.id,p.name])];if(!TABS.some(t=>t[0]===tab))tab=TABS[0][0];
+ const paint=()=>{o.innerHTML=`<div class="ovc"><div class="ovh"><h2>Progress</h2><button type="button" class="ovx" aria-label="Close">✕</button></div><div class="ptabs">${TABS.map(([k,l])=>`<button type="button" data-t="${esc(k)}" class="${tab===k?'on':''}">${esc(l)}</button>`).join('')}</div><div class="ovb"><p class="pcloud">${cl}</p>${body(tab)}</div></div>`};
+ paint();document.body.appendChild(o);
+ o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const cp=e.target.closest('.lcopy');if(cp){const t=cp.dataset.copy;const done=()=>{cp.textContent='Copied ✓'};try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(err){}return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;paint()}};
+}
+$('toReview').onclick=()=>{chime([784,988]);startReview()};
+$('toStick').onclick=openStickers;
