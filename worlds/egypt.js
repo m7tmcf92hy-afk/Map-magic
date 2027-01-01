@@ -1,10 +1,9 @@
 const art={
  palace:(extra='')=>`<rect width="600" height="420" fill="#f6dca8"/><rect y="300" width="600" height="120" fill="#e3a45a"/><rect y="300" width="600" height="10" fill="#c98742"/>
-  ${[70,530].map(x=>`<rect x="${x-24}" y="40" width="48" height="262" fill="#f3e5c4"/><rect x="${x}" y="40" width="24" height="262" fill="#dcc79c"/><rect x="${x-24}" y="90" width="48" height="10" fill="#2ec4b6"/><rect x="${x-24}" y="104" width="48" height="6" fill="#ffcf4a"/><rect x="${x-24}" y="250" width="48" height="10" fill="#1f3a93"/><path d="M${x-40} 40 Q${x} 0 ${x+40} 40Z" fill="#7fc48a"/><path d="M${x} 40 Q${x+20} 14 ${x+40} 40Z" fill="#5aa86a"/>`).join('')}
+  ${[70,530].map(x=>PROP('egypt_pillar',x-66,-4,132)).join('')}
   <path d="M150 0 H450 V40 Q300 70 150 40Z" fill="#1f3a93"/><path d="M150 0 H450 V12 Q300 42 150 12Z" fill="#ffcf4a" opacity=".8"/>${extra}`,
  p1:()=>art.palace(`<ellipse cx="200" cy="372" rx="70" ry="10" fill="#b97a3a" opacity=".5"/><use href="#catS" x="140" y="232" width="120" height="140"/><ellipse cx="400" cy="395" rx="95" ry="12" fill="#b97a3a" opacity=".5"/><use href="#cleoS" x="320" y="100" width="190" height="298"/>`),
- p2:()=>art.palace(`<ellipse cx="300" cy="360" rx="190" ry="40" fill="#c2334a"/><ellipse cx="300" cy="356" rx="170" ry="32" fill="#e0405a"/><ellipse cx="300" cy="356" rx="150" ry="24" fill="none" stroke="#ffcf4a" stroke-width="5" stroke-dasharray="12 8"/>
-  <g transform="translate(300 330)"><ellipse rx="70" ry="30" fill="#1c1830"/><circle cx="-50" cy="-12" r="26" fill="#1c1830"/><path d="M-70 -30 L-72 -54 L-56 -38Z M-34 -30 L-30 -54 L-44 -38Z" fill="#1c1830"/><path d="M-62 -12 Q-56 -8 -50 -12 M-46 -12 Q-40 -8 -34 -12" stroke="#ffd34a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 0 Q100 10 80 30" stroke="#1c1830" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-30 6 Q0 16 30 6" stroke="#ffcf4a" stroke-width="5" fill="none"/></g>
+ p2:()=>art.palace(`${PROP('egypt_max_sleeping',190,196,290)}
   <g font-family="Nunito,sans-serif" font-weight="900" fill="#1f3a93"><text x="230" y="250" font-size="30">z</text><text x="252" y="220" font-size="38">z</text><text x="280" y="184" font-size="48">Z</text></g>`),
  p3:()=>`<rect width="600" height="420" fill="#f2d39a"/><rect y="300" width="600" height="120" fill="#d99a52"/>
   ${PROP('prop_chest_egypt',55,175,170)}
@@ -23,7 +22,7 @@ const art={
   <path d="M480 300 V40" stroke="#5a2e14" stroke-width="10"/><path d="M488 46 Q600 140 488 260Z" fill="#fff6e0"/>
   <use href="#livS" x="120" y="110" width="150" height="282"/>
   <use href="#catS" x="270" y="232" width="120" height="140"/>
-  <g transform="translate(370 330) rotate(-20)"><ellipse rx="34" ry="14" fill="#7ec8e3"/><path d="M30 0 L52 -14 L52 14Z" fill="#5aa9c8"/><circle cx="-20" cy="-3" r="3.5" fill="#1c1830"/></g>
+  ${PROP('egypt_fish',328,308,84,' transform="rotate(-20 370 330)"')}
   <g fill="#e0405a"><path d="M250 110 q-12 -16 0 -24 q12 8 0 24Z"/><path d="M250 110 q12 -16 0 -24" fill="#c2334a"/></g>
   <path d="M236 100 q-14 -14 -2 -26 q8 0 14 10 q6 -10 14 -10 q12 12 -2 26 l-12 12Z" fill="#f06292"/>`,
  p6:()=>`<rect width="600" height="420" fill="#2a1b5e"/><g fill="#fff6d6">${[[60,50],[140,90],[520,60],[460,120],[90,160],[560,190],[300,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g>
@@ -44,7 +43,7 @@ Object.assign(art,{
   <g fill="#ffd34a"><ellipse cx="290" cy="225" rx="5" ry="6"/><ellipse cx="308" cy="225" rx="5" ry="6"/></g>
   <rect width="600" height="420" fill="url(#glw)"/>
   <use href="#livS" x="220" y="200" width="115" height="216"/>
-  <g transform="translate(345 330)"><path d="M-30 6 Q0 22 30 6 L34 0 Q0 4 -26 2Z" fill="#c4783a"/><path d="M32 0 L48 -6 L44 4Z" fill="#a8622c"/><path d="M47 -8 Q42 -22 48 -32 Q55 -20 47 -8Z" fill="#ffcf4a"/><path d="M47 -10 Q45 -17 48 -24 Q51 -17 47 -10Z" fill="#fff3a0"/></g>`,
+  ${PROP('egypt_oil_lamp',318,296,78)}`,
  q3:()=>`<rect width="600" height="420" fill="#c9955a"/><rect y="300" width="600" height="120" fill="#8a5a34"/><rect width="600" height="26" fill="#1f3a93"/><rect y="26" width="600" height="8" fill="#ffcf4a"/>
   <g fill="#7a4f2a" opacity=".5"><path d="M440 90 l18 -24 l18 24Z"/><circle cx="510" cy="80" r="12"/><path d="M540 70 v34 M528 78 h24" stroke="#7a4f2a" stroke-width="6"/></g>
   ${PROP('prop_tombdoor',-30,80,250)}
@@ -60,8 +59,8 @@ Object.assign(art,{
   <use href="#livS" x="470" y="170" width="100" height="188"/>`,
  q5:()=>`<rect width="600" height="420" fill="#c9955a"/><rect y="300" width="600" height="120" fill="#8a5a34"/><rect width="600" height="26" fill="#1f3a93"/><rect y="26" width="600" height="8" fill="#ffcf4a"/>
   <use href="#cleoS" x="40" y="110" width="170" height="266"/>
-  ${PROP('prop_mask',250,168,100)}
-  <rect x="250" y="300" width="100" height="20" fill="#6b4a2e"/>
+  ${PROP('egypt_mask_stand',209,226,170)}
+  ${PROP('prop_mask',250,100,100)}
   <use href="#catS" x="410" y="160" width="110" height="128"/>
   ${PROP('prop_bowl',388,262,154)}`,
  q6:()=>`<defs><linearGradient id="skf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4f9e"/><stop offset=".7" stop-color="#f07f7a"/><stop offset="1" stop-color="#ffc95c"/></linearGradient></defs>
@@ -85,9 +84,7 @@ Object.assign(art,{
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
   <use href="#cleoS" x="240" y="215" width="70" height="110"/><use href="#livS" x="305" y="245" width="44" height="82"/>
   <g transform="translate(400 330) scale(.75)">${SHIP()}</g>
-  <path d="M110 320 Q150 220 200 318" stroke="#cfeeff" stroke-width="4" stroke-dasharray="4 10" fill="none"/>
-  <g transform="translate(152 248) rotate(-20) scale(1.5)"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z" fill="#ffb74d"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/><circle cx="-12" cy="-3" r="2.6" fill="#1c1830"/></g>
-  <g fill="#cfeeff"><path d="M110 320 Q100 290 86 284 Q104 296 110 320Z"/><path d="M110 320 Q120 288 136 282 Q116 298 110 320Z"/><circle cx="92" cy="300" r="5"/><circle cx="132" cy="298" r="5"/></g>${WAVES(370)}`,
+  ${PROP('egypt_jumping_fish',70,196,130)}${WAVES(370)}`,
  r3:()=>`<rect width="600" height="130" fill="#9fdcf5"/><rect y="120" width="600" height="300" fill="#3d86c6"/>
   <g data-swap="fish"><g fill="#ffb74d"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g><g transform="translate(520 380) scale(-1.3 1.3)"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g></g></g>
   <g fill="none" stroke="#7cc0ea" stroke-width="4"><ellipse cx="430" cy="250" rx="40" ry="10"/><ellipse cx="430" cy="250" rx="70" ry="18"/></g>
@@ -109,7 +106,7 @@ Object.assign(art,{
  r6:()=>`${PROP('prop_nilemap',118,6,364)}`
 });
 const CAMEL=`<path d="M-60 -10 Q-58 -50 -10 -50 Q0 -80 24 -54 Q56 -52 60 -14 Q30 4 -60 -10Z" fill="#c98a4a"/><path d="M50 -30 Q80 -50 76 -90 L92 -92 Q96 -60 66 -18Z" fill="#c98a4a"/><ellipse cx="92" cy="-94" rx="17" ry="10" fill="#c98a4a"/><circle cx="96" cy="-97" r="2.5" fill="#1c1830"/><path d="M82 -102 l-4 -8 l8 4Z" fill="#a8703a"/><g fill="#a8703a"><rect x="-48" y="-14" width="10" height="52" rx="4"/><rect x="-30" y="-12" width="10" height="50" rx="4"/><rect x="28" y="-14" width="10" height="52" rx="4"/><rect x="44" y="-16" width="10" height="54" rx="4"/></g><rect x="-30" y="-66" width="52" height="18" rx="7" fill="#e0405a"/><path d="M-30 -48 h52" stroke="#ffcf4a" stroke-width="4" stroke-dasharray="3 4"/>`;
-const SUNDOOR=`${PROP('prop_sundoor',-82,-232,164)}<circle cx="0" cy="-150" r="8" fill="#e0405a" stroke="#fff" stroke-width="2"/>`;
+const SUNDOOR=`${PROP('prop_sundoor',-82,-232,164)}${PROP('egypt_red_gem',-11,-161,22)}`;
 const upper=(id,x,y,w,h,vb)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}"><use href="#${id}"/></svg>`;
 Object.assign(art,{
  t1:()=>`${SKY('sk7')}<circle cx="90" cy="80" r="34" fill="#fff0b0"/><path d="M0 250 Q120 150 240 230 Q360 130 480 220 Q560 170 600 200 V300 H0Z" fill="#b98a5a"/><path d="M0 280 Q300 250 600 285 V420 H0Z" fill="#f4c27a"/>
@@ -135,13 +132,10 @@ Object.assign(art,{
   <use href="#catS" x="440" y="250" width="80" height="94"/>`,
  t6:()=>`<rect width="600" height="420" fill="#c9955a"/><rect y="320" width="600" height="100" fill="#8a5a34"/><circle cx="355" cy="250" r="170" fill="#fff3a0" opacity=".3"/>
   <use href="#cleoS" x="50" y="120" width="165" height="258"/>
-  <g transform="translate(271 134) scale(.7)">${ART.wings()}</g><use href="#livS" x="300" y="160" width="110" height="206"/>
+  ${PROP('egypt_isis_wings',262,168,186)}<use href="#livS" x="300" y="160" width="110" height="206"/>
   <g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"><path d="M250 120 Q230 160 250 200"/><path d="M460 120 Q480 160 460 200"/></g>
   <use href="#catS" x="470" y="280" width="70" height="82"/>${[[280,90],[430,80],[520,180]].map(([x,y])=>star(x,y,2)).join('')}`,
- t7:()=>`<rect width="600" height="420" fill="#1f3a93"/><rect x="20" y="20" width="560" height="380" rx="20" fill="#2a4aa8" stroke="#ffcf4a" stroke-width="6"/>
-  <g transform="translate(300 200) scale(1.25) translate(-120 -190)">${ART.wings()}</g>
-  <path d="M286 170 Q270 300 262 360 H338 Q330 300 314 170Z" fill="#fbf6ea"/><circle cx="300" cy="150" r="24" fill="#d49563"/><path d="M276 146 Q276 120 300 118 Q324 120 324 146 L330 190 Q300 196 270 190Z" fill="#1b1530"/><circle cx="300" cy="150" r="22" fill="#d49563"/><path d="M278 140 Q300 124 322 140 L322 132 Q300 116 278 132Z" fill="#1b1530"/><circle cx="300" cy="96" r="18" fill="#e0405a"/><path d="M284 112 Q300 120 316 112" stroke="#ffcf4a" stroke-width="5" fill="none"/>
-  <g fill="#ffcf4a" opacity=".7"><path d="M70 340 v40 M56 350 h28" stroke="#ffcf4a" stroke-width="6"/><ellipse cx="70" cy="336" rx="10" ry="12" fill="none" stroke="#ffcf4a" stroke-width="5"/><ellipse cx="530" cy="356" rx="20" ry="10"/><circle cx="530" cy="356" r="5" fill="#2a4aa8"/></g>`
+ t7:()=>`<image href="${PROPIMG.egypt_isis_painting.u}" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>`
 });
 const L1P=[
  {game:'phon'},

@@ -11,7 +11,7 @@ const SIMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#cdeebf" s
 const BALL_old=()=>`<rect width="600" height="420" fill="#fff3dc"/>${[30,190,350,510].map(x=>`<rect x="${x}" y="40" width="60" height="230" rx="30" fill="#cfe6f5" stroke="#ffcf4a" stroke-width="6"/><rect x="${x+27}" y="40" width="6" height="230" fill="#ffcf4a" opacity=".6"/>`).join('')}${[120,280,440].map(x=>`<rect x="${x}" y="30" width="20" height="260" fill="#ffe7a8"/>`).join('')}<rect y="290" width="600" height="130" fill="#c98a4a"/><g stroke="#b37638" stroke-width="3">${[0,60,120,180,240,300,360,420,480,540].map(x=>`<path d="M${x} 290 L${x+40} 420"/>`).join('')}</g>`;
 const CHAND_old=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -40 V0" stroke="#ffcf4a" stroke-width="3"/><path d="M-50 10 Q0 40 50 10" stroke="#ffcf4a" stroke-width="5" fill="none"/><path d="M-30 0 Q0 22 30 0" stroke="#ffcf4a" stroke-width="4" fill="none"/><g fill="#fff6c8">${[-50,-25,0,25,50].map(d=>`<circle cx="${d}" cy="${Math.abs(d)==50?10:Math.abs(d)==25?20:24}" r="6"/>`).join('')}</g><circle r="9" fill="#ffcf4a"/></g>`;
 const CHAIR=(x,y)=>PROP('prop_chair',x-13,y+22-62*PROPIMG.prop_chair.r,62);
-const TRAIN=`<path d="M330 300 Q420 320 470 370 Q520 400 590 404 L560 418 Q440 420 330 390Z" fill="#fffaf5" stroke="#eadde2" stroke-width="2"/>`;
+const TRAIN=`<image href="${PROPIMG.sissi_gown_train.u}" x="318" y="262" width="250" height="160" preserveAspectRatio="none"/>`;
 Object.assign(art,{
  w1:()=>`<rect width="600" height="420" fill="#fbe3ec"/><g fill="#f7cfe0">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*80}" y="0" width="34" height="300"/>`).join('')}</g><rect y="300" width="600" height="120" fill="#c98a4a"/>
   
@@ -61,7 +61,7 @@ Object.assign(art,{
   <g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M450 300 l-16 -10 M448 324 h-20"/></g><text x="380" y="240" font-family="Nunito,sans-serif" font-weight="900" font-size="36" fill="#e0405a">Woof!</text>`,
  x4:()=>`<rect width="600" height="420" fill="#cfeaf7"/>${[[60,140],[540,140]].map(([x,y])=>`<rect x="${x-10}" y="${y}" width="20" height="130" fill="#7a4f2a"/><circle cx="${x}" cy="${y}" r="60" fill="#3f8a46"/>`).join('')}<rect y="250" width="600" height="40" fill="#7fbf6a"/><rect y="280" width="600" height="140" fill="#5fa8d9"/>
   <path d="M0 320 h600 M0 370 h600" stroke="#9fd4f0" stroke-width="4" stroke-dasharray="40 30"/>
-  <g transform="translate(300 330)"><path d="M-90 -10 Q0 40 90 -10 Z" fill="#8a4c1f"/><path d="M-90 -10 H90" stroke="#ffcf4a" stroke-width="5"/></g>
+  ${PROP('sissi_boat',195,290,210)}
   <use href="#livS2" x="220" y="180" width="80" height="150"/><use href="#sissiS" x="290" y="140" width="110" height="172"/>
   <use href="#dogS" x="460" y="300" width="80" height="80"/><g transform="translate(130 330) scale(.6)"><g data-swap="horse_black">${HORSE('#2b2230','#14101a','#1e1824')}</g></g>
   <path d="M0 336 Q300 320 600 338 V420 H0Z" fill="#5fa8d9" opacity=".7"/>`,
@@ -89,22 +89,22 @@ Object.assign(art,{
   <use href="#dogS" x="470" y="220" width="56" height="56"/><g font-family="Nunito,sans-serif" font-weight="900" fill="#3b1f4a"><text x="350" y="186" font-size="22">z</text><text x="366" y="168" font-size="28">z</text></g>`,
  y2:()=>`${SKY('sky2')}<g transform="translate(300 200) scale(.9)">${CASTLE}</g><rect y="230" width="600" height="190" fill="#8fc87a"/>
   <g transform="translate(520 240)"><rect x="-40" y="-30" width="80" height="60" fill="#c0392b"/><path d="M-48 -30 L0 -64 L48 -30Z" fill="#8a2a20"/><rect x="-14" y="0" width="28" height="30" fill="#7a2018"/></g>
-  <ellipse cx="110" cy="300" rx="80" ry="22" fill="#5fa8d9"/>${[[60,380],[180,390],[420,390]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#f48fb1"/><circle cx="${x+14}" cy="${y+4}" r="7" fill="#e0405a"/><circle cx="${x+28}" cy="${y}" r="7" fill="#fff6f0"/>`).join('')}
+  ${PROP('sissi_pond',25,262,170)}${[[60,380],[180,390],[420,390]].map(([x,y])=>PROP('sissi_flowers',x-8,y-44,56)).join('')}
   <g transform="rotate(-8 300 290)"><use href="#livS2" x="250" y="200" width="100" height="188"/></g><use href="#dogS" x="370" y="300" width="80" height="80"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M240 280 h-40 M236 310 h-30"/></g>`,
- y3:()=>`${NIGHT('ng3')}${SKYSTARS(30)}<circle cx="500" cy="70" r="30" fill="#fff6d6"/><rect y="280" width="600" height="140" fill="#2f5a3a"/><g transform="translate(110 260) scale(.7)">${CASTLE}</g>
-  <circle cx="330" cy="250" r="110" fill="#ffd76a" opacity=".25"/><use href="#sissiS" x="260" y="110" width="160" height="251"/><g transform="translate(410 250)"><path d="M-12 0 H12 L8 22 H-8Z" fill="#ffcf4a"/><circle cy="-6" r="10" fill="#fff3a0"/></g>
+ y3:()=>`${NIGHT('ng3')}${SKYSTARS(30)}<circle cx="500" cy="70" r="30" fill="#fff6d6"/><rect y="280" width="600" height="140" fill="#2f5a3a"/><defs><filter id="sgNightF"><feColorMatrix type="matrix" values=".55 0 0 0 0 0 .58 0 0 0 0 0 .75 0 .02 0 0 0 1 0"/></filter></defs>${PROP('sissi_summer_castle',-10,93,240,' filter="url(#sgNightF)"')}
+  <circle cx="330" cy="250" r="110" fill="#ffd76a" opacity=".25"/><use href="#sissiS" x="260" y="110" width="160" height="251"/>${PROP('sissi_lamp',398,214,28)}
   <use href="#livS2" x="430" y="200" width="100" height="188"/><text x="420" y="180" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="#fff3a0">Fluff!</text>`,
  y4:()=>`<rect width="600" height="420" fill="#8a2a20"/><g stroke="#6e2018" stroke-width="4">${[60,130,200,270,340,410,480,550].map(x=>`<path d="M${x} 0 V300"/>`).join('')}</g><rect y="300" width="600" height="120" fill="#c9a050"/><circle cx="300" cy="260" r="200" fill="#ffd76a" opacity=".22"/>
   <path d="M170 360 Q220 270 300 280 Q380 270 430 360Z" fill="#e8c060"/><g stroke="#c9a050" stroke-width="3">${[200,240,280,320,360,400].map(x=>`<path d="M${x} 360 l10 -40"/>`).join('')}</g>
   <use href="#dogS" x="230" y="270" width="80" height="80"/><g transform="translate(350 316) scale(1.3)"><g data-swap="lamb">${LAMB}</g></g><g font-family="Nunito,sans-serif" font-weight="900" fill="#fff3a0"><text x="400" y="270" font-size="22">z</text><text x="414" y="252" font-size="28">z</text></g>
   <use href="#livS2" x="60" y="180" width="110" height="206"/><use href="#sissiS" x="460" y="130" width="140" height="219"/>`,
  y5:()=>`${NIGHT('ng5')}${SKYSTARS(60)}<path transform="translate(470 80) scale(3)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff3a0"/><circle cx="470" cy="80" r="40" fill="#fff3a0" opacity=".2"/>
-  <rect y="300" width="600" height="120" fill="#1f3a2a"/><g transform="translate(120 300) scale(.6)" opacity=".85">${CASTLE}</g>
+  <rect y="300" width="600" height="120" fill="#1f3a2a"/><defs><filter id="sgNightF"><feColorMatrix type="matrix" values=".55 0 0 0 0 0 .58 0 0 0 0 0 .75 0 .02 0 0 0 1 0"/></filter></defs>${PROP('sissi_summer_castle',15,153,210,' filter="url(#sgNightF)" opacity=".9"')}
   <use href="#sissiS" x="250" y="110" width="170" height="266"/><path d="M380 170 Q420 130 450 100" stroke="#fde0d0" stroke-width="11" stroke-linecap="round" fill="none"/>
   <use href="#livS2" x="170" y="190" width="100" height="188"/><use href="#dogS" x="440" y="320" width="70" height="70"/>`,
  y6:()=>`${SKY('sky6')}<g transform="translate(300 250)">${CASTLE}</g><rect y="280" width="600" height="140" fill="#8fc87a"/>
-  <g transform="translate(300 60)"><rect x="-1" y="0" width="3" height="60" fill="#6b4a2e"/><rect x="2" y="2" width="48" height="10" fill="#c0392b"/><rect x="2" y="12" width="48" height="10" fill="#fff"/><rect x="2" y="22" width="48" height="10" fill="#3f8a46"/></g>
-  ${[[60,340],[160,360],[400,350],[500,340]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#f48fb1"/><circle cx="${x+18}" cy="${y+4}" r="9" fill="#e0405a"/><circle cx="${x+36}" cy="${y}" r="9" fill="#fff6f0"/>`).join('')}`
+  ${PROP('sissi_flag_hungary',294,50,54)}
+  ${[[60,340],[160,360],[400,350],[500,340]].map(([x,y])=>PROP('sissi_flowers',x-10,y-56,70)).join('')}`
 });
 pics.star=`<rect width="200" height="150" fill="#1b1240"/><path transform="translate(100 75) scale(5)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff3a0"/>${SKYSTARS(14).replace(/cx="(\d+)"/g,(m,x)=>`cx="${x/3}"`).replace(/cy="(\d+)"/g,(m,y)=>`cy="${y/2}"`)}`;
 pics.farm=`<image href="mm_0b7258cb3c.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
