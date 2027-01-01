@@ -57,6 +57,8 @@ The save name in `WKEY` must stay the same once children have played the world, 
 
 Progress is saved in the iPad's browser (local storage), under names that start with `lw.`: one per player (`lw.livia`, `lw.ronan`, and one per extra player) plus a few settings. The saves don't depend on how the code files are split, but they do depend on the site address and on the save names in `WKEY`. If Safari clears the site's data, progress is lost, so don't ask anyone to clear site data to fix a problem.
 
+On Jan 1, 2027 Livia and Ronan were given a one-time gift of 200 coins each (in `load()` in `js/core.js`). The save field `gift2027` marks that a save has had it, so it never runs twice. Use a new field name for any later gift.
+
 ## Offline play
 
 `sw.js` saves the game and all its pictures on the iPad so it works without internet.

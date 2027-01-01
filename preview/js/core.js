@@ -15,6 +15,8 @@ const picsKey=p=>(p.t||0)+'|'+p.k+'|'+(p.items||[]).length;
 function load(name){
  who=name;save={coins:0,gift:false,read:false};
  try{Object.assign(save,JSON.parse(localStorage.getItem('lw.'+name)||(name==='livia'&&localStorage.getItem('livia.egypt'))||'{}'))}catch(e){}if(name==='livia')livPic();
+ // one-time gift (Jan 1, 2027): 200 coins for Livia and Ronan after their coins went missing. The flag keeps it to once per save.
+ if((name==='livia'||name==='ronan')&&!save.gift2027){save.coins=(save.coins||0)+200;save.gift2027=1;save.t=Date.now();try{localStorage.setItem('lw.'+name,JSON.stringify(save))}catch(e){}}
  $('cnt').textContent=save.coins;
  {const it=save.items=save.items||[];if(!save.sealMig){if((save.ol||0)>=5){save.ol=(save.ol||0)+1;if(!it.includes('dino-eseal'))it.push('dino-eseal')}save.sealMig=1}if(it.includes('bt-belt')&&!it.includes('dino-refrex'))it.push('dino-refrex');if(it.includes('lg-cup')&&!it.includes('dino-champ'))it.push('dino-champ');if((save.xl||0)>=12&&!it.includes('dino-refrex'))it.push('dino-refrex');if((save.lgl||0)>=8&&!it.includes('dino-champ'))it.push('dino-champ')}
  const nm=name,old=Array.isArray(save.pics)?save.pics:[];picsGet(nm,arr=>{if(who!==nm)return;const seen=new Set(arr.map(picsKey));const all=arr.concat(old.filter(p=>!seen.has(picsKey(p))));save.pics=all;if(old.length)picsPut(nm,all,ok=>{if(ok)keep()})});
