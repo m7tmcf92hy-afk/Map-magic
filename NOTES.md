@@ -59,6 +59,16 @@ Progress is saved in the iPad's browser (local storage), under names that start 
 
 On Jan 1, 2027 Livia and Ronan were given a one-time gift of 200 coins each (in `load()` in `js/core.js`). The save field `gift2027` marks that a save has had it, so it never runs twice. Use a new field name for any later gift.
 
+## Backups (Keep saves safe)
+
+Grown-ups, then "Keep saves safe (backup)", opens `js/backup.js`. It can:
+
+- back up every player's progress, settings and pictures to a file (the iPad share menu, then Save to Files) or to a save code (text that starts with `MAGICMAP1:`)
+- restore from a file or a code, after showing what's in it and asking first. What was on the device is kept as a safety copy before anything is replaced, and restored saves get a fresh time stamp `t` so no older copy wins over them
+- keep automatic safety copies in IndexedDB (`auto.<date>`, the last 5 days, plus the last 3 `auto.before-…` copies made before a restore). These don't survive Safari clearing the site's data, so a file backup is still the real protection
+
+A backup holds the local storage keys that start with `lw.` (except `lw.dev`, `lw.offline` and `lw.bk.*`) and the IndexedDB `pics.<player>` entries. If a new kind of saved data is added somewhere else, add it to `bkMake` and `bkWrite` too. The Home Screen icon and Safari keep separate saves, so back up from whichever one the children play in.
+
 ## Offline play
 
 `sw.js` saves the game and all its pictures on the iPad so it works without internet.
