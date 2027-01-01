@@ -53,6 +53,10 @@ The save name in `WKEY` must stay the same once children have played the world, 
 - The `r` number next to a picture is its height divided by its width. Keep it matching the real picture, or the picture will look stretched.
 - Add the file name to the `FILES` list in `sw.js` so it's saved for offline play.
 
+## Capes in dress-up
+
+The Royal cape and the Starry night cape are drawn in two pieces so Livia looks like she's wearing them: the whole cape behind her, and its front (collar, clasp and front edges) in front of her. The front pieces are listed in `CAPEFRONT` in `js/dressup.js`; each is the cape picture with the back cut away, at the same size, so both pieces move, resize, turn and flip together. The layer button for a cape goes Wear it (two pieces), All behind, All in front.
+
 ## Saved progress
 
 Progress is saved in the iPad's browser (local storage), under names that start with `lw.`: one per player (`lw.livia`, `lw.ronan`, and one per extra player) plus a few settings. The saves don't depend on how the code files are split, but they do depend on the site address and on the save names in `WKEY`. If Safari clears the site's data, progress is lost, so don't ask anyone to clear site data to fix a problem.
