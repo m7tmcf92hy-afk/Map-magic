@@ -18,12 +18,12 @@ function startPractice(g){
  chime([784,988,1175]);openStory('p');
 }
 function pracEnd(pg){
+ if(RON()&&!PRAC.paid){PRAC.paid=true;PRAC.end=PRAC.got||0;addCoins(RON_PRAC_BONUS,600)}
  pg.innerHTML=`<div class="end" style="grid-column:1/-1"><svg class="star" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#7a3f1d"/><circle cx="60" cy="50" r="4" fill="#7a3f1d"/><path d="M40 62 Q50 70 60 62" stroke="#7a3f1d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
-  <h3>${pages.length===3?'Three rounds':'All'} done!</h3><p>${RON()?`You earned ${PRAC.got||0} coins, plus ${RON_PRAC_BONUS} bonus coins for finishing!`:`You earned ${pages.length*PRAC.coin} more coins!`}</p>
+  <h3>${pages.length===3?'Three rounds':'All'} done!</h3><p>${RON()?`You earned ${PRAC.end||0} coins, plus ${RON_PRAC_BONUS} bonus coins for finishing!`:`You earned ${pages.length*PRAC.coin} more coins!`}</p>
   <div class="pbtns"><button class="big ic" id="pAgain" type="button" aria-label="Play again">🔁</button><button class="big ic" id="pBack" type="button" aria-label="More games">🎲</button></div></div>`;
  $('next').hidden=true;$('prev').disabled=true;$('tip').textContent=`You are working so hard, my clever ${KID()}!`;
  coinRain(16);chime([784,988,1175,1568,1976]);dots();
- if(RON()&&!PRAC.paid){PRAC.paid=true;addCoins(RON_PRAC_BONUS,600)}
  $('pAgain').onclick=()=>startPractice(lastG);$('pBack').onclick=openCorner;if(lastG==='review'&&!dueWords().length)$('pAgain').hidden=true;
 }
 function openCorner(){PID++;
