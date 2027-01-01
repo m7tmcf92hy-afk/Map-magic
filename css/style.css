@@ -441,7 +441,8 @@ body[data-world=sissi] .text .w.tricky{color:#b0306a;border-bottom-color:#f48fb1
 .rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px));min-height:0}
 .stagec{position:relative;border:6px solid var(--gold);border-radius:28px;overflow:hidden;display:grid;place-items:end center;min-height:0;box-shadow:0 8px 0 #d39a3a}
 .stagec .bg{position:absolute;inset:0;width:100%;height:100%}
-#doll{position:relative;height:96%;width:auto;max-width:100%}
+#doll{position:relative;height:96%;width:auto;max-width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.accb.accz{width:auto;padding:0 10px;font:800 15px Nunito,sans-serif;color:#7a3a6a;white-space:nowrap}
 .ward{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tab{flex:1;min-width:84px;min-height:52px;border:0;border-radius:18px;background:#fff3d6;box-shadow:0 5px 0 #d39a3a;font:900 17px/1 Nunito,sans-serif;color:#7a3f1d}
