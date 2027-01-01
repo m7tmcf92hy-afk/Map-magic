@@ -72,6 +72,7 @@ function coinRain(n){
 function spendCoins(n,ms=30){n=Math.max(0,Math.round(+n||0));const have=Math.max(0,Math.floor(+save.coins||0));if(have<n)return false;save.coins=have-n;keep();
  const s=save,to=save.coins;let shown=have;const tick=()=>{if(save!==s)return;if(shown>to&&shown>save.coins){shown--;$('cnt').textContent=shown;setTimeout(tick,ms)}else $('cnt').textContent=save.coins};tick();return true}
 function addCoins(n,delay=0){
+ if(cur==='p'&&typeof PRAC!=='undefined')PRAC.got=(PRAC.got||0)+n;
  let left=n;const step=()=>{if(left-->0){save.coins++;save.earned=(save.earned||0)+1;$('cnt').textContent=save.coins;const p=$('coins');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');chime([1568,2093],.12);setTimeout(step,170)}else keep()};
  setTimeout(step,delay)
 }
