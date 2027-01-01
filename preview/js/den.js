@@ -180,8 +180,8 @@ function bindDen(){
 }
 function evolve(){
  const c=CHAINS.find(x=>x.id===denSel),from=c.stages[chainStage(c)],cost=evoCost(c);
- if((save.coins||0)<cost){drawDen();return}
- {const before=save.coins;let left=cost;const tick=()=>{if(left-->0){save.coins--;$('cnt').textContent=save.coins;setTimeout(tick,30)}else keep()};tick();later(()=>{$('dtip').textContent=`You spent ${cost} coins! You had ${before}. ${before} take away ${cost} is ${before-cost}.`;},2600)}
+ const before=save.coins||0;if(!cost||!spendCoins(cost,30)){drawDen();return}
+ {$('evoBtn')&&($('evoBtn').disabled=true);later(()=>{$('dtip').textContent=`You spent ${cost} coins! You had ${before}. ${before} take away ${cost} is ${before-cost}.`;},2600)}
  save.dEvo=save.dEvo||{};save.dEvo[c.id]=chainStage(c)+1;save.dShow=save.dShow||{};save.dShow[c.id]=save.dEvo[c.id];keep();
  const to=c.stages[save.dEvo[c.id]];
  $('dtip').textContent=`What? Your ${SPECIES[from].n} is evolving!`;

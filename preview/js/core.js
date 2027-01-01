@@ -17,6 +17,8 @@ function load(name){
  try{Object.assign(save,JSON.parse(localStorage.getItem('lw.'+name)||(name==='livia'&&localStorage.getItem('livia.egypt'))||'{}'))}catch(e){}if(name==='livia')livPic();
  // one-time gift (Jan 1, 2027): 200 coins for Livia and Ronan after their coins went missing. The flag keeps it to once per save.
  if((name==='livia'||name==='ronan')&&!save.gift2027){save.coins=(save.coins||0)+200;save.gift2027=1;save.t=Date.now();try{localStorage.setItem('lw.'+name,JSON.stringify(save))}catch(e){}}
+ // Jan 1, 2027: tapping Evolve again while coins were still counting down could spend coins twice and leave a minus balance. A minus balance becomes 0 (what was bought is kept).
+ if(!(save.coins>=0)){save.coins=0;save.coinFix2027=1;save.t=Date.now();try{localStorage.setItem('lw.'+name,JSON.stringify(save))}catch(e){}}
  $('cnt').textContent=save.coins;
  {const it=save.items=save.items||[];if(!save.sealMig){if((save.ol||0)>=5){save.ol=(save.ol||0)+1;if(!it.includes('dino-eseal'))it.push('dino-eseal')}save.sealMig=1}if(it.includes('bt-belt')&&!it.includes('dino-refrex'))it.push('dino-refrex');if(it.includes('lg-cup')&&!it.includes('dino-champ'))it.push('dino-champ');if((save.xl||0)>=12&&!it.includes('dino-refrex'))it.push('dino-refrex');if((save.lgl||0)>=8&&!it.includes('dino-champ'))it.push('dino-champ')}
  const nm=name,old=Array.isArray(save.pics)?save.pics:[];picsGet(nm,arr=>{if(who!==nm)return;const seen=new Set(arr.map(picsKey));const all=arr.concat(old.filter(p=>!seen.has(picsKey(p))));save.pics=all;if(old.length)picsPut(nm,all,ok=>{if(ok)keep()})});
@@ -32,7 +34,7 @@ function livSym(){let base='livS2';try{const d=save&&save.wear&&save.wear.dress;
  return id}catch(e){}return base}
 function livPic(){}
 
-const keep=()=>{save.t=Date.now();try{localStorage.setItem('lw.'+who,JSON.stringify(save,(k,v)=>k==='pics'?undefined:v))}catch(e){}cloudLater(who);livPic()};
+const keep=()=>{if(!(save.coins>=0))save.coins=Math.max(0,Math.floor(+save.coins||0));save.t=Date.now();try{localStorage.setItem('lw.'+who,JSON.stringify(save,(k,v)=>k==='pics'?undefined:v))}catch(e){}cloudLater(who);livPic()};
 const DEV=()=>{try{return localStorage.getItem('lw.dev')==='1'}catch(e){return false}};
 const SET=()=>{save.set=Object.assign({math:'auto',spell:'auto',tapAll:false,readAloud:true},save.set||{});save.ease=Object.assign({math:0,spell:0,read:0,name:0},save.ease||{});return save.set};
 function E(k){const v=SET()[k];return v==='gentle'||v==='help'?2:v==='std'?0:v==='hard'?-1:(save.ease[k]||0)}
@@ -59,6 +61,9 @@ function coinRain(n){
  for(let i=0;i<n;i++){const c=document.createElement('span');c.className='drop coin';c.textContent='★';
   c.style.left=Math.random()*95+'vw';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2400)}
 }
+// spend coins: takes them off the save straight away (so a second tap can't spend the same coins again), then counts the number down on screen. Returns false if there aren't enough.
+function spendCoins(n,ms=30){n=Math.max(0,Math.round(+n||0));const have=Math.max(0,Math.floor(+save.coins||0));if(have<n)return false;save.coins=have-n;keep();
+ const s=save,to=save.coins;let shown=have;const tick=()=>{if(save!==s)return;if(shown>to&&shown>save.coins){shown--;$('cnt').textContent=shown;setTimeout(tick,ms)}else $('cnt').textContent=save.coins};tick();return true}
 function addCoins(n,delay=0){
  let left=n;const step=()=>{if(left-->0){save.coins++;save.earned=(save.earned||0)+1;$('cnt').textContent=save.coins;const p=$('coins');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');chime([1568,2093],.12);setTimeout(step,170)}else keep()};
  setTimeout(step,delay)
