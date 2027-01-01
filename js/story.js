@@ -150,18 +150,50 @@ pics.night=`<rect width="200" height="150" fill="#1b1240"/><circle cx="140" cy="
 pics.gold=`<rect width="200" height="150" fill="#7a4f2a"/><circle cx="100" cy="90" r="80" fill="#ffd76a" opacity=".35"/><ellipse cx="100" cy="118" rx="70" ry="22" fill="#ffcf4a"/><g fill="#e8a52a"><ellipse cx="70" cy="110" rx="12" ry="5"/><ellipse cx="110" cy="104" rx="12" ry="5"/><ellipse cx="130" cy="116" rx="12" ry="5"/><ellipse cx="90" cy="122" rx="12" ry="5"/></g><path d="M100 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" fill="#fff3a0"/>`;
 pics.camel=`<rect width="200" height="150" fill="#9fdcf5"/><rect y="118" width="200" height="32" fill="#f4c27a"/><g transform="translate(90 112) scale(.75)"><g data-swap="camel">${CAMEL}</g></g>`;
 pics.cleopatra=`<rect width="200" height="150" fill="#f6dca8"/><svg x="30" y="4" width="140" height="146" viewBox="60 24 180 188"><use href="#cleoS"/></svg>`;
+// Livia's challenge words (Jan 2027): two longer words added to each spelling game in her worlds,
+// one from a sound she already knows well (or a word with blends), one with her next new sound (NSW order, SND_NEXT).
+// Each entry is the word followed by its picture (emoji). Keys are the spellings used in st.snd.
+const SPX={
+ blend:['frog🐸','crab🦀','drum🥁','flag🚩','plant🪴','shell🐚','chick🐥','brush🪥','skunk🦨','clock🕰️','truck🚚','tent⛺','gift🎁','rocket🚀','rabbit🐇','dragon🐉'],
+ igh:['light💡','flight✈️','fright😱'],ie:['pie🥧','tie👔'],i_e:['kite🪁','bike🚲','slide🛝'],
+ ay:['crayon🖍️','spray💦'],ai:['train🚂','snail🐌','paint🎨'],a_e:['snake🐍','cake🎂','grapes🍇','plate🍽️','skate⛸️'],
+ ee:['sheep🐑','tree🌳','teeth🦷','green🟩','sweet🍬'],ea:['peach🍑','leaf🍃','seal🦭'],
+ oa:['boat⛵','goat🐐','coat🧥','toast🍞','soap🧼'],o_e:['bone🦴','globe🌍','stone🪨'],
+ oo:['spoon🥄','tooth🦷','broom🧹','moon🌙'],ew:['stew🍲','screw🔩'],
+ ar:['shark🦈','scarf🧣','star⭐','cart🛒','farm🚜'],
+ or:['fork🍴','corn🌽','storm⛈️','torch🔦'],aw:['prawn🦐','straw🥤'],
+ er:['ladder🪜','letter✉️'],ir:['bird🐦','shirt👕','first🥇','girl👧'],ur:['turtle🐢','purse👛','church⛪'],
+ ow:['cow🐄','crown👑','clown🤡','owl🦉'],ou:['house🏠','mouse🐭','cloud☁️','mouth👄'],
+ oy:['boy👦','toy🧸'],oi:['coin🪙','point👉'],air:['chair🪑','fairy🧚'],ear:['ear👂','beard🧔']
+};
+function spxPick(skip){
+ const snd=ST().snd||{},n=v=>v?v[0]+v[1]:0,known=k=>n(snd[k])>=3&&snd[k][0]/n(snd[k])>=.7;
+ const recent=save.spx=Array.isArray(save.spx)?save.spx:[],used=new Set(skip);
+ const pick=keys=>{const all=[];keys.forEach(k=>(SPX[k]||[]).forEach(e=>{const m=e.match(/^([a-z]+)(.+)$/);if(m&&!used.has(m[1]))all.push({w:m[1],pic:m[2],k})}));
+  const fresh=all.filter(x=>!recent.includes(x.w)),pool=fresh.length?fresh:all;if(!pool.length)return null;const x=pool[Math.floor(Math.random()*pool.length)];used.add(x.w);return x};
+ const kk=SND_NEXT.flatMap(g=>g[1]).filter(k=>SPX[k]&&known(k));
+ const a=pick(kk.length&&Math.random()<.6?kk:['blend'])||pick(['blend']);
+ const ng=SND_NEXT.find(g=>!g[1].some(x=>n(snd[x])));
+ let b=ng?(pick([ng[1][0]])||pick(ng[1])):null;if(b)b.stretch=true;else b=pick(SND_NEXT.flatMap(g=>g[1]))||pick(['blend']);
+ const out=[a,b].filter(Boolean);out.forEach(x=>{recent.push(x.w)});save.spx=recent.slice(-14);keep();return out;
+}
+// Tricky extra tiles for Livia: letters that are easy to mix up with the word's own letters (vowel swaps, b/d, m/n, c/k/s, a silent e).
+const SPCONF={a:'eu',e:'ia',i:'ey',o:'ua',u:'oa',b:'dp',d:'bt',p:'bq',m:'n',n:'m',c:'ks',k:'c',s:'cz',z:'s',g:'j',j:'g',w:'r',y:'i',f:'v',v:'f',t:'d',l:'r',r:'w',h:'n',x:'k',q:'k'};
+function spTrick(W,cnt){const w=W.toLowerCase();let c=[];[...w].forEach(ch=>c.push(...(SPCONF[ch]||'')));if(!w.endsWith('e'))c.push('e');c=[...new Set(c)].sort(()=>Math.random()-.5);
+ const rest='abdfhklmnoru'.split('').filter(x=>!w.includes(x)&&!c.includes(x)).sort(()=>Math.random()-.5);return [...c,...rest].slice(0,cnt)}
 function spellGame(pg){
  const LL=LVL(),list=(typeof LL.spell==='function'?LL.spell():LL.spell).map((w,i,a)=>({w,star:i===a.length-1}));
- let k=0,tf=0;const ES=E('spell');
+ let k=0,tf=0;const ES=E('spell'),LIV=!RON()&&!LL.review&&ES<=0;
+ if(LIV){try{list.splice(list.length-1,0,...spxPick(list.map(o=>String(o.w).toLowerCase())).slice(cur==='p'?-1:0).map(o=>({w:o.w,pic:o.pic,cw:true,stretch:!!o.stretch,k:o.k})))}catch(e){}}
  const one=()=>{
-  const W=list[k].w,L=[...W];
-  const pool='abdfhklmnoru'.split('').filter(c=>!W.toLowerCase().includes(c)).sort(()=>Math.random()-.5).slice(0,ES>=2?0:ES>=1?1:ES<=-2?4:ES<0?3:2);
+  const W=list[k].w,L=[...W],it=list[k];
+  const pool=LIV?spTrick(W,Math.max(2,Math.min(ES<=-2?5:ES<0?4:3,10-L.length))):'abdfhklmnoru'.split('').filter(c=>!W.toLowerCase().includes(c)).sort(()=>Math.random()-.5).slice(0,ES>=2?0:ES>=1?1:ES<=-2?4:ES<0?3:2);
   const tiles=[...L,...pool].sort(()=>Math.random()-.5);
   let tries=0;
-  pg.innerHTML=`<div class="sp"><div class="spl"><div class="pic"><svg viewBox="0 0 200 150">${(pics[W.toLowerCase()]||'')}</svg></div><button class="hear ic" id="sayw" type="button" aria-label="Hear the word">🔊</button><p class="prompt">${list[k].star?'<span class="starw">Star word!</span>':`Word ${k+1} of ${list.length}`}</p></div>
+  pg.innerHTML=`<div class="sp"><div class="spl"><div class="pic"><svg viewBox="0 0 200 150">${it.pic?`<text x="100" y="80" font-size="92" text-anchor="middle" dominant-baseline="central">${it.pic}</text>`:(pics[W.toLowerCase()]||'')}</svg></div><button class="hear ic" id="sayw" type="button" aria-label="Hear the word">🔊</button><p class="prompt">${list[k].star?'<span class="starw">Star word!</span>':it.cw?'<span class="starw">Challenge word!</span>':`Word ${k+1} of ${list.length}`}</p></div>
    <div><div class="slots">${L.map((_,i)=>`<button class="sl" type="button" data-i="${i}" aria-label="Letter ${i+1}"></button>`).join('')}</div>
    <div class="tiles">${tiles.map((c,i)=>`<button class="stone tile" type="button" data-t="${i}">${esc(c)}</button>`).join('')}</div></div></div>`;
-  $('tip').textContent=list[k].star?LL.starTip:k===0?"Listen to the word, then tap the letters to spell it.":"Lovely! Here's the next word.";
+  $('tip').textContent=list[k].star?LL.starTip:it.stretch?`Stretch word! It has a new sound: ${it.k.replace('_',' … ')}. Have a go!`:it.cw?'A challenge word! Listen carefully.':k===0?"Listen to the word, then tap the letters to spell it.":"Lovely! Here's the next word.";
   const slots=[...pg.querySelectorAll('.sl')],tl=[...pg.querySelectorAll('.tile')],fill=Array(L.length).fill(null);
   const hear=()=>say(W,.75,true),hearQ=()=>say(W,.75,true,true);$('sayw').onclick=hear;later(hearQ,700);
   if(ES>=2)later(()=>{const t=tl.find(x=>x.textContent===L[0]);if(t&&fill[0]===null)t.click()},300);
@@ -181,17 +213,17 @@ function spellGame(pg){
    if(all){
     const r=pg.querySelector('.slots').getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,18);chime([784,988,1175,1568]);
     later(()=>say(W,.8),300);noteWord(W,tries>0);noteStat('lit','spell',tries===0);
-    $('tip').textContent=list[k].star?LL.starDone:`Yes! ${W}. Well done!`;
+    $('tip').textContent=list[k].star?LL.starDone:it.cw?`Wow, you spelled ${W}! That was a tricky one!`:`Yes! ${W}. Well done!`;
     k++;
     if(k<list.length)later(one,1700);
-    else later(()=>{adapt('spell',tf);coinRain(14);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;$('tip').textContent=LL.spellNext},1500);
+    else later(()=>{adapt('spell',tf);coinRain(14);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;$('tip').textContent=LIV&&list.length===5?String(LL.spellNext).replace('all three words','all five words'):LL.spellNext},1500);
     return;
    }
-   tries++;tf++;chime([330,262],.1);
+   tries++;if(!it.stretch)tf++;chime([330,262],.1);
    later(()=>{
     slots.forEach((s,i)=>{if(!s.classList.contains('ok')&&fill[i]!==null){s.classList.add('bad');tl[fill[i]].classList.remove('used');fill[i]=null;later(()=>{s.textContent='';s.classList.remove('f','bad')},400)}});
     $('tip').textContent='Some letters are right! Listen again and fix the rest.';later(hearQ,300);
-    if(tries>=(ES>=1?1:ES<0?3:2)){const i=fill.indexOf(null);const want=L[i];const t=tl.find(x=>!x.classList.contains('used')&&x.textContent===want);if(t)t.classList.add('hint')}
+    if(tries>=(it.stretch||ES>=1?1:ES<0?3:2)){const i=fill.indexOf(null);const want=L[i];const t=tl.find(x=>!x.classList.contains('used')&&x.textContent===want);if(t)t.classList.add('hint')}
    },500);
   }
  };

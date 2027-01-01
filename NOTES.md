@@ -101,11 +101,10 @@ Kat asked for Ronan's phonics to go back to the beginning and focus on sounding 
 
 His place on the new ladder is saved in `save.rph2`. The old `save.rph` (the shorter ladder that started at ck) is no longer used. It was left in place so the test copy and the live game could run different ladders side by side without mixing up his place.
 
-## Livia's spelling challenge (test copy since Jan 1, 2027)
+## Livia's spelling challenge (live since Jan 1, 2027)
 
-Kat said Livia found the spelling games too easy. In `preview/js/story.js`, `spellGame` now does two extra things in Livia's worlds (not in Tricky words review, not on Extra help, and not when the auto level has stepped down to easier):
+Kat said Livia found the spelling games too easy. In `js/story.js`, `spellGame` now does two extra things in Livia's worlds (not in Tricky words review, not on Extra help, and not when the auto level has stepped down to easier):
 
 - The extra letter tiles are easy-to-mix-up letters (`SPCONF`: vowel swaps, b/d, m/n, c/k/s, a silent e) instead of random ones, one more than before (3 at the normal level, 4 a bit harder, 5 much harder, at most 10 tiles in all).
 - Two challenge words go in before the star word (`SPX`, with emoji pictures, picked by `spxPick`): one with a sound she already gets right at least 70% of the time (3+ tries in `st.snd`) or a word with blends, and one "stretch word" with the first sound in `SND_NEXT` she hasn't practised yet. Stretch-word mistakes don't count against her level, and the hint comes after one wrong try. The practice corner adds only the stretch word. Recent challenge words are kept in `save.spx` so they rotate.
 
-To go live: copy the `spellGame` block from `preview/js/story.js` and the Spelling note in `preview/js/map.js` into `js/`, and change `V` in `sw.js`.
