@@ -50,7 +50,7 @@ const DSLEVELS=[
   {t:'The baby viperfish wants to come with Ronan.',a:'dsa5'},
   {fact:true,t:'Did you know? A viperfish\'s teeth are so long they don\'t fit inside its mouth!',a:'dsa4'}],
   countTip:'Count the deep sea coins in the water!',end:'You found a Viperfish, Ronan!',endArt:'dsa5',reward:'dino-dsviperfish',rewardArt:DSMON('viperfish1'),rewardText:'A baby Viperfish<br>joins your Den!'}),
- DSL({title:'The Midnight Zone',count:40,addWin:'Great sums! Tap Next. Who is in the dark?',pages:[
+ DSL({title:'The Midnight Deep',count:40,addWin:'Great sums! Tap Next. Who is in the dark?',pages:[
   {t:'The sub goes down, down, down. It is very dark!',a:'dsb1'},
   {t:'A baby gulper eel opens its mouth. Gulp!',a:'dsb2'},
   {game:'count'},{game:'add'},
@@ -94,5 +94,5 @@ const DSLEVELS=[
   {fact:true,t:'Did you know? A colossal squid has the biggest eyes of any animal, as big as a football!',a:'dse1'}],
   countTip:'Count the deep sea coins in the trench!',end:'You beat the Trench Beast, Ronan!',endArt:'dse5',reward:'dino-dscolossalsquid',rewardArt:DSMON('colossalsquid1'),rewardText:'A baby Colossal Squid<br>joins your Den!'})
 ];
-const DSNODES=[{n:'The Twilight Zone',x:300,y:85},{n:'The Midnight Zone',x:700,y:185},{n:'The Old Shipwreck',x:230,y:330},{n:'The Fire Vents',x:760,y:380},{n:'The Deep Trench',x:490,y:465}];
+const DSNODES=[{n:'The Twilight Zone',x:300,y:85},{n:'The Midnight Deep',x:700,y:185},{n:'The Old Shipwreck',x:230,y:330},{n:'The Fire Vents',x:760,y:380},{n:'The Deep Trench',x:490,y:465}];
 const DSMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#0a1a3a" stroke="#c8a040" stroke-width="10"/><image href="${PROPIMG.deep_mapimg?PROPIMG.deep_mapimg.u:''}" x="20" y="20" width="960" height="580" preserveAspectRatio="xMidYMid slice"/>`;
