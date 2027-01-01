@@ -124,3 +124,7 @@ Kat asked for the games to get harder when a child is cruising and easier when t
 The rule in `adapt()`: a game with no mistakes counts toward a step up, and two of them step up one notch (games with one slip in between neither count nor reset). If the level had eased off, one clean game steps it back. A game with 3 or more mistakes eases off one notch at once; a game with 2 mistakes only does if the next game also has 2. Runs are kept in `save.streak` (`streak[skill]` for clean games, `streak[skill+'H']` for 2-mistake games). Maths and spelling can be fixed in Settings instead.
 
 What each level changes: reading picture game 2 / 3 / 4 pictures; sound lesson 2 words instead of 3 when easier; Sound it out and Sound Hunt 2 / 3 / 4 choices; Build the word 1 / 2 / 3 spare tiles (one fewer for long words). Maths and spelling games already scaled numbers and tiles. New games should read `E()` and report with `adapt()` or `gWin()` the same way.
+
+## Who's-playing screen layout (live Jan 2 2027, offline version mm-split-25)
+
+Kat saw the Magic Map logo and the player pictures overlapping on the iPads. The block marked "who's-playing screen (Jan 2027)" at the end of `css/style.css` stacks the logo, heading, cards and Add button in a flex column (with `::before`/`::after` spacers for centring that still scrolls when too tall) and gives the logo and card pictures set heights, because iPad Safari can mis-size SVGs with `height:auto`. A landscape rule shrinks them so the screen fits on an iPad held sideways.
