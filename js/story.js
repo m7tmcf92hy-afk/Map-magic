@@ -27,7 +27,7 @@ function countGame(pg){
   }
  });
  function win(){
-  adapt('math',tm>=3?2:tm?1:0);$('cq').textContent=`${N} down to ${N-9*ST}. You did it!`;
+  adapt('math',tm>=4?3:tm>=3?2:tm?1:0);$('cq').textContent=`${N} down to ${N-9*ST}. You did it!`;
   chime([784,988,1175,1568,1976]);coinRain(14);
   $('pyr').insertAdjacentHTML('beforeend',`<div class="win"><svg viewBox="0 0 120 90"><rect x="10" y="38" width="100" height="48" rx="6" fill="#a8622c"/><path d="M10 40 Q60 0 110 40Z" fill="#c4783a"/><rect x="10" y="36" width="100" height="8" fill="#ffcf4a"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffcf4a"/><circle cx="30" cy="30" r="7" fill="#ffcf4a"/><circle cx="60" cy="22" r="8" fill="#2ec4b6"/><circle cx="88" cy="30" r="7" fill="#e0405a"/></svg>${LL.winText||'The secret door opens!<br>Treasure!'}</div>`);
   if(!done.has(at)){done.add(at);addCoins(effortCoins(Math.max(0,tm-2)),600)}

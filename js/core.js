@@ -36,10 +36,17 @@ function livPic(){}
 
 const keep=()=>{if(!(save.coins>=0))save.coins=Math.max(0,Math.floor(+save.coins||0));save.t=Date.now();try{localStorage.setItem('lw.'+who,JSON.stringify(save,(k,v)=>k==='pics'?undefined:v))}catch(e){}cloudLater(who);livPic()};
 const DEV=()=>{try{return localStorage.getItem('lw.dev')==='1'}catch(e){return false}};
-const SET=()=>{save.set=Object.assign({math:'auto',spell:'auto',tapAll:false,readAloud:true},save.set||{});save.ease=Object.assign({math:0,spell:0,read:0,name:0},save.ease||{});return save.set};
+const SET=()=>{save.set=Object.assign({math:'auto',spell:'auto',tapAll:false,readAloud:true},save.set||{});save.ease=Object.assign({math:0,spell:0,read:0,name:0,snd:0},save.ease||{});return save.set};
 function E(k){const v=SET()[k];return v==='gentle'||v==='help'?2:v==='std'?0:v==='hard'?-1:(save.ease[k]||0)}
 function adapt(k,miss,up=2){const v=SET()[k];if(v!==undefined&&v!=='auto')return;if(DEV()||(LVL()&&LVL().review))return;let e=save.ease[k]||0;save.streak=save.streak||{};const st=save.streak;
- if(miss>=up){e=Math.min(2,e+1);st[k]=0}else if(miss===0){st[k]=(st[k]||0)+1;if(e>0){e--;st[k]=0}else if(st[k]>=2){e=Math.max(-2,e-1);st[k]=0}}else st[k]=0;
+ // Each child, each skill (Kat, Jan 1 2027): harder when cruising, easier when it keeps going wrong. Never down on one slip.
+ // No mistakes: two such games step up (one-slip games in between don't count and don't reset); after easing off, one such game steps back.
+ // 3 or more mistakes: easier straight away. 2 mistakes: easier after two games like that in a row.
+ const hk=k+'H';
+ if(miss===0){st[hk]=0;st[k]=(st[k]||0)+1;if(e>0){e--;st[k]=0}else if(st[k]>=2){e=Math.max(-2,e-1);st[k]=0}}
+ else if(miss>up){e=Math.min(2,e+1);st[k]=0;st[hk]=0}
+ else if(miss===up){st[k]=0;st[hk]=(st[hk]||0)+1;if(st[hk]>=2){e=Math.min(2,e+1);st[hk]=0}}
+ else st[hk]=0;
  save.ease[k]=e;keep()}
 const EASEW=e=>({'-2':'much harder','-1':'a bit harder','0':'the normal level','1':'a bit easier','2':'much easier'})[String(e||0)];
 

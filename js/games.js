@@ -56,7 +56,7 @@ function rscene(o,rel){
  const sis=world==='sissi',dn=world==='dino'||world==='reptile'||world==='animal'||world==='ice'||(world==='monster'||world==='clash'||world==='myth'||world==='mutant'||world==='slime'||world==='stinky'||world==='bugs'||world==='lava'||world==='ghost'||world==='junk'||world==='fungus'||world==='hyena'||world==='sabretooth')||world==='battle'||world==='league'||world==='battle'||world==='robo'||world==='shadow',oc=world==='ocean'||world==='mermaid'||world==='deepsea',hw=world==='spooky',gk=world==='greece',cv=world==='crystal',ev=world==='elven';return `<rect width="200" height="160" fill="${ev?'#e2f2dc':cv?'#d8d0f4':gk?'#cfe8fa':hw?'#d8c8f0':oc?'#bfe6f7':o==='ship'?'#9fdcf5':sis?'#fbe3ec':dn?'#dff3f9':'#f6dca8'}"/><rect y="138" width="200" height="22" fill="${ev?'#7aa860':cv?'#6a5a8a':gk?'#e8dcc0':hw?'#7a5a8a':oc?'#f3e2b0':o==='ship'?'#3d86c6':sis?'#c98a4a':dn?'#8fc87a':'#e3a45a'}"/>`+(rel==='in'?cat+obj:obj+cat);
 }
 function readGame(pg){
- const LL=LVL(),R=4,objs=Object.keys(RO()),rels=['in','on','by'],PN=PET().n;let r=0;
+ const LL=LVL(),R=4,objs=Object.keys(RO()),rels=['in','on','by'],PN=PET().n,ER=E('read'),NP=ER>=1?2:ER<0?4:3;let r=0,tmR=0;
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  const round=()=>{
   const o=pick(objs),rel=rel0(o);
@@ -66,23 +66,23 @@ function readGame(pg){
   // Some things allow only one such picture (a column, rock or toadstool can only be "on" or "by"),
   // so then add another thing in another place too, rather than looping forever.
   const near=[...rels.filter(x=>x!==rel&&!(o==='ship'&&x==='on')).map(x=>[o,x]),...objs.filter(x=>x!==o).map(x=>[x,rel])].filter(okR);
-  if(near.length<2){
+  if(near.length<NP-1){
    near.forEach(c=>opts.push(c));
    const far=[];objs.filter(x=>x!==o).forEach(x=>(RO()[x].rels||rels).forEach(y=>{if(y!==rel)far.push([x,y])}));
-   while(opts.length<3&&far.length)opts.push(far.splice(Math.floor(Math.random()*far.length),1)[0]);
-  } else while(opts.length<3){const c=Math.random()<.5?[o,pick(rels.filter(x=>!(o==='ship'&&x==='on')))]:[pick(objs.filter(x=>x!==o)),rel];if(okR(c)&&!opts.some(p=>p[0]===c[0]&&p[1]===c[1]))opts.push(c)}
+   while(opts.length<NP&&far.length)opts.push(far.splice(Math.floor(Math.random()*far.length),1)[0]);
+  } else while(opts.length<NP){const c=Math.random()<.5?[o,pick(rels.filter(x=>!(o==='ship'&&x==='on')))]:[pick(objs.filter(x=>x!==o)),rel];if(okR(c)&&!opts.some(p=>p[0]===c[0]&&p[1]===c[1]))opts.push(c)}
   opts.sort(()=>Math.random()-.5);
   pg.innerHTML=`<div class="ad"><p class="text" style="text-align:center">${PN} is ${rel} the ${o}.</p>
-   <div class="rpics">${opts.map(([a,b])=>`<button class="rp" type="button" data-o="${a}" data-r="${b}"><svg viewBox="0 0 200 160">${rscene(a,b)}</svg></button>`).join('')}</div>
+   <div class="rpics${opts.length>3?' r4':''}">${opts.map(([a,b])=>`<button class="rp" type="button" data-o="${a}" data-r="${b}"><svg viewBox="0 0 200 160">${rscene(a,b)}</svg></button>`).join('')}</div>
    <div class="adf"><span>Picture ${r+1} of ${R}</span></div></div>`;
   $('tip').textContent=r===0?(LL.readTip||'Read the words, then tap the picture that matches!'):`Read carefully. Is ${PN} in it, on it, or by it?`;
   let miss=0;
   pg.querySelectorAll('.rp').forEach(b=>b.onclick=()=>{
    if(b.dataset.o===o&&b.dataset.r===rel){
     b.classList.add('ok');const rc=b.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,14);chime([784,988,1175]);
-    $('tip').textContent='Yes! You read that perfectly!';pg.querySelectorAll('.rp').forEach(x=>x.onclick=null);r++;noteStat('rd',0,miss===0);noteStat('lit','sentences',miss===0);
+    $('tip').textContent='Yes! You read that perfectly!';pg.querySelectorAll('.rp').forEach(x=>x.onclick=null);r++;tmR+=Math.min(miss,2);noteStat('rd',0,miss===0);noteStat('lit','sentences',miss===0);
     if(r<R)later(round,1400);
-    else later(()=>{coinRain(14);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;$('tip').textContent=LL.readWin||'Super reading! Tap Next.'},1200);
+    else later(()=>{adapt('read',tmR);coinRain(14);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;$('tip').textContent=LL.readWin||'Super reading! Tap Next.'},1200);
    } else {
     miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);
     $('tip').textContent=`Look again. Where is ${PN}? The words say "${rel} the ${o}".`;
@@ -107,7 +107,7 @@ function phonGame(pg){
  let r=0,tmiss=0;
  $('phgo').onclick=()=>{chime([784,988]);round()};
  function round(){
-  const [w,...d]=P.check[r],opts=[w,...d].sort(()=>Math.random()-.5);
+  const [w,...d]=P.check[r],opts=[w,...d.slice(0,E('snd')>=1?1:d.length)].sort(()=>Math.random()-.5);
   pg.innerHTML=`<div class="ad"><p class="prompt">Listen, then tap the word you hear.</p><button class="hear ic" id="phh" type="button" aria-label="Hear the word">🔊</button>
    <div class="phwords">${opts.map(o=>`<button class="phw" type="button" data-o="${o}">${esc(o)}</button>`).join('')}</div>
    <div class="adf"><span>Word ${r+1} of ${P.check.length}</span></div></div>`;
@@ -467,7 +467,7 @@ function bondGame(pg){
   pg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=+b.dataset.a;
    if(v===ans){okFx(b);noteStat('mth','bond',miss===0);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);
     pg.querySelector('.bfr').innerHTML=frame(n,T,true);const q=pg.querySelector('.bnq');q.textContent=ans;q.classList.add('ok');b.classList.add('ok');
-    const msg=`Yes! ${n} and ${ans} make ${T}!`;$('tip').textContent=msg;say(`Yes! ${n} plus ${ans} makes ${T}!`,.9);r++;if(r<R)later(round,2400);else gWin(`You are a number bond champion, ${KID()==='girl'?'clever girl':'clever boy'}!`,null,tm)}
+    const msg=`Yes! ${n} and ${ans} make ${T}!`;$('tip').textContent=msg;say(`Yes! ${n} plus ${ans} makes ${T}!`,.9);r++;if(r<R)later(round,2400);else gWin(`You are a number bond champion, ${KID()==='girl'?'clever girl':'clever boy'}!`,'math',tm)}
    else{miss++;tm++;noFx(b);$('tip').textContent=v===n?`${n} is how many ${noun} are in the box. How many EMPTY spaces are there?`:`Not quite. Point at each empty space and count them!`;
     if(miss>=2){const h=pg.querySelector(`[data-a="${ans}"]`);if(h)h.classList.add('hint')}}})};
  round();
@@ -519,7 +519,7 @@ const LEX={"s": "sun", "a": "ant", "t": "ten", "p": "pig", "i": "insect", "n": "
 const LSND={"s": "sss", "a": "a", "t": "t", "p": "p", "i": "i", "n": "nnn", "m": "mmm", "d": "d", "g": "g", "o": "o", "c": "c", "k": "k", "e": "e", "u": "u", "r": "rrr", "h": "h", "b": "b", "f": "fff", "l": "lll", "j": "j", "v": "vvv", "w": "w", "x": "ks", "y": "y", "z": "zzz"};
 const lsay=l=>LSND[l]&&LSND[l].length>1?LSND[l]:`${l}, as in ${LEX[l]}`;
 // the lesson's end: coins, and two good lessons (one mistake or fewer) move Ronan up the ladder
-function phonDone(P,tmiss){coinRain(12);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;let up=false;if(RON()){const R=save.rph2=save.rph2||{s:0,w:0};if(RPH[R.s||0]===P){if(tmiss<=1)R.w=(R.w||0)+1;if(R.w>=2&&(R.s||0)<RPH.length-1){R.s=(R.s||0)+1;R.w=0;up=true}}keep()}const N=up&&RPH[save.rph2.s];$('tip').textContent=up?(N.cvc?`You can read words with ${P.say}! Next time you will learn NEW sounds: ${N.say}!`:`You know the ${P.pat} sound! Next time you will learn a NEW sound: ${N.pat}!`):(P.cvc?`Super sounding out! Look out for words like ${P.words[0]} in the story. Tap Next to start.`:`You know the ${P.pat} sound now! Look out for it in the story. Tap Next to start.`);if(up)say(N.cvc?`Well done! Next time, new sounds: ${N.say}!`:`Well done! Next time, a new sound: ${N.sound}!`,.9)}
+function phonDone(P,tmiss){adapt('snd',tmiss);coinRain(12);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;let up=false;if(RON()){const R=save.rph2=save.rph2||{s:0,w:0};if(RPH[R.s||0]===P){if(tmiss<=1)R.w=(R.w||0)+1;if(R.w>=2&&(R.s||0)<RPH.length-1){R.s=(R.s||0)+1;R.w=0;up=true}}keep()}const N=up&&RPH[save.rph2.s];$('tip').textContent=up?(N.cvc?`You can read words with ${P.say}! Next time you will learn NEW sounds: ${N.say}!`:`You know the ${P.pat} sound! Next time you will learn a NEW sound: ${N.pat}!`):(P.cvc?`Super sounding out! Look out for words like ${P.words[0]} in the story. Tap Next to start.`:`You know the ${P.pat} sound now! Look out for it in the story. Tap Next to start.`);if(up)say(N.cvc?`Well done! Next time, new sounds: ${N.say}!`:`Well done! Next time, a new sound: ${N.sound}!`,.9)}
 // three-letter word lesson: meet the new letters (with a picture each), then sound out three words
 function phonCvc(pg,P){
  pg.innerHTML=`<div class="ad"><p class="prompt">${GN()}'s sound lesson</p><p class="phrule">${P.rule}</p>
@@ -539,7 +539,7 @@ function blendGame(pg,o){
  const round=()=>{
   const mine=shuf(cur.words.filter(w=>!used.includes(w))),w=(o.lesson||Math.random()<.6?mine[0]:shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)))[0])||cur.words[0],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
   const shares=x=>[...x].filter((c,i)=>w[i]===c).length;
-  const others=shuf(pool.map(x=>x[0]).filter(x=>x!==w)).sort((a,b)=>shares(b)-shares(a)).slice(0,2),opts=shuf([w,...others]);
+  const ES=E('snd'),others=shuf(pool.map(x=>x[0]).filter(x=>x!==w)).sort((a,b)=>shares(b)-shares(a)).slice(0,ES>=1?1:ES<0?3:2),opts=shuf([w,...others]);
   let miss=0,blends=0,tapped=new Set();
   pg.innerHTML=`<div class="ad snd"><p class="prompt">Sound it out!</p>
    <div class="ltiles" id="ltiles">${[...w].map((c,i)=>`<button class="ltile" type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>
@@ -555,7 +555,7 @@ function blendGame(pg,o){
   pg.querySelectorAll('.bpic').forEach(b=>b.onclick=()=>{const v=b.dataset.w;
    if(v===w){tmiss+=Math.min(miss,1);b.classList.add('ok');okFx(b);noteWord(w,miss>0);noteSnd(Q.pat,w,miss===0);pg.querySelectorAll('.bpic,.ltile').forEach(x=>x.onclick=null);$('blend').onclick=null;r++;
     $('tip').textContent=`Yes! ${[...w].join('-')}, ${w}! You read it!`;say(`Yes! ${w}!`,.85);
-    if(r<R)later(round,1900);else if(o.lesson)later(()=>phonDone(o.lesson,tmiss),1600);else later(()=>gWin(o.win||`Super sounding out, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm),1400)}
+    if(r<R)later(round,1900);else if(o.lesson)later(()=>phonDone(o.lesson,tmiss),1600);else later(()=>gWin(o.win||`Super sounding out, ${KID()==='girl'?'clever girl':'clever boy'}!`,'snd',tm),1400)}
    else{miss++;tm++;noFx(b);$('tip').textContent=`That picture is ${v}. Sound it out again: ${[...w].join('-')}.`;say(`That's ${v}. Tap blend again and listen.`,.85);
     if(miss>=2){pg.querySelector(`.bpic[data-w="${w}"]`).classList.add('hint');say(`${[...w].map(c=>LSND[c]||c).join('... ')}... ${w}!`,.7)}}});
  };
@@ -575,7 +575,7 @@ function wordBuildGame(pg,o={}){
  const round=()=>{
   const mine=shuf(cur.words.filter(w=>!used.includes(w))),rest=shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)));
   const w=(Math.random()<.65?mine[0]:rest[0])||mine[0]||cur.words[r%cur.words.length],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
-  const G=gsplit(w),alike=g=>SAME.some(S=>S.includes(g)&&S.some(x=>G.includes(x))),extra=shuf(known.filter(g=>!G.includes(g)&&!alike(g))).slice(0,G.length>3?1:2);
+  const G=gsplit(w),alike=g=>SAME.some(S=>S.includes(g)&&S.some(x=>G.includes(x))),extra=shuf(known.filter(g=>!G.includes(g)&&!alike(g))).slice(0,Math.max(0,(G.length>3?1:2)+(E('snd')<0?1:0)-(E('snd')>=1?1:0)));
   const tiles=shuf([...G,...extra]),pic=WPIC[w]||'';let at2=0,miss=0,mt=0;
   pg.innerHTML=`<div class="sp wb"><div class="spl"><div class="pic">${pic?`<svg viewBox="0 0 200 150"><text x="100" y="80" font-size="92" text-anchor="middle" dominant-baseline="central">${pic}</text></svg>`:`<p class="prompt" style="font-size:40px">🔊</p>`}</div><button class="hear ic" id="wbh" type="button" aria-label="Hear the word">🔊</button><p class="prompt">Build the word!</p></div>
    <div><div class="slots">${G.map((_,i)=>`<button class="sl" type="button" data-i="${i}" aria-label="Sound ${i+1}"></button>`).join('')}</div>
@@ -591,7 +591,7 @@ function wordBuildGame(pg,o={}){
     if(at2>=G.length){tl.forEach(x=>x.onclick=null);tm+=Math.min(mt,2);noteWord(w,mt>0);noteSnd(Q.pat,w,mt===0);
      const rc=pg.querySelector('.slots').getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,18);chime([784,988,1175,1568]);
      $('tip').textContent=`${G.join('-')}... ${w}! You built it!`;later(()=>say(`${stretch()}... ${w}! You built it!`,.75),500);r++;
-     if(r<R)later(round,2600);else later(()=>gWin(o.win||`You can build words, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm),2200)}
+     if(r<R)later(round,2600);else later(()=>gWin(o.win||`You can build words, ${KID()==='girl'?'clever girl':'clever boy'}!`,'snd',tm),2200)}
     else $('tip').textContent=`Yes, ${g}! What sound comes next? ${G.slice(0,at2).join('-')}...`}
    else{miss++;mt++;noFx(t);say(`That says ${gsay(g)}. Listen: ${stretch()}.`,.75);$('tip').textContent=at2===0?`That one says ${g}. Listen to the start of ${w}.`:`That one says ${g}. What comes after ${G.slice(0,at2).join('-')}?`;
     if(miss>=2){const h=tl.find(x=>!x.classList.contains('used')&&x.dataset.g===G[at2]);if(h)h.classList.add('hint')}}});

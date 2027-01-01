@@ -29,21 +29,21 @@ const GOLDSPK=`<g class="gspk" fill="#fffbe0" stroke="#e8a820" stroke-width="1.2
 // Sound Hunt: review every sound Ronan has learned on his phonics ladder
 function sndGame(pg){
  if(RPH[rphStep()].cvc)return blendGame(pg,{R:5});
- const k=rphStep(),pool=RPH.slice(0,k+1),R=5;let r=0,tm=0;
+ const k=rphStep(),pool=RPH.slice(0,k+1).filter(Q=>!Q.cvc),R=5,ES=E('snd'),NO=ES>=1?1:ES<0?3:2;let r=0,tm=0;
  const ex=P=>(P.sound.split('as in ')[1]||'').trim();
  const hasPat=(w,p)=>w.includes(p);
  const round=()=>{const recent=pool.slice(-3),P=(Math.random()<.6?recent:pool)[rndi(0,(Math.random()<.6?recent:pool).length-1)]||pool[0];const typeB=r%2===1;let miss=0;
   let ans,opts,prompt,ask;
   if(!typeB){const good=P.words.filter(w=>w!==ex(P));ans=good[rndi(0,good.length-1)]||P.words[0];
-   const others=shuf(RPH.filter(Q=>Q!==P).flatMap(Q=>Q.words).concat(CVCW)).filter(w=>!hasPat(w,P.pat)&&w!==ans);opts=shuf([ans,others[0],others[1]]);
+   const others=shuf(RPH.filter(Q=>Q!==P).flatMap(Q=>Q.words).concat(CVCW)).filter(w=>!hasPat(w,P.pat)&&w!==ans);opts=shuf([ans,...others.slice(0,NO)]);
    prompt=`Which word has the <b class="sndk">${esc(P.pat)}</b> sound?`;ask=`Which word has the sound ${P.sound.split(',')[0]}?`}
-  else{ans=P.pat;const w=P.words[rndi(0,P.words.length-1)];const pats=shuf(RPH.map(Q=>Q.pat).filter(p=>p!==P.pat&&!hasPat(w,p)));opts=shuf([P.pat,pats[0],pats[1]]);
+  else{ans=P.pat;const w=P.words[rndi(0,P.words.length-1)];const pats=shuf(RPH.filter(Q=>!Q.cvc).map(Q=>Q.pat).filter(p=>p!==P.pat&&!hasPat(w,p)));opts=shuf([P.pat,...pats.slice(0,NO)]);
    prompt=`Which sound is in <b class="sndw">${esc(w)}</b>?`;ask=`Which sound can you hear in ${w}?`;var word=w}
   pg.innerHTML=`<div class="ad snd"><p class="prompt">${prompt}</p><div class="ans">${opts.map(o=>`<button class="stone ${typeB?'sndp':'tword'}" type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="sdhear" type="button" aria-label="Hear it">🔊</button><span>Sound ${r+1} of ${R}</span></div></div>`;
   const hear=()=>say(ask,.8);$('sdhear').onclick=hear;later(hear,300);
   $('tip').textContent=typeB?'Say the word slowly. Which sound do you hear?':`${P.rule}`;
   pg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=b.dataset.a;
-   if(v===ans){b.classList.add('ok');okFx(b);noteSnd(P.pat,typeB?word:ans,miss===0);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);const msg=typeB?`Yes! ${word} has the ${P.pat} sound!`:`Yes! ${ans} has the ${P.pat} sound!`;$('tip').textContent=msg;say(typeB?`Yes! ${word}. ${P.sound.split(',')[0]}!`:`Yes! ${ans}!`,.85);r++;if(r<R)later(round,1700);else gWin(`You know your sounds, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm)}
+   if(v===ans){b.classList.add('ok');okFx(b);noteSnd(P.pat,typeB?word:ans,miss===0);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);const msg=typeB?`Yes! ${word} has the ${P.pat} sound!`:`Yes! ${ans} has the ${P.pat} sound!`;$('tip').textContent=msg;say(typeB?`Yes! ${word}. ${P.sound.split(',')[0]}!`:`Yes! ${ans}!`,.85);r++;if(r<R)later(round,1700);else gWin(`You know your sounds, ${KID()==='girl'?'clever girl':'clever boy'}!`,'snd',tm)}
    else{miss++;tm++;noFx(b);if(!typeB)say(v,.8);$('tip').textContent=typeB?`Listen again: ${word}. Can you hear ${P.pat}?`:`That word is ${v}. Look for the letters ${P.pat}!`;
     if(miss>=2){const h=pg.querySelector(`[data-a="${CSS.escape(ans)}"]`);if(h)h.classList.add('hint')}}})};
  round();
@@ -253,7 +253,7 @@ function litReport(o,ron,nm,boy){if(boy===undefined)boy=ron;
  if(ron&&s.nm){const nm=Object.values(s.nm).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);area('names','Reading dino names',nm,`Read dino names together in his books. He knows lots already, so ask him to find them on the page.`)}
  if(hwHard.length)work.push([`Heart words that keep tripping ${his==='her'?'her':'him'} up: ${hwHard.join(', ')}`,`Write these on cards and play a quick "find the word" game.`]);
  if(tw.length)work.push([`Words to practise: ${tw.slice(0,10).join(', ')}`,`These come back automatically in the ✨ bonus round on the map.`]);
- const lvlNote=[];[['read','reading'],['spell','spelling']].forEach(([k,lbl])=>{if(ron&&k==='spell')return;const e=ez[k]||0;if(e<=-1)lvlNote.push(`The app has stepped ${lbl} up to ${EASEW(e)} because ${he} has been getting it right.`);if(e>=1)lvlNote.push(`The app has made ${lbl} ${EASEW(e)} because ${he} has been finding it hard.`)});
+ const lvlNote=[];[['read','reading'],['snd','sounds'],['spell','spelling']].forEach(([k,lbl])=>{if(ron&&k==='spell')return;const e=ez[k]||0;if(e<=-1)lvlNote.push(`The app has stepped ${lbl} up to ${EASEW(e)} because ${he} has been getting it right.`);if(e>=1)lvlNote.push(`The app has made ${lbl} ${EASEW(e)} because ${he} has been finding it hard.`)});
  const total=Object.values(L).reduce((t,v)=>t+n(v),0)+Object.values(s.snd||{}).reduce((t,v)=>t+n(v),0);
  const summary=`${name} has played on ${days} of the last 14 days and finished ${lv} level${lv===1?'':'s'}. ${He} knows ${hwK.length} heart word${hwK.length===1?'':'s'}${hwL.length?` and is learning ${hwL.length} more`:''}, and has mastered ${mast} tricky word${mast===1?'':'s'}.`;
  if(total<10)return {html:`<p class="lsum">${esc(summary)}</p><p class="pnote">Not enough reading yet to say much. This report fills in as ${he} plays.</p>`,text:summary+' Not enough reading yet to say much.'};

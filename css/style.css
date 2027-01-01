@@ -309,6 +309,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:4px}
 .rpics{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;justify-content:center}
 .rp{width:clamp(150px,24vw,260px);padding:0;border:6px solid var(--gold);border-radius:22px;overflow:hidden;background:#fff;line-height:0;box-shadow:0 6px 0 #d39a3a}
 .rp svg{width:100%;height:auto}
+.rpics.r4 .rp{width:clamp(120px,19vw,210px)}
 .rp.ok{border-color:#2ec4b6;box-shadow:0 0 0 6px #c9f5ef}
 .rp.no{animation:wob .4s}
 .rp.hint{animation:glow 1s infinite}

@@ -117,7 +117,7 @@ Kat asked for Ronan's game to focus more on blending sounds and building words, 
 - Sound-alike words (`homoGame` in `js/games.js`, Livia): the fill-the-gap sentences are gone, and so is the there / their / they're set, which only had sentences. Each pair now has a picture round for the first word and a "Which spelling means this?" round for the second, with its meaning shown and read out. `save.homo.there` stays in old saves and is ignored.
 - Build the word (`wordBuildGame` in `js/games.js`, Ronan): hear a word, then tap its sounds in order to build it. Tiles are whole sounds (`gsplit` keeps ck, sh, ai, igh and the rest together), with 1 or 2 spare tiles from sounds he has learned, never a sound-alike (`SAME`). A wrong tile says its sound and the word again; after two misses the right tile glows. 4 words, mostly from his current ladder stage. `vary()` adds it to every level in Ronan's worlds, after the first counting or adding game.
 
-## Auto level: games follow each child's skill (Jan 2027, test copy first)
+## Auto level: games follow each child's skill (live Jan 1 2027, offline version mm-split-22)
 
 Kat asked for the games to get harder when a child is cruising and easier when they keep getting things wrong. Each player's save keeps `save.ease` per skill, from -2 (much harder) to 2 (much easier): `math`, `spell`, `read`, `name`, and since Jan 2027 `snd` (Sounds: sound lessons, Sound Hunt, Sound it out, Build the word). Games read it with `E(skill)` and report at the end with `adapt(skill, mistakes)` (or `gWin(msg, skill, mistakes)`), both in `js/core.js`.
 
