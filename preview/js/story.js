@@ -68,13 +68,13 @@ const pics={
  dear:`<image href="mm_f049cc0bad.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
  joy:`<image href="mm_34a2cf8930.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
  toy:`<image href="mm_f67f4a9d77.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
- boy:`<rect width="200" height="150" fill="#fffbee"/><circle cx="100" cy="60" r="30" fill="#f4d2b8"/><path d="M70 50 Q100 20 130 50" fill="#7a4a2a"/><path d="M70 140 Q70 96 100 94 Q130 96 130 140Z" fill="#5aa0e8"/>`,
- fire:`<rect width="200" height="150" fill="#2a1a3a"/><path d="M100 130 Q50 90 80 40 Q90 70 100 30 Q130 70 110 50 Q150 90 100 130Z" fill="#ff8a2a"/><path d="M100 126 Q76 100 92 70 Q100 90 108 74 Q122 104 100 126Z" fill="#ffe14a"/>`,
- tired:`<rect width="200" height="150" fill="#f4f2fe"/><circle cx="100" cy="80" r="44" fill="#fde8da"/><path d="M78 74 q8 6 16 0 M106 74 q8 6 16 0" stroke="#333" stroke-width="3" fill="none"/><text x="140" y="44" font-family="Nunito" font-weight="900" font-size="22" fill="#6a5ac8">z z</text>`,
- wire:`<rect width="200" height="150" fill="#f4f2fe"/><path d="M20 80 Q60 30 100 80 T180 80" stroke="#c8945a" stroke-width="6" fill="none"/>`,
- sea:`<rect width="200" height="150" fill="#bfe6f7"/><path d="M0 80 Q50 60 100 80 T200 80 V150 H0Z" fill="#3a8ad8"/>`,
- dream:`<rect width="200" height="150" fill="#1e1848"/><circle cx="100" cy="76" r="36" fill="#fff4c8"/><circle cx="116" cy="66" r="30" fill="#1e1848"/><g fill="#fff">${[[40,40],[160,30],[150,110],[50,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`,
- read:`<rect width="200" height="150" fill="#f4f2fe"/><path d="M100 40 Q60 30 30 40 V120 Q60 110 100 120Z" fill="#fff" stroke="#6a5ac8" stroke-width="3"/><path d="M100 40 Q140 30 170 40 V120 Q140 110 100 120Z" fill="#fff" stroke="#6a5ac8" stroke-width="3"/>`,
+ boy:`<image href="mm_80c4676335.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ fire:`<image href="mm_acca12db91.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ tired:`<image href="mm_eedff45b7a.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ wire:`<image href="mm_a29391d7e8.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ sea:`<image href="mm_ebd8591990.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ dream:`<image href="mm_d7c5dd3393.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
+ read:`<image href="mm_98ebcb07a8.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
  white:`<rect width="200" height="150" fill="#6a5ac8"/><circle cx="100" cy="75" r="40" fill="#fff"/>`,
  wheel:`<rect width="200" height="150" fill="#f4f2fe"/><circle cx="100" cy="75" r="46" fill="none" stroke="#7a5a3a" stroke-width="8"/>${[0,1,2,3].map(i=>`<path d="M100 75 L${100+46*Math.cos(i*Math.PI/4)} ${75+46*Math.sin(i*Math.PI/4)} M100 75 L${100-46*Math.cos(i*Math.PI/4)} ${75-46*Math.sin(i*Math.PI/4)}" stroke="#7a5a3a" stroke-width="5"/>`).join('')}`,
  medal:`<rect width="200" height="150" fill="#f2f8fd"/><path d="M80 20 L100 70 L120 20" stroke="#3a78b8" stroke-width="10" fill="none"/><circle cx="100" cy="94" r="30" fill="#ffd34a" stroke="#c8941a" stroke-width="4"/>`,
@@ -103,9 +103,9 @@ const pics={
  princess:`<rect width="200" height="150" fill="#f4faf0"/><svg x="40" y="0" width="120" height="150" viewBox="80 0 140 175"><use href="#elowenS" width="300" height="470"/></svg>`,
  castle:`<rect width="200" height="150" fill="#e2f2dc"/><rect x="50" y="60" width="100" height="80" fill="#f4f0e8"/><rect x="36" y="40" width="28" height="100" fill="#e8e4dc"/><rect x="136" y="40" width="28" height="100" fill="#e8e4dc"/><path d="M30 40 L50 10 L70 40Z M130 40 L150 10 L170 40Z" fill="#5aa06a"/><path d="M86 140 V110 Q100 96 114 110 V140Z" fill="#7a5a3a"/>`,
  her:`<rect width="200" height="150" fill="#f4f2fe"/><svg x="40" y="0" width="120" height="150" viewBox="80 0 140 175"><use href="#opalS" width="300" height="470"/></svg><path d="M150 30 l20 -10" stroke="#6a5ac8" stroke-width="4"/>`,
- silver:`<rect width="200" height="150" fill="#2a2a4a"/><circle cx="100" cy="75" r="44" fill="#d8dce8" stroke="#a8acb8" stroke-width="5"/><circle cx="100" cy="75" r="30" fill="none" stroke="#f4f6fa" stroke-width="3"/><path d="M76 56 q10 -12 24 -8" stroke="#fff" stroke-width="5" fill="none"/>`,
+ silver:`<image href="mm_f1ee4596de.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
  under:`<rect width="200" height="150" fill="#f4f2fe"/><rect x="40" y="40" width="120" height="16" fill="#8a5a34"/><path d="M50 56 V110 M150 56 V110" stroke="#8a5a34" stroke-width="8"/><svg x="70" y="74" width="60" height="50" viewBox="0 0 120 100"><use href="#moleS" width="120" height="100"/></svg><path d="M100 64 v-4 m0 0 l-6 6 m6 -6 l6 6" stroke="#6a5ac8" stroke-width="3" fill="none" transform="rotate(180 100 64)"/>`,
- crystal:`<rect width="200" height="150" fill="#1e1848"/>${[[60,130,'#b8a8f0',60],[100,130,'#7ad8e8',90],[140,130,'#f0b8e8',66]].map(([x,y,c,h])=>`<path d="M${x-16} ${y} L${x-12} ${y-h} L${x} ${y-h-18} L${x+12} ${y-h} L${x+16} ${y}Z" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('')}`,
+ crystal:`<image href="mm_65784377ad.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`,
  diamond:`<rect width="200" height="150" fill="#1e1848"/><path d="M60 50 L80 30 H120 L140 50 L100 120Z" fill="#e8f8ff" stroke="#7ad8e8" stroke-width="3"/><path d="M60 50 H140 M80 30 L90 50 L100 120 L110 50 L120 30" stroke="#a8e8f4" stroke-width="2" fill="none"/>`,
  glitter:`<rect width="200" height="150" fill="#1e1848"/>${[[40,40],[90,30],[150,50],[60,100],[120,90],[170,110],[100,60],[30,130]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${1+i%3*.4})" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="${['#ffcf4a','#f0b8e8','#7ad8e8'][i%3]}"/>`).join('')}`,
  gem:`<rect width="200" height="150" fill="#f4f2fe"/><path d="M100 20 L150 60 L100 130 L50 60Z" fill="#ff7ab0" stroke="#fff" stroke-width="3"/><path d="M50 60 H150 M100 20 L80 60 L100 130 L120 60Z" stroke="#ffc0d8" stroke-width="2" fill="none"/>`,
@@ -299,6 +299,6 @@ Object.assign(art,{
   <g fill="#fff6c8"><path transform="translate(110 90) scale(1.5)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff6c8" stroke="#b8c4e8" stroke-width="1"/><path transform="translate(490 140) scale(1.5)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff6c8" stroke="#b8c4e8" stroke-width="1"/><path transform="translate(80 300) scale(1.2)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff6c8" stroke="#b8c4e8" stroke-width="1"/><path transform="translate(520 320) scale(1.2)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff6c8" stroke="#b8c4e8" stroke-width="1"/></g>`
 });
 pics.tree=`<rect width="200" height="150" fill="#bfe6f7"/><rect y="118" width="200" height="32" fill="#8fd18a"/><rect x="92" y="70" width="16" height="52" fill="#8a5a34"/><circle cx="100" cy="58" r="40" fill="#5fb85a"/><circle cx="74" cy="72" r="24" fill="#4fa257"/><circle cx="128" cy="68" r="26" fill="#6fc66a"/>`;
-pics.queen=`<rect width="200" height="150" fill="#fdf0f5"/><path d="M50 112 L56 50 L80 82 L100 36 L120 82 L144 50 L150 112Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="4" stroke-linejoin="round"/><rect x="46" y="104" width="108" height="16" rx="6" fill="#e89a1c"/><circle cx="100" cy="36" r="7" fill="#e0405a"/><circle cx="56" cy="50" r="6" fill="#2ec4b6"/><circle cx="144" cy="50" r="6" fill="#2ec4b6"/>`;
+pics.queen=`<image href="mm_4176b8b116.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
 pics.sissi=`<rect width="200" height="150" fill="#2f5a3a"/><svg x="30" y="4" width="140" height="146" viewBox="60 24 180 188"><use href="#sissiS"/></svg>`;
 
