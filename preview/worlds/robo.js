@@ -98,21 +98,4 @@ const BLV=[{n:'Sky Base',x:180,y:440},{n:'Storm Clouds',x:400,y:290},{n:'Robot F
 const BMAP=`<defs><linearGradient id="bmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a5a"/><stop offset=".4" stop-color="#5a9ae0"/><stop offset="1" stop-color="#cfe8fa"/></linearGradient></defs><rect x="8" y="8" width="984" height="604" rx="34" fill="url(#bmg)" stroke="#3a6a98" stroke-width="10"/><g fill="#fff">${[[150,560,120],[500,580,160],[850,560,130],[420,300,70],[700,200,60]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.35}"/>`).join('')}</g><g fill="#fff" opacity=".8">${[[120,60],[300,40],[600,70],[900,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g><circle cx="860" cy="120" r="30" fill="#aab8cc"/><rect x="820" y="116" width="80" height="8" fill="#6ae0ff"/>
 <path d="M180 440 Q280 320 400 290 Q530 280 620 440 Q720 310 840 260" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="4 24" stroke-linecap="round" opacity=".85"/>`;
 
-const GOLD=(x,y,w)=>{let r=Math.round(w*7)%233280;const R=()=>(r=(r*9301+49297)%233280)/233280;const H=w*.22,top=u=>40-H*(1-u*u);
- const coin=(cx,cy,s=1,up=false)=>up?`<ellipse cx="${cx}" cy="${cy}" rx="${4*s}" ry="${9*s}" fill="#e8a820" stroke="#a8700a" stroke-width="1.4"/><ellipse cx="${cx-1}" cy="${cy}" rx="${2*s}" ry="${6*s}" fill="#ffe27a"/>`:`<ellipse cx="${cx}" cy="${cy}" rx="${10*s}" ry="${5*s}" fill="#f2b82a" stroke="#a8700a" stroke-width="1.4"/><ellipse cx="${cx}" cy="${cy-1}" rx="${6.5*s}" ry="${3*s}" fill="#ffe27a"/>`;
- const gem=(cx,cy,c,s=1)=>`<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-9 -3 L-5 -9 L5 -9 L9 -3 L0 9Z" fill="${c}" stroke="#fff" stroke-width="1" stroke-opacity=".6"/><path d="M-9 -3 H9 M-5 -9 L-2 -3 L0 9 L2 -3 L5 -9" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M-4 -7 L-1 -7 L-3 -4Z" fill="#fff"/></g>`;
- let h=`<defs><radialGradient id="ggPile" cx=".45" cy=".25" r=".8"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#f6c63a"/><stop offset="1" stop-color="#b8780a"/></radialGradient></defs>`;
- h+=`<path d="M${-w/2-10} 44 C${-w*.32} 40 ${-w*.24} ${40-H} 0 ${40-H} C${w*.24} ${40-H} ${w*.32} 40 ${w/2+10} 44Z" fill="url(#ggPile)"/>`;
- const n=Math.round(w/2.6),items=[];
- for(let i=0;i<n;i++){const u=R()*1.9-.95,t=top(u),cy=t+4+R()*(40-t-2);items.push([cy,coin(u*w/2,cy,.8+R()*.5,R()<.12)])}
- const gc=['#e0405a','#3aa0e8','#4ac080','#a060e0','#ff7ab0'];
- for(let i=0;i<Math.round(w/45);i++){const u=R()*1.6-.8,t=top(u),cy=t+6+R()*(36-t);items.push([cy+.5,gem(u*w/2,cy,gc[i%5],.9+R()*.6)])}
- items.sort((a,b)=>a[0]-b[0]);h+=items.map(a=>a[1]).join('');
- const gx=-w*.28,gy=top(-.56)+4;
- h+=`<g transform="translate(${gx} ${gy}) rotate(-24)"><path d="M-16 -34 H16 Q16 -8 0 -4 Q-16 -8 -16 -34Z" fill="#f2b82a" stroke="#a8700a" stroke-width="2"/><rect x="-3" y="-5" width="6" height="16" fill="#e8a820"/><ellipse cx="0" cy="12" rx="13" ry="4" fill="#e8a820" stroke="#a8700a" stroke-width="2"/><circle cx="0" cy="-20" r="4.5" fill="#e0405a"/></g>`;
- h+=coin(gx+22,gy+10)+coin(gx+34,gy+16,.9)+coin(gx+18,gy+20,.8);
- const cx=w*.2,cy=top(.4)+2;
- h+=`<g transform="translate(${cx} ${cy}) rotate(10)"><path d="M-20 4 L-22 -16 L-11 -6 L0 -22 L11 -6 L22 -16 L20 4Z" fill="#ffd34a" stroke="#a8700a" stroke-width="2"/><rect x="-20" y="0" width="40" height="8" rx="2" fill="#f2b82a" stroke="#a8700a" stroke-width="2"/><circle cx="0" cy="4" r="3" fill="#3aa0e8"/><circle cx="-12" cy="4" r="2.4" fill="#e0405a"/><circle cx="12" cy="4" r="2.4" fill="#e0405a"/></g>`;
- [-.42,.62].forEach((u,j)=>{const bx=u*w/2,by=40;for(let k=0;k<5+j*2;k++)h+=coin(bx,by-k*4.5,.95)});
- for(let i=0;i<7;i++){const u=R()*1.7-.85,t=top(u),sy=t-6+R()*24,sz=6+R()*7;h+=`<path d="M${u*w/2} ${sy-sz} Q${u*w/2+1.5} ${sy-1.5} ${u*w/2+sz} ${sy} Q${u*w/2+1.5} ${sy+1.5} ${u*w/2} ${sy+sz} Q${u*w/2-1.5} ${sy+1.5} ${u*w/2-sz} ${sy} Q${u*w/2-1.5} ${sy-1.5} ${u*w/2} ${sy-sz}Z" fill="#fffbe0" style="animation:tw ${1.2+R()*1.4}s ${R()*1.5}s ease-in-out infinite"/>`}
- return `<g transform="translate(${x} ${y})">${h}</g>`};
+const GOLD=(x,y,w)=>{const W=w*.8,H=W*PROPIMG.dragon_treasure.r;return PROP('dragon_treasure',x-W/2,y+52-H,W)};
