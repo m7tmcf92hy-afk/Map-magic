@@ -156,7 +156,7 @@ function lanternGame(pg){
   pg.querySelectorAll('.ltb').forEach(b=>b.onclick=()=>{
    const o=b.dataset.o;
    if(fill?o==='igh':o===w){
-    pg.querySelectorAll('.ltb').forEach(x=>x.onclick=null);tm+=Math.min(miss,2);noteWord(w,miss>0);noteStat('snd','igh',miss===0);
+    pg.querySelectorAll('.ltb').forEach(x=>x.onclick=null);tm+=Math.min(miss,2);noteWord(w,miss>0);noteSnd('igh',w,miss===0);
     b.classList.add('ok');b.querySelector('.ltn').classList.add('lit');if(fill){const s=$('ltslot');s.innerHTML='<span class="ph">igh</span>';s.classList.add('f')}else b.querySelector('span').innerHTML=ltMark(w);
     okFx(b);say(w,.8);
     later(()=>{const L=$('ltL'+r);if(L){L.classList.add('lit');const rc=L.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,14)}lit.add(r);chime([660+r*80,880+r*80],.12);r++;
