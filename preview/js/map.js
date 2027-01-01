@@ -109,7 +109,7 @@ function grownPanel(){
  const st=SET(),seg=(k,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button type="button" data-k="${k}" data-v="${v}" class="${String(st[k])===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
  const lvl=['at the normal level','a bit easier','much easier'];
  const vs=voices();let cur=null;try{cur=localStorage.getItem('lw.voice')}catch(e){}
- $('gcard').innerHTML=`<h3>Settings for ${who==='livia'?'Livia':who==='ronan'?'Ronan':esc((PME()||{}).name||'this player')}</h3><button class="big" type="button" id="gProg" style="width:100%;margin:0 0 12px">📊 See progress</button>
+ $('gcard').innerHTML=`<h3>Settings for ${who==='livia'?'Livia':who==='ronan'?'Ronan':esc((PME()||{}).name||'this player')}</h3><button class="big" type="button" id="gProg" style="width:100%;margin:0 0 12px">📊 See progress</button><button class="big" type="button" id="gSafe" style="width:100%;margin:0 0 12px">💾 Keep saves safe (backup)</button>
   <div class="grow"><b>Maths</b>${seg('math',[['auto','Auto'],['gentle','Easier'],['std','Standard'],['hard','Harder']])}
    <p class="gnote">Auto makes the sums and counting easier after a few mistakes, and steps them up (bigger numbers) after two perfect games in a row. ${st.math==='auto'?`Right now it is at ${EASEW(save.ease.math)}.`:''} Easier, Standard and Harder stay put until you change them.</p></div>
   <div class="grow"><b>Spelling</b>${seg('spell',[['auto','Auto'],['help','Extra help'],['std','Standard']])}
@@ -125,7 +125,7 @@ function grownPanel(){
   <div class="gfoot"><button class="hear" type="button" id="gtest">Test sound</button><button class="big" type="button" id="gdone">Done</button></div>`;
  $('gcard').querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k,v=x.dataset.v;st[k]=k==='tapAll'||k==='readAloud'?v==='true':v;if(k!=='tapAll'&&k!=='readAloud'&&v==='auto')save.ease[k]=0;keep();grownPanel()});
  $('gvoice').onchange=e=>{try{e.target.value?localStorage.setItem('lw.voice',e.target.value):localStorage.removeItem('lw.voice')}catch(er){}voice=null;pickVoice();say('Hello Livia! Can you hear me?')};
- $('gProg').onclick=()=>openProgress();$('gtest').onclick=()=>{chime([784,988,1175]);setTimeout(()=>say('Hello Livia! Can you hear me?'),500)};
+ $('gProg').onclick=()=>openProgress();$('gSafe').onclick=()=>openBackup();$('gtest').onclick=()=>{chime([784,988,1175]);setTimeout(()=>say('Hello Livia! Can you hear me?'),500)};
  $('devOn').onclick=()=>{try{localStorage.setItem('lw.dev','1')}catch(e){}document.body.classList.add('dev');grownPanel()};
  $('devOff').onclick=()=>{try{localStorage.removeItem('lw.dev')}catch(e){}document.body.classList.remove('dev');grownPanel()};
  $('gdone').onclick=()=>{$('grown').hidden=true;if(!$('worlds').hidden)openWorlds();if(!$('map').hidden)openMap()};
