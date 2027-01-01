@@ -143,7 +143,7 @@ function accPick(a,b){const W=accWorn();
  if(!accOwn(a)){
   if(save.coins<a.price){noFx(b);$('rtip').textContent=`You have ${save.coins} coins. You need ${a.price-save.coins} more! Play a level to earn some.`;asking=null;drawWard();return}
   if(asking!==a.id){asking=a.id;chime([988,1175]);$('rtip').textContent=`The ${a.n} costs ${a.price} coins. Tap it again to buy it!`;drawWard();return}
-  const before=save.coins;save.items=[...(save.items||[]),a.id];asking=null;let left=a.price;const tick=()=>{if(left-->0){save.coins--;$('cnt').textContent=save.coins;setTimeout(tick,40)}else keep()};tick();
+  const before=save.coins||0;if(!spendCoins(a.price,40)){asking=null;drawWard();return}save.items=[...(save.items||[]),a.id];asking=null;
   chime([784,988,1175,1568,1976]);coinRain(8);$('rtip').textContent=`You bought it! You had ${before} coins. ${before} take away ${a.price} is ${before-a.price}.`;accSwap(a);W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;keep();drawDoll();drawWard();return}
  asking=null;if(W[a.id]){delete W[a.id];if(accSel===a.id)accSel=null;$('rtip').textContent='Taken off. Try something else!';chime([988,784])}
  else{accSwap(a);W[a.id]={x:a.x,y:a.y,w:a.w,f:0};accSel=a.id;$('rtip').textContent=`Lovely! Drag the ${a.n.toLowerCase()} to move it.`;chime([1319,1760]);const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,8)}
@@ -332,8 +332,7 @@ $('items').onclick=e=>{
  if(it.lv){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);$('rtip').textContent=`This is a special prize. Finish ${it.world?it.world+'\'s ':''}Level ${it.lv} to win it!`;return}
  if(save.coins<it.price){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);$('rtip').textContent=`You have ${save.coins} coins. You need ${it.price-save.coins} more! Play a level to earn some.`;asking=null;drawWard();return}
  if(asking!==it.id){asking=it.id;chime([988,1175]);$('rtip').textContent=`The ${it.n} costs ${it.price} coins. Tap it again to buy it!`;drawWard();return}
- const before=save.coins;save.items=[...(save.items||[]),it.id];w[it.cat==='jewel'?'jewel':it.cat]=it.cat==='jewel'?[...w.jewel,it.id]:it.id;asking=null;
- let left=it.price;const tick=()=>{if(left-->0){save.coins--;$('cnt').textContent=save.coins;setTimeout(tick,40)}else keep()};tick();
+ const before=save.coins||0;if(!spendCoins(it.price,40)){asking=null;drawWard();return}save.items=[...(save.items||[]),it.id];w[it.cat==='jewel'?'jewel':it.cat]=it.cat==='jewel'?[...w.jewel,it.id]:it.id;asking=null;
  chime([784,988,1175,1568,1976]);coinRain(8);const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,16);
  $('rtip').textContent=`You bought it! You had ${before} coins. ${before} take away ${it.price} is ${before-it.price}.`;
  drawDoll();drawWard();
