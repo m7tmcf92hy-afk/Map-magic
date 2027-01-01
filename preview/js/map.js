@@ -113,7 +113,7 @@ function grownPanel(){
   <div class="grow"><b>Maths</b>${seg('math',[['auto','Auto'],['gentle','Easier'],['std','Standard'],['hard','Harder']])}
    <p class="gnote">Auto makes the sums and counting easier after a few mistakes, and steps them up (bigger numbers) after two perfect games in a row. ${st.math==='auto'?`Right now it is at ${EASEW(save.ease.math)}.`:''} Easier, Standard and Harder stay put until you change them.</p></div>
   <div class="grow"><b>Spelling</b>${seg('spell',[['auto','Auto'],['help','Extra help'],['std','Standard']])}
-   <p class="gnote">Auto gives fewer letter tiles and more hints after mistakes, and adds extra tricky tiles after two perfect games in a row. Extra help gives fewer tiles and puts the first letter in. ${st.spell==='auto'?`Right now it is at ${EASEW(save.ease.spell)}.`:''}</p></div>
+   <p class="gnote">Auto gives fewer letter tiles and more hints after mistakes, and adds extra tricky tiles after two perfect games in a row. In Livia's worlds the extra tiles are easy-to-mix-up letters, and each game adds two longer challenge words, one with her next new sound (not on Extra help or when it has stepped down to easier). Extra help gives fewer tiles and puts the first letter in. ${st.spell==='auto'?`Right now it is at ${EASEW(save.ease.spell)}.`:''}</p></div>
   <div class="grow"><b>Reading</b>${seg('tapAll',[['false','Only longer words can be tapped'],['true','Any word can be tapped']])}
    <p class="gnote">Turn on "any word" on days she needs more help reading the story. Any word also becomes tappable by itself when the reading games step down to easier.</p></div>
   <div class="grow"><b>Read instructions aloud</b>${seg('readAloud',[['true','On'],['false','Off']])}
