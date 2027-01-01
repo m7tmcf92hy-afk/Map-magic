@@ -23,6 +23,9 @@ function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replac
  if(missed)tw[w]={b:0,due:now+DAYMS*.8,miss:((e&&e.miss)||0)+1};
  else if(e&&e.due<=now){e.b++;if(e.b>=BOX.length){delete tw[w];if(!save.mastered.includes(w))save.mastered.push(w)}else e.due=now+BOX[e.b]*DAYMS*.95}
  played();keep()}
+function noteSnd(pat,word,ok){if(DEV())return;const s=ST();if(!s.swFrom)s.swFrom=today();s.sd=s.sd||{};s.sd[pat]=today();
+ const w=String(word||'').toLowerCase().replace(/[^a-z']/g,'');if(w){s.sw=s.sw||{};const m=s.sw[pat]=s.sw[pat]||{},v=m[w]||[0,0];v[ok?0:1]++;m[w]=v}
+ noteStat('snd',pat,ok)}
 function noteStat(kind,key,ok){if(DEV())return;const s=ST();if(kind==='rd'){s.rd=s.rd||[0,0];s.rd[ok?0:1]++}else{const v=s[kind][key]||[0,0];v[ok?0:1]++;s[kind][key]=v}played();keep()}
 const dueWords=()=>{ST();const now=Date.now();return Object.keys(save.tw).filter(w=>save.tw[w].due<=now).sort((a,b)=>save.tw[a].due-save.tw[b].due)};
 const LIV_W=['egypt','sissi','spooky','bobbin','goldsilver','starsky','snow','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle','league','monster','myth','mutant','slime','stinky','bugs','lava','ghost','junk','deepsea','fungus','hyena'];
@@ -104,6 +107,29 @@ function openStickers(){
 }
 
 // ---------- grown-ups progress page ----------
+// School order (NSW Year 1, as in the phonics plan) for "coming up next" on Livia's page. Each entry is one sound and the spellings the game uses for it.
+const SND_NEXT=[['igh',['igh','ie','i_e']],['ay',['ay','ai','a_e']],['ee',['ee','ea']],['oa',['oa','o_e']],['oo (moon)',['oo','ew','ue']],['ar',['ar']],['or',['or','ore','aw']],['er',['er','ir','ur']],['ow (cow)',['ow','ou']],['oy',['oy','oi']],['air',['air','are']],['ear',['ear']]];
+function sndGlance(o,ron,boy){
+ const s=o.st||{},snd=s.snd||{},sw=s.sw||{},sd=s.sd||{},he=boy?'he':'she',She=boy?'He':'She',her=boy?'his':'her';
+ const n=v=>v[0]+v[1],pc=v=>n(v)?Math.round(100*v[0]/n(v)):null;
+ const when=d=>{if(!d)return '';const t=today(),y=today(new Date(Date.now()-DAYMS));if(d===t)return 'today';if(d===y)return 'yesterday';const x=new Date(d+'T12:00:00');return (Date.now()-x.getTime()<6*DAYMS)?x.toLocaleDateString(undefined,{weekday:'long'}):x.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+ const missed=k=>Object.entries(sw[k]||{}).filter(([w,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]||a[0].localeCompare(b[0])).slice(0,6).map(([w])=>w);
+ const ch=(k,v,c)=>{const p=pc(v),l=when(sd[k]);return `<span class="pchip" style="--c:${c}"><b>${esc(k)}</b> ${p===null?'–':p+'%'}<em>${n(v)} ${n(v)===1?'try':'tries'}${l?' · '+l:''}</em></span>`};
+ const G={nail:[],there:[],tricky:[],few:[]};
+ Object.entries(snd).forEach(([k,v])=>{if(!n(v))return;const p=pc(v);(n(v)<3?G.few:p>=85?G.nail:p>=70?G.there:G.tricky).push([k,v])});
+ G.nail.sort((a,b)=>pc(b[1])-pc(a[1]));G.there.sort((a,b)=>pc(a[1])-pc(b[1]));G.tricky.sort((a,b)=>pc(a[1])-pc(b[1]));
+ const row=([k,v],c)=>{const m=missed(k);return `<div class="psrow">${ch(k,v,c)}<span class="psmiss">${m.length?'Missed: '+m.map(esc).join(', '):(s.swFrom?'No missed words recorded yet':'')}</span></div>`};
+ const grp=(title,list,body)=>list.length?`<h5 class="psg">${title}</h5>${body}`:'';
+ let h='';
+ if(!Object.keys(G).some(g=>G[g].length))h+=`<p class="pnote">Nothing yet. Sounds show up here once ${he} has done a sound lesson.</p>`;
+ h+=grp('✅ Nailed it',G.nail,`<div class="pchips">${G.nail.map(e=>ch(e[0],e[1],'#2ea86a')).join('')}</div>`);
+ h+=grp('⚠️ Trips '+(boy?'him':'her')+' up',G.tricky,G.tricky.map(e=>row(e,'#d8483a')).join(''));
+ h+=grp('🙂 Getting there',G.there,G.there.map(e=>row(e,'#e8a020')).join(''));
+ h+=grp('🌱 Only tried a little',G.few,`<div class="pchips">${G.few.map(e=>ch(e[0],e[1],'#999')).join('')}</div>`);
+ if(!ron){const up=SND_NEXT.filter(([lab,sp])=>!sp.some(x=>snd[x]&&n(snd[x]))).slice(0,4);
+  if(up.length)h+=`<h5 class="psg">🔜 Coming up next</h5><div class="pchips">${up.map(([lab,sp])=>`<span class="pchip psup"><b>${esc(lab)}</b>${sp.length>1||sp[0]!==lab?`<em>${sp.map(esc).join(', ')}</em>`:''}</span>`).join('')}</div><p class="pnote">The next sounds in the NSW school order that ${he} hasn't practised in the game yet.</p>`}
+ h+=`<p class="pnote">Nailed: right first time at least 85% of the time (3 tries or more). Trips ${boy?'him':'her'} up: under 70%. ${s.swFrom?`The missed words have been recorded since ${esc(when(s.swFrom)==='today'?'today':new Date(s.swFrom+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long'}))}, so that list grows as ${he} plays.`:`From now on the game also notes which words ${he} misses in each sound, so next to each tricky sound you'll see the words that caught ${her==='her'?'her':'him'} out.`}</p>`;
+ return `<div class="psec psnd"><h4>🔤 Sounds: nailed and tricky</h4>${h}</div>`}
 function openProgress(){
  const kid=n=>{let o={};try{o=JSON.parse(localStorage.getItem('lw.'+n)||'{}')}catch(e){}ST(o);return o};
  const pc=([a,b])=>a+b?Math.round(100*a/(a+b)):null,col=p=>p===null?'#bbb':p>=85?'#2ea86a':p>=65?'#e8a020':'#d8483a';
@@ -113,14 +139,13 @@ function openProgress(){
  const mins=o=>{const m=o.st.min||{};const td=m[today()]||0;let wk=0;for(let i=0;i<7;i++)wk+=m[today(new Date(Date.now()-i*DAYMS))]||0;return wk?`<p class="pnote">About ${td} minute${td===1?'':'s'} today and ${wk} in the last 7 days. Only time spent tapping counts.</p>`:''};
  const body=n=>{const o=kid(n),s=o.st,ron=n==='ronan',cus=n!=='livia'&&n!=='ronan',pp=cus?(PL().find(x=>x.id===n)||{}):null,boy=ron||(cus&&pp.kid==='boy'),pnm=cus?(pp.name||'This player'):ron?'Ronan':'Livia',ws=cus?[...LIV_W,...RON_W]:ron?RON_W:LIV_W;let h='';
   {const R=litReport(o,ron,pnm,boy);h+=`<div class="psec lit"><h4>📖 Reading report</h4>${R.html}<button type="button" class="lcopy" data-copy="${esc(R.text)}">Copy report</button></div>`}
+  if(!ron)h+=sndGlance(o,false,boy);
   h+=sec('Days played',days(o)+mins(o));
   {const ez=o.ease||{},lv=k=>{const e=ez[k]||0;return `<span class="pchip" style="--c:${e<0?'#2e7ad8':e>0?'#e8a020':'#2ea86a'}"><b>${{math:'Maths',spell:'Spelling',read:'Reading',name:'Names'}[k]}</b> ${EASEW(e)}</span>`};h+=sec('Level right now',`<div class="pchips">${(ron?['math','read','name']:['math','spell','read']).map(lv).join('')}</div><p class="pnote">The app steps down after a game with a few mistakes, and steps up after two perfect games in a row. You can fix maths or spelling in Settings.</p>`)}
   h+=sec('Worlds',ws.map(w=>{const W=WORLDS[w];if(!W)return '';const t=W.levels.length,d=Math.min(o[WKEY[w]]||0,t);return `<div class="pwb"><span class="pwn">${esc(W.mapTitle)}</span><span class="pwt"><span class="pwf" style="width:${100*d/t}%"></span></span><span class="pwc">${d}/${t}</span></div>`}).join('')+`<p class="pnote">${o.coins||0} coins · ${(o.items||[]).length} prizes</p>`);
   if(!ron){const HW=hwList('livia'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps; new ones are added as she learns them.</p>')}
-  if(!ron){const snd=Object.entries(s.snd).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101));
-   h+=sec('Phonics sounds',snd.length?`<div class="pchips">${snd.map(([k,v])=>chip(k,v)).join('')}</div><p class="pnote">How often she picked the right word first time in the sound lesson. Trickiest first.</p>`:'<p class="pnote">Nothing yet. Sounds show up here once she has done a sound lesson.</p>')}
   if(ron||cus){{const R=o.rph||{s:0,w:0},k=Math.min(R.s||0,RPH.length-1);h+=sec('Phonics ladder',`<div class="pladder">${RPH.map((p,i)=>`<span class="${i<k?'k':i===k?'c':''}">${esc(p.pat)}</span>`).join('')}</div><p class="pnote">One sound lesson at the start of each dino and monster level, in the usual school phonics order. Green: learned. Orange: learning now (${esc(RPH[k].pat)}, ${R.w||0} of 2 good lessons done). Grey: still to come.</p>`)}
-   if(ron){const sd=Object.entries(s.snd).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101));if(sd.length)h+=sec('Phonics sounds',`<div class="pchips">${sd.map(([k,v])=>chip(k,v)).join('')}</div><p class="pnote">How often he picked the right word first time in the sound lesson. Trickiest first.</p>`)}
+   if(ron&&Object.keys(s.snd).length)h+=sndGlance(o,true,true);
    const nm=Object.entries(s.nm).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101)).slice(0,10);
    h+=sec('Creature names',nm.length?`<div class="pchips">${nm.map(([k,v])=>chip(SPECIES[k]?SPECIES[k].n:k,v)).join('')}</div><p class="pnote">Trickiest names first.</p>`:'<p class="pnote">Nothing yet.</p>');
    if(!cus){const HW=hwList('ronan'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps. New words are added as old ones are learned. Heart words are marked with a little heart in his stories.</p>')}

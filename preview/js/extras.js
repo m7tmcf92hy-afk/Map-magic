@@ -42,7 +42,7 @@ function sndGame(pg){
   const hear=()=>say(ask,.8);$('sdhear').onclick=hear;later(hear,300);
   $('tip').textContent=typeB?'Say the word slowly. Which sound do you hear?':`${P.rule}`;
   pg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=b.dataset.a;
-   if(v===ans){b.classList.add('ok');okFx(b);noteStat('snd',P.pat,miss===0);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);const msg=typeB?`Yes! ${word} has the ${P.pat} sound!`:`Yes! ${ans} has the ${P.pat} sound!`;$('tip').textContent=msg;say(typeB?`Yes! ${word}. ${P.sound.split(',')[0]}!`:`Yes! ${ans}!`,.85);r++;if(r<R)later(round,1700);else gWin(`You know your sounds, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm)}
+   if(v===ans){b.classList.add('ok');okFx(b);noteSnd(P.pat,typeB?word:ans,miss===0);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);const msg=typeB?`Yes! ${word} has the ${P.pat} sound!`:`Yes! ${ans} has the ${P.pat} sound!`;$('tip').textContent=msg;say(typeB?`Yes! ${word}. ${P.sound.split(',')[0]}!`:`Yes! ${ans}!`,.85);r++;if(r<R)later(round,1700);else gWin(`You know your sounds, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm)}
    else{miss++;tm++;noFx(b);if(!typeB)say(v,.8);$('tip').textContent=typeB?`Listen again: ${word}. Can you hear ${P.pat}?`:`That word is ${v}. Look for the letters ${P.pat}!`;
     if(miss>=2){const h=pg.querySelector(`[data-a="${CSS.escape(ans)}"]`);if(h)h.classList.add('hint')}}})};
  round();

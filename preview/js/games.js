@@ -116,7 +116,7 @@ function phonGame(pg){
   pg.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
    if(b.dataset.o===w){
     tmiss+=Math.min(miss,1);b.classList.add('ok');b.innerHTML=mark(w);const rc=b.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,12);chime([784,988,1175]);
-    pg.querySelectorAll('[data-o]').forEach(x=>x.onclick=null);r++;noteWord(w,miss>0);noteStat('snd',P.pat,miss===0);$('tip').textContent=`Yes! ${w} has the ${P.pat} sound!`;
+    pg.querySelectorAll('[data-o]').forEach(x=>x.onclick=null);r++;noteWord(w,miss>0);noteSnd(P.pat,w,miss===0);$('tip').textContent=`Yes! ${w} has the ${P.pat} sound!`;
     if(r<P.check.length)later(round,1400);
     else later(()=>{coinRain(12);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;let up=false;if(RON()){const R=save.rph=save.rph||{s:0,w:0};if(RPH[R.s||0]===P){if(tmiss<=1)R.w=(R.w||0)+1;if(R.w>=2&&(R.s||0)<RPH.length-1){R.s=(R.s||0)+1;R.w=0;up=true}}keep()}$('tip').textContent=up?`You know the ${P.pat} sound! Next time you will learn a NEW sound: ${RPH[save.rph.s].pat}!`:`You know the ${P.pat} sound now! Look out for it in the story. Tap Next to start.`;if(up)say(`Well done! Next time, a new sound: ${RPH[save.rph.s].sound}!`,.9)},1200);
    } else {
