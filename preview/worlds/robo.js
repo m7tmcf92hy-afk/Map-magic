@@ -52,7 +52,7 @@ Object.assign(art,{
  rb19:()=>`${SPACE()}${STATION(300,120,1.1)}<g transform="rotate(180 200 280)">${D('rhampho',130,220,140,{size:1.4})}</g>${D('quetzal',320,200,240,{size:1.1})}`,
  rb20:()=>`${SPACE()}${PROP('prop_satellite',185,107,230,' transform="rotate(15 300 160)"')}${D('pteranodon',40,180,240,{size:1.2})}${D('rhampho',360,240,140,{size:1.4})}<text x="360" y="80" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#ffe14a">Zap, click!</text>`,
  rb21:()=>`${SPACE()}${STATION(300,100,1)}${D('goldquetz',100,140,400,{size:1.1})}${BOLT(40,280,110)}`,
- rb22:()=>`${SPACE()}${STATION(300,200,1.3)}<g transform="translate(140 300)"><rect x="-20" y="-40" width="40" height="70" rx="16" fill="#5a7ab8"/><circle cy="-56" r="18" fill="#f4d2b8"/><path d="M-20 -50 H20" stroke="#5a7ab8" stroke-width="4"/></g>`
+ rb22:()=>`${SPACE()}${STATION(300,200,1.3)}${PROP('robo_astronaut',26,152,140)}`
 });
 const BLEVEL2={title:'Storm Clouds',count:35,countStyle:'gear',winText:'You found all<br>the gears!',item:ITEM_BATT,noBig:true,pet:{id:'sparkyS',n:'Sparky',w:100,h:62},names:['tapejara','dimorpho','rhampho','pteranodon','quetzal','pterodactyl'],pages:[
  {t:'Beep, beep! A big storm is coming. Whoosh!',a:'rb7'},

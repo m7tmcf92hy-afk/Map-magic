@@ -8,7 +8,7 @@ Object.assign(art,{
  mt3:()=>`${SCAVE()}${D('skulk',300,180,200,{size:1.4})}${BRAM(130,190,160)}<g fill="#9ad8ff" opacity=".7"><circle cx="120" cy="80" r="4"/><circle cx="480" cy="70" r="4"/></g><text x="420" y="300" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#9ad8ff">drip, drip</text>`,
  mt4:()=>`${SCAVE()}${D('troll',150,40,330,{size:1.1})}<text x="380" y="90" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="#c8d8e8">Snore!</text>${BRAM(430,250,110)}${D('skulk',500,280,90,{size:1.4})}`,
  mt5:()=>`${SCAVE()}<circle cx="300" cy="320" r="40" fill="#ffe98a" opacity=".3"/>${PROP('rprop_ring',272,296,56)}${D('skulk',180,140,240,{size:1.4})}${BRAM(380,200,150)}`,
- mt6:()=>`<rect width="600" height="420" fill="#ffd8a8"/><path d="M0 330 Q300 300 600 330 V420 H0Z" fill="#7a8a6a"/>${D('troll',120,60,300,{size:1.1,col:'#9a9a9a'})}<text x="390" y="300" font-family="Nunito,sans-serif" font-weight="900" font-size="28" fill="#5a4a3a">Stone!</text>`
+ mt6:()=>`<rect width="600" height="420" fill="#ffd8a8"/><path d="M0 330 Q300 300 600 330 V420 H0Z" fill="#7a8a6a"/>${PROP('shadow_troll',100,76,250)}<text x="390" y="300" font-family="Nunito,sans-serif" font-weight="900" font-size="28" fill="#5a4a3a">Stone!</text>`
 });
 const MLEVEL1={title:"Skulk's Cave",count:30,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_TREAS,noBig:true,pet:{id:'skulkS',n:'Skulk',w:76,h:60},names:['skulk','troll','orc','goblin','rider','warg','babydragon','wyvern','firedragon'],
   pages:[
