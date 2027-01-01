@@ -59,6 +59,12 @@ Progress is saved in the iPad's browser (local storage), under names that start 
 
 On Jan 1, 2027 Livia and Ronan were given a one-time gift of 200 coins each (in `load()` in `js/core.js`). The save field `gift2027` marks that a save has had it, so it never runs twice. Use a new field name for any later gift.
 
+## The grown-ups progress page
+
+Grown-ups, then "See progress", opens `openProgress()` in `js/progress.js`, with one tab per child. Near the top, "Sounds: nailed and tricky" (`sndGlance()`) groups each phonics sound by how often the child picked the right word first time: nailed (85% or more, at least 3 tries), trips them up (under 70%), getting there, and only tried a little. For Livia it also lists the next sounds in the NSW school order that she hasn't practised yet (`SND_NEXT`).
+
+Since Jan 2027 every sound game calls `noteSnd(sound, word, rightFirstTime)` instead of `noteStat('snd', ...)`. Besides the old totals in `st.snd`, it keeps, inside each player's save: `st.sw[sound][word] = [right first time, missed]`, `st.sd[sound]` = the day the sound was last practised, and `st.swFrom` = the day this recording started. The page shows the missed words next to each tricky sound. New sound games should call `noteSnd` too.
+
 ## Backups (Keep saves safe)
 
 Grown-ups, then "Keep saves safe (backup)", opens `js/backup.js`. It can:
