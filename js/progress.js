@@ -25,8 +25,8 @@ function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replac
  played();keep()}
 function noteStat(kind,key,ok){if(DEV())return;const s=ST();if(kind==='rd'){s.rd=s.rd||[0,0];s.rd[ok?0:1]++}else{const v=s[kind][key]||[0,0];v[ok?0:1]++;s[kind][key]=v}played();keep()}
 const dueWords=()=>{ST();const now=Date.now();return Object.keys(save.tw).filter(w=>save.tw[w].due<=now).sort((a,b)=>save.tw[a].due-save.tw[b].due)};
-const LIV_W=['egypt','sissi','spooky','bobbin','goldsilver','starsky','snow','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle','league','monster','myth','mutant','slime','stinky','bugs','ghost','junk'];
-const WKEY={snow:'sqw',starsky:'ssw',goldsilver:'gsw',bobbin:'bbw',egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml',ice:'il',battle:'xl',league:'lgl',monster:'msl',myth:'myl',mutant:'mzl',slime:'slm',stinky:'swk',bugs:'bgk',ghost:'ghk',junk:'jnk'};
+const LIV_W=['egypt','sissi','spooky','bobbin','goldsilver','starsky','snow','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle','league','monster','myth','mutant','slime','stinky','bugs','ghost','junk','deepsea'];
+const WKEY={snow:'sqw',starsky:'ssw',goldsilver:'gsw',bobbin:'bbw',egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml',ice:'il',battle:'xl',league:'lgl',monster:'msl',myth:'myl',mutant:'mzl',slime:'slm',stinky:'swk',bugs:'bgk',ghost:'ghk',junk:'jnk',deepsea:'dsk'};
 const livWords=()=>{const s=new Set();LIV_W.forEach(w=>(WORLDS[w]&&WORLDS[w].levels||[]).forEach(l=>{if(l.phon){(l.phon.words||[]).forEach(x=>s.add(String(x).toLowerCase()));(l.phon.check||[]).flat().forEach(x=>s.add(String(x).toLowerCase()))}}));return [...s].filter(x=>/^[a-z]+$/.test(x))};
 function startReview(){const due=dueWords().slice(0,6);if(!due.length){openCorner();return}lastG='review';
  const pool=RON()?CVCW:livWords();

@@ -13,7 +13,7 @@ function battleGame(pg){
   if(picking)pickBox();else ask()};
  const pickBox=()=>{const box=$('bq');const left=A.map((sp,i)=>i).filter(i=>!aOut.has(i));
   box.innerHTML=`<div class="beq">Who will fight ${esc(SPECIES[B[ib]].n)}?</div><div class="bans bpicks">${left.map(i=>`<button class="stone bpk" type="button" data-pk="${i}"><svg viewBox="0 30 300 190">${drawDino(A[i],{})}</svg><span>${esc(SPECIES[A[i]].n)}</span></button>`).join('')}</div>`;
-  $('tip').textContent='Pick your fighter! Tap a dinosaur from your team.';later(()=>say(`Pick your fighter! Who will fight ${SPECIES[B[ib]].n}?`,.9),300);
+  $('tip').textContent=`Pick your fighter! Tap a ${world==='deepsea'?'sea creature':'dinosaur'} from your team.`;later(()=>say(`Pick your fighter! Who will fight ${SPECIES[B[ib]].n}?`,.9),300);
   box.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>choose(+b.dataset.pk))};
  const choose=i=>{ia=i;ha=HPA;picking=false;chime([659,880]);say(`Go, ${SPECIES[A[i]].n}!`,.9);draw()};
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),shuf=a=>a.sort(()=>Math.random()-.5);
