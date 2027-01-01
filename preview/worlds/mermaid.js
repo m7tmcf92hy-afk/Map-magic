@@ -9,9 +9,9 @@ Object.assign(art,{
  mm1:()=>`<rect width="600" height="420" fill="#bfe6f7"/><circle cx="500" cy="70" r="40" fill="#fff1a8"/><path d="M0 200 H600 V420 H0Z" fill="#3a8ad8"/><path d="M0 330 Q300 300 600 330 V420 H0Z" fill="#f3e2b0"/>${LIVM(250,120,100)}${[[200,180],[360,190],[300,150]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#fff"/>`).join('')}`,
  mm2:()=>`${LAGOON()}${MCOR(280,40,180)}${LIVM(100,140,100)}<use href="#seahorseS" x="470" y="200" width="60" height="82"/>`,
  mm3:()=>`${LAGOON()}${MCOR(300,50,160)}${LIVM(120,130,100)}<use href="#seahorseS" x="220" y="250" width="56" height="77"/><text x="420" y="110" font-family="Nunito,sans-serif" font-weight="900" font-size="28" fill="#fff">A clue!</text>`,
- mm4:()=>`${LAGOON()}${CLAM(400,330,1.4)}<g transform="translate(400 290)"><path d="M-24 0 L-16 -20 L-8 -6 L0 -26 L8 -6 L16 -20 L24 0Z" fill="#fffaf0" stroke="#e8d8c8" stroke-width="2"/></g><g data-swap="crab">${CRAB(400,300,.9)}</g>${LIVM(100,130,100)}${MCOR(220,60,130)}`,
+ mm4:()=>`${LAGOON()}${CLAM(400,330,1.4)}${PROP('mermaid_pearl_crown',370,248,60)}<g data-swap="crab">${CRAB(400,300,.9)}</g>${LIVM(100,130,100)}${MCOR(220,60,130)}`,
  mm5:()=>`${LAGOON()}<g opacity=".35">${['#ff7ab0','#b88aff','#5ab8ff'].map((c,i)=>`<circle cx="300" cy="300" r="${260-i*50}" fill="${c}"/>`).join('')}</g>${MCOR(270,50,160)}${LIVM(100,130,100)}<g data-swap="crab">${CRAB(470,340,.8)}</g><use href="#seahorseS" x="440" y="180" width="56" height="77"/>`,
- mm6:()=>`${LAGOON()}${PROP('prop_coral',130,200,130)}${PROP('prop_coral',250,180,150)}${PROP('prop_coral',380,205,125)}<g fill="#ffcf4a">${[[150,200],[460,220],[260,160]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="10"/><path d="M${x-18} ${y} l-12 -8 v16Z"/>`).join('')}</g>`
+ mm6:()=>`${LAGOON()}${PROP('prop_coral',130,200,130)}${PROP('prop_coral',250,180,150)}${PROP('prop_coral',380,205,125)}${[[150,200],[460,220],[260,160]].map(([x,y])=>PROP('mermaid_small_fish',x-30,y-26,60)).join('')}`
 });
 const MROOM=`<rect width="400" height="500" fill="#effafa"/><g fill="#d4f0ee">${[0,1,2,3,4,5].map(i=>`<rect x="${i*70}" y="0" width="30" height="380"/>`).join('')}</g><rect width="400" height="30" fill="#0e3a48"/><rect y="380" width="400" height="120" fill="#f3e2b0"/>`;
 const MMLEVEL1={title:'The Coral Kingdom',count:90,countStyle:'shell',winText:'You found all<br>the shells!',item:ITEM_PEARL,pages:[
@@ -48,7 +48,7 @@ Object.assign(art,{
  mm13:()=>`${PALACE()}<g data-swap="starfish">${STARF(420,360,1.4)}</g>${MCOR(60,80,130)}${LIVM(200,150,90)}<text x="360" y="300" font-family="Nunito,sans-serif" font-weight="900" font-size="24" fill="#fff">The key!</text>`,
  mm14:()=>`${SHORE()}<g data-swap="crab">${CRAB(140,330,.9)}</g><g transform="translate(460 290)"><circle r="10" fill="none" stroke="#ffd34a" stroke-width="5"/><path d="M10 0 H40 M30 0 V10 M36 0 V8" stroke="#ffd34a" stroke-width="5"/><circle r="24" fill="#ffd34a" opacity=".25"/></g>${LIVM(260,150,90)}`,
  mm15:()=>`${PALACE()}${PROP('prop_giftbox',252,232,96)}${MCOR(260,60,130)}${MCOR(60,110,110)}${LIVM(430,150,90)}${NOTES(100,90)}`,
- mm16:()=>`${PALACE()}${LIVM(240,110,110)}<g transform="translate(240 90) scale(.9) translate(-120 -40)">${ART.shellcrown()}</g>${MCOR(60,100,110)}${MCOR(420,100,110)}`,
+ mm16:()=>`${PALACE()}${LIVM(240,110,110)}${PROP('mermaid_shell_crown',268,72,64)}${MCOR(60,100,110)}${MCOR(420,100,110)}`,
  mm17:()=>`${DEEP()}${D('bluewhale',100,90,420,{size:1})}${LIVM(60,240,70)}${MCOR(480,190,90)}<text x="300" y="80" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#e8f4ff">Ooooo-oooo</text>`,
  mm18:()=>`${DEEP()}${D('bluewhale',60,60,480,{size:1})}${LIVM(80,250,70)}${MCOR(460,220,90)}`,
  mm19:()=>`${DEEP()}${MCOR(60,90,120)}${LIVM(220,130,80)}<g data-swap="dolphin">${DOLPH(420,150,.9)}</g><use href="#seahorseS" x="340" y="250" width="50" height="68"/>${NOTES(120,90)}${NOTES(380,70)}`,
