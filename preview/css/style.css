@@ -750,3 +750,16 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 .ltile{font:900 clamp(52px,10vw,96px) Nunito,sans-serif;min-width:clamp(70px,13vw,120px);padding:4px 10px;border:0;border-radius:20px;background:#fff;color:#3a2a4a;box-shadow:0 6px 0 rgba(0,0,0,.12);cursor:pointer}.ltile.on{background:#fff6c8}
 .bpics{display:flex;justify-content:center;gap:clamp(10px,2.4vw,24px);flex-wrap:wrap;margin-top:8px}.bpics[hidden]{display:none}
 .bpic{font-size:clamp(56px,11vw,100px);line-height:1.1;background:#fff;border:0;border-radius:24px;padding:6px 18px;box-shadow:0 6px 0 rgba(0,0,0,.1);cursor:pointer}.bpic.ok{background:#d8f5d0}.bpic.hint{outline:5px solid #ffcf4a;animation:glow 1s infinite}.bpic.no{animation:wob .4s}.ltile.pop{animation:pop .3s}
+/* --- who's-playing screen (Jan 2027): stack the logo, heading, cards and Add button in one column with set sizes, so nothing overlaps on iPad Safari --- */
+#players{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(12px,2.6vh,32px)}
+#players::before,#players::after{content:"";flex:1 0 0;min-height:0}
+#players>*{flex:none;position:relative}
+#players .logo{display:block;--lw:min(480px,80vw,48vh);width:var(--lw);height:calc(var(--lw) * 220 / 520);aspect-ratio:520/220;max-width:none}
+#players h1{display:block;position:relative;z-index:1}
+#players .cards{width:100%;align-items:stretch}
+#players .pc{align-content:start}
+#players .pc svg{display:block;width:100%;height:min(28vh,260px)}
+#players .cards.many .pc svg{height:min(22vh,200px)}
+@media (max-width:600px){#players .logo{--lw:min(300px,68vw,40vh)}#players .pc svg{height:min(20vh,200px)}#players .cards.many .pc svg{height:min(15vh,140px)}}
+@media (max-width:600px) and (max-height:760px){#players .logo{--lw:min(240px,58vw,34vh)}#players .pc svg{height:15vh}}
+@media (max-height:500px){#players .logo{display:none}#players .pc svg{height:24vh}}
