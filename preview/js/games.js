@@ -61,8 +61,16 @@ function readGame(pg){
  const round=()=>{
   const o=pick(objs),rel=rel0(o);
   function rel0(o){return pick(RO()[o].rels||rels)}
-  const opts=[[o,rel]];
-  while(opts.length<3){const c=Math.random()<.5?[o,pick(rels.filter(x=>!(o==='ship'&&x==='on')))]:[pick(objs.filter(x=>x!==o)),rel];if((RO()[c[0]].rels||rels).includes(c[1])&&!opts.some(p=>p[0]===c[0]&&p[1]===c[1]))opts.push(c)}
+  const opts=[[o,rel]],okR=c=>(RO()[c[0]].rels||rels).includes(c[1]);
+  // wrong pictures: the same thing in another place, or another thing in the same place.
+  // Some things allow only one such picture (a column, rock or toadstool can only be "on" or "by"),
+  // so then add another thing in another place too, rather than looping forever.
+  const near=[...rels.filter(x=>x!==rel&&!(o==='ship'&&x==='on')).map(x=>[o,x]),...objs.filter(x=>x!==o).map(x=>[x,rel])].filter(okR);
+  if(near.length<2){
+   near.forEach(c=>opts.push(c));
+   const far=[];objs.filter(x=>x!==o).forEach(x=>(RO()[x].rels||rels).forEach(y=>{if(y!==rel)far.push([x,y])}));
+   while(opts.length<3&&far.length)opts.push(far.splice(Math.floor(Math.random()*far.length),1)[0]);
+  } else while(opts.length<3){const c=Math.random()<.5?[o,pick(rels.filter(x=>!(o==='ship'&&x==='on')))]:[pick(objs.filter(x=>x!==o)),rel];if(okR(c)&&!opts.some(p=>p[0]===c[0]&&p[1]===c[1]))opts.push(c)}
   opts.sort(()=>Math.random()-.5);
   pg.innerHTML=`<div class="ad"><p class="text" style="text-align:center">${PN} is ${rel} the ${o}.</p>
    <div class="rpics">${opts.map(([a,b])=>`<button class="rp" type="button" data-o="${a}" data-r="${b}"><svg viewBox="0 0 200 160">${rscene(a,b)}</svg></button>`).join('')}</div>
