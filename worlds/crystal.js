@@ -47,11 +47,11 @@ Object.assign(art,{
  cv11:()=>`${CAVE()}${DIGBY(60,290,100)}${DIGBY(440,290,90)}${OPAL(250,70,150)}<use href="#livS2" x="160" y="170" width="80" height="150"/>`,
  cv12:()=>`${LAKE()}<use href="#livS2" x="140" y="170" width="86" height="161"/>${OPAL(340,90,130)}`,
  cv13:()=>`${LAKE()}${PROP('prop_raft',175,215,210)}<use href="#livS2" x="240" y="210" width="60" height="113"/>${DIGBY(310,270,60)}`,
- cv14:()=>`${LAKE()}<g transform="translate(300 330)"><path d="M-40 0 Q0 -30 40 0 Q0 30 -40 0Z" fill="#e8f8ff" stroke="#7ad8e8" stroke-width="3"/><path d="M-40 0 L-60 -16 L-60 16Z" fill="#c8f4ff"/><circle cx="20" cy="-4" r="4" fill="#3a2a8a"/></g>${OPAL(420,80,120)}<use href="#livS2" x="90" y="160" width="80" height="150"/>`,
- cv15:()=>`${LAKE()}<svg x="230" y="130" width="120" height="225" viewBox="0 0 160 300" style="overflow:visible"><g transform="translate(-40 0)">${ART.crystalwings()}</g><use href="#livS2" width="160" height="300"/></svg>${OPAL(420,90,110)}`,
+ cv14:()=>`${LAKE()}${PROP('crystal_fish',236,278,124)}${OPAL(420,80,120)}<use href="#livS2" x="90" y="160" width="80" height="150"/>`,
+ cv15:()=>`${LAKE()}<svg x="230" y="130" width="120" height="225" viewBox="0 0 160 300" style="overflow:visible"><image href="${PROPIMG.crystal_wings.u}" x="-35" y="50" width="230" height="${(230*PROPIMG.crystal_wings.r).toFixed(1)}"/><use href="#livS2" width="160" height="300"/></svg>${OPAL(420,90,110)}`,
  cv16:()=>`${CAVE()}<use href="#livS2" x="60" y="200" width="70" height="131"/>`,
  cv17:()=>`${CAVE()}${PROP('prop_mirror',240,170,120)}${OPAL(420,80,120)}<use href="#livS2" x="100" y="170" width="86" height="161"/>`,
- cv18:()=>`${CAVE()}${OPAL(250,60,150)}<g transform="translate(320 60)"><path d="M-30 30 L-20 0 L-10 20 L0 -10 L10 20 L20 0 L30 30Z" fill="#ffe98a"/></g><use href="#livS2" x="100" y="170" width="86" height="161"/>${DIGBY(440,300,90)}`,
+ cv18:()=>`${CAVE()}${OPAL(250,60,150)}${PROP('crystal_crown',288,46,64)}<use href="#livS2" x="100" y="170" width="86" height="161"/>${DIGBY(440,300,90)}`,
  cv19:()=>`${CAVE()}<g opacity=".3">${['#ff7ab0','#ffcf4a','#8ae07a','#7ad8e8','#b8a8f0'].map((c,i)=>`<circle cx="300" cy="200" r="${200-i*30}" fill="${c}"/>`).join('')}</g>${OPAL(380,80,130)}<use href="#livS2" x="160" y="170" width="86" height="161"/>${DIGBY(60,300,90)}`
 });
 const CLEVEL2={title:'The Gold Mine',count:78,countStyle:'gem',winText:'You found all<br>the gems!',item:ITEM_GEM,pages:[
