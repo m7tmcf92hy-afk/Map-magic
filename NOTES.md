@@ -108,3 +108,11 @@ Kat said Livia found the spelling games too easy. In `js/story.js`, `spellGame` 
 - The extra letter tiles are easy-to-mix-up letters (`SPCONF`: vowel swaps, b/d, m/n, c/k/s, a silent e) instead of random ones, one more than before (3 at the normal level, 4 a bit harder, 5 much harder, at most 10 tiles in all).
 - Two challenge words go in before the star word (`SPX`, with emoji pictures, picked by `spxPick`): one with a sound she already gets right at least 70% of the time (3+ tries in `st.snd`) or a word with blends, and one "stretch word" with the first sound in `SND_NEXT` she hasn't practised yet. Stretch-word mistakes don't count against her level, and the hint comes after one wrong try. The practice corner adds only the stretch word. Recent challenge words are kept in `save.spx` so they rotate.
 
+
+## More blending for Ronan, no missing-word sentences (test copy, Jan 1, 2027)
+
+Kat asked for Ronan's game to focus more on blending sounds and building words, and for the exercises where a child fills a missing word into a sentence to go, for both children, because even an adult couldn't guess them. In `preview/` only until Kat says yes:
+
+- Heart words (`heartGame` in `js/extras.js`): the last round used to show a story sentence with a heart word missing. Every round is now listen and find.
+- Sound-alike words (`homoGame` in `js/games.js`, Livia): the fill-the-gap sentences are gone, and so is the there / their / they're set, which only had sentences. Each pair now has a picture round for the first word and a "Which spelling means this?" round for the second, with its meaning shown and read out. `save.homo.there` stays in old saves and is ignored.
+- Build the word (`wordBuildGame` in `js/games.js`, Ronan): hear a word, then tap its sounds in order to build it. Tiles are whole sounds (`gsplit` keeps ck, sh, ai, igh and the rest together), with 1 or 2 spare tiles from sounds he has learned, never a sound-alike (`SAME`). A wrong tile says its sound and the word again; after two misses the right tile glows. 4 words, mostly from his current ladder stage. `vary()` adds it to every level in Ronan's worlds, after the first counting or adding game.

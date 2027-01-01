@@ -244,7 +244,7 @@ function show(){
   dots();return;
  }
  $('prev').disabled=at===0;if(world==='goldsilver')setGuide();
- if(p.game){$('next').hidden=!DEV();guardGame(pg,p.game);({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino'),battle:battleGame,pickteam:pickTeamGame,homo:homoGame,clock:clockGame,money:coinGame,bond:bondGame,snd:sndGame,hball:hballGame,lantern:lanternGame})[p.game](pg);dots();return}
+ if(p.game){$('next').hidden=!DEV();guardGame(pg,p.game);({count:countGame,spell:spellGame,add:addGame,read:readGame,phon:phonGame,name:nameGame,build:buildGame,pop:popGame,trace:traceGame,heart:heartGame,recall:recallGame,hop:hopGame,potion:potionGame,memory:pg=>memGame(pg,'sum'),dmatch:pg=>memGame(pg,'dino'),battle:battleGame,pickteam:pickTeamGame,homo:homoGame,clock:clockGame,money:coinGame,bond:bondGame,snd:sndGame,hball:hballGame,wbuild:wordBuildGame,lantern:lanternGame})[p.game](pg);dots();return}
  $('next').hidden=false;
  const txt=`<p class="text${p.t.length>110?' long':''}">${words(p.t)}</p>`;
  pg.innerHTML=`<div class="art"><svg viewBox="0 0 600 420">${art[p.a]().replace(/#livS2?"/g,'#'+livSym()+'"')}</svg></div><div>${p.fact?`<div class="fact"><b>${GN()}'s fact</b>${txt}<button class="hear ic" id="hear" type="button" aria-label="Hear the fact">🔊</button></div>`:txt}</div>`;try{swapArt(pg.querySelector('.art svg'))}catch(e){}try{bgFix(pg.querySelector('.art svg'),p.a)}catch(e){}try{decoClean(pg.querySelector('.art svg'))}catch(e){}try{livWrap(pg.querySelector('.art svg'))}catch(e){}try{groundShade(pg.querySelector('.art svg'))}catch(e){}
