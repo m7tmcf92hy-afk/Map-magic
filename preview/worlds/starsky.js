@@ -16,7 +16,7 @@ Object.assign(art,{
  ssb4:()=>`${STORM()}${SSD('lv_rose',60,40,300,{size:1.2})}${SSD('lv_pearl',380,140,180,{size:1.4})}${SST('A star crystal!',260,360)}`,
  ssb5:()=>`${STORM()}${SSD('lv_rose',270,60,300,{size:1.2})}${SSL(80)}`,
  ssc1:()=>`${FACTORY()}${SSL(60)}${BOLT(250,230,150)}${SST('Clank!',400,100,'#fff')}`,
- ssc2:()=>`${FACTORY()}${SSD('lv_moon',150,40,360,{size:1.3})}`,
+ ssc2:()=>`${FACTORY()}<svg x="150" y="40" width="360" height="264" viewBox="0 0 300 220">${imgDino('lv_moon',{size:1.3},Object.assign({},SPECIES.lv_moon,{imgOf:'lv_moongrey'}))}</svg>`,
  ssc3:()=>`${FACTORY()}${SSD('lv_moon',300,60,280,{size:1.3})}${SSL(90)}${SST('Paint, paint!',60,80)}`,
  ssc4:()=>`${FACTORY()}${SSD('lv_moon',80,40,300,{size:1.3})}${SSD('lv_rose',340,90,240,{size:1.2})}`,
  ssc5:()=>`${FACTORY()}${SSD('lv_moon',280,70,280,{size:1.3})}${SSL(70)}${BOLT(200,270,120)}`,
