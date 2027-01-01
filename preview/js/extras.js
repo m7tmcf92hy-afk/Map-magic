@@ -111,20 +111,33 @@ function goldSec(own){if(!RON())return '';const G=CHAINS.filter(c=>c.gold),mine=
 (function(){const box=document.getElementById('worlds');if(!box)return;const fix=()=>{box.querySelectorAll('.wc[data-w]').forEach(b=>{const w=b.dataset.w,W=WORLDS[w];if(!W||!W.main||!GOLDSET[w])return;const lv=save[WKEY[w]]||0,sp=b.querySelector('span');if(!sp||lv<W.main||sp.textContent.includes('✨'))return;sp.textContent+=` · ✨ ${Math.min(lv-W.main,W.levels.length-W.main)} of ${W.levels.length-W.main} golden`})};new MutationObserver(fix).observe(box,{childList:true,subtree:true})})();
 
 // ===== Ronan: story recall quiz + heart words =====
-const HW=['the','to','I','a','his','her','she','he','by','that','they','we','me','be','my','you','was','said','of','are','do','go','no','so','all','have','like','come','some','one','there','what','where','this','with','here'];
+// Ronan's heart words (Jan 1, 2027): 48 early tricky words in 8 packs of 6, easiest first. He starts with pack 1 and the next pack opens once he knows most of the open words, or has had a good go at all of them, so new words keep coming.
+const HW=['the','I','a','to','no','go', 'is','he','she','we','me','be', 'my','by','you','was','of','into', 'all','are','her','they','said','so', 'do','have','like','some','come','one', 'here','there','where','what','were','when', 'his','has','as','put','pull','push', 'your','our','out','who','why','little'];
+const HWP=6;
 const HWL=['I','a','is','as','to','do','he','be','she','my','the','of','two','they','this','what','have','me','we','for','was','her','his','are','eight','play','no','go','so','with','said','all','you','one','see','say','day','back','been','from','some','come','like','look','down','now','over','well','came','or','by','can','has','off','old','our','out','who','new','into','little','more','other','there','where','right','first','when','made','call','here','time','make','only','put','want','were','will','your','happy','saw','please','fall','ball','which','Thursday','keep','home','house','because','about','could','would','should','before','their','why','once','four','any','many','again','mother','water','friend','people','school','through','thought','enough','beautiful'];
 const hwList=(kid)=>(kid?kid==='ronan':RON())?HW:HWL;
-const HWT={which:'wh',who:'wh',why:'y',their:'eir',were:'ere',because:'au',would:'oul',could:'oul',should:'oul',people:'eo',friend:'ie',once:'o',two:'w',four:'ou',any:'a',many:'a',again:'ai',other:'o',mother:'o',water:'a',move:'o',laugh:'augh',eye:'eye',busy:'u',pretty:'e',school:'h',island:'s',through:'ough',thought:'ough',enough:'ough',beautiful:'eau',clothes:'e',whole:'w',answer:'w',touch:'ou',the:'e',to:'o',his:'s',she:'e',he:'e',by:'y',they:'ey',we:'e',me:'e',be:'e',my:'y',you:'ou',was:'as',said:'ai',of:'f',are:'re',do:'o',go:'o',no:'o',so:'o',all:'ll',have:'e',like:'e',come:'o',some:'o',one:'one',there:'ere',what:'a',where:'ere',here:'ere',from:'o',look:'oo',down:'ow',now:'ow',over:'o',when:'wh',call:'all',want:'a',your:'our',saw:'aw',please:'ea',fall:'all',ball:'all',Thursday:'ur',keep:'ee',home:'o',house:'ou',about:'ou',before:'ore',little:'le',more:'ore',right:'igh',first:'ir',or:'or',out:'ou',new:'ew',into:'o',eight:'eigh',see:'ee',say:'ay',day:'ay',play:'ay',for:'or',put:'u',only:'o',old:'o',off:'ff',has:'s',happy:'y',been:'ee',well:'ll',came:'a',made:'a',time:'i',make:'a',will:'ll',back:'ck',is:'s',as:'s',our:'our'};
+const HWT={which:'wh',who:'wh',why:'y',their:'eir',were:'ere',because:'au',would:'oul',could:'oul',should:'oul',people:'eo',friend:'ie',once:'o',two:'w',four:'ou',any:'a',many:'a',again:'ai',other:'o',mother:'o',water:'a',move:'o',into:'o',pull:'u',push:'u',laugh:'augh',eye:'eye',busy:'u',pretty:'e',school:'h',island:'s',through:'ough',thought:'ough',enough:'ough',beautiful:'eau',clothes:'e',whole:'w',answer:'w',touch:'ou',the:'e',to:'o',his:'s',she:'e',he:'e',by:'y',they:'ey',we:'e',me:'e',be:'e',my:'y',you:'ou',was:'as',said:'ai',of:'f',are:'re',do:'o',go:'o',no:'o',so:'o',all:'ll',have:'e',like:'e',come:'o',some:'o',one:'one',there:'ere',what:'a',where:'ere',here:'ere',from:'o',look:'oo',down:'ow',now:'ow',over:'o',when:'wh',call:'all',want:'a',your:'our',saw:'aw',please:'ea',fall:'all',ball:'all',Thursday:'ur',keep:'ee',home:'o',house:'ou',about:'ou',before:'ore',little:'le',more:'ore',right:'igh',first:'ir',or:'or',out:'ou',new:'ew',into:'o',eight:'eigh',see:'ee',say:'ay',day:'ay',play:'ay',for:'or',put:'u',only:'o',old:'o',off:'ff',has:'s',happy:'y',been:'ee',well:'ll',came:'a',made:'a',time:'i',make:'a',will:'ll',back:'ck',is:'s',as:'s',our:'our'};
 const hwS=()=>{save.hw=save.hw||{};return save.hw};
 const hwKnown=w=>{const v=hwS()[w],L=hwList(),i=L.indexOf(w),need=L===HWL&&i>=0&&i<37?2:4;return !!v&&v[0]>=need&&v[2]!==0};
-const hwSet=()=>{const HW=hwList();const learn=HW.filter(w=>!hwKnown(w)).slice(0,3),known=shuf(HW.filter(hwKnown)).slice(0,learn.length<3?3-learn.length+1:1);return [...learn,...known].slice(0,4)};
+const hwSet=()=>{if(RON())return hwSetR();const HW=hwList();const learn=HW.filter(w=>!hwKnown(w)).slice(0,3),known=shuf(HW.filter(hwKnown)).slice(0,learn.length<3?3-learn.length+1:1);return [...learn,...known].slice(0,4)};
+// Ronan: the words open to him now (save.hwOpen). Opens the next pack when all but 2 are known, or he has tried all but 1 of them at least 8 times.
+const hwOpen=()=>{const S=hwS();let n=Math.max(HWP,Math.min(HW.length,save.hwOpen||HWP));const open=HW.slice(0,n),known=open.filter(hwKnown).length,tried=open.filter(w=>{const v=S[w];return v&&v[0]+v[1]>=8}).length;
+ if(n<HW.length&&(known>=n-2||tried>=n-1)){n=Math.min(HW.length,n+HWP);if(!DEV()){save.hwOpen=n;keep()}}return HW.slice(0,n)};
+const hwPool=()=>hwList()===HW?hwOpen():HWL;
+// Ronan: 4 words per game, mixed up each time: up to 2 from the newest pack, learning words he has seen least, 1 known word to review, and none of the words from his last game where it can.
+const hwSetR=()=>{const open=hwOpen(),S=hwS(),last=save.hwLast||[],tries=w=>{const v=S[w];return v?v[0]+v[1]:0};
+ const rank=a=>shuf(a).sort((x,y)=>(last.includes(x)-last.includes(y))||(tries(x)-tries(y)));
+ const learn=open.filter(w=>!hwKnown(w)),known=open.filter(hwKnown),newest=open.slice(-HWP).filter(w=>!hwKnown(w));
+ const pick=[],add=w=>{if(w&&!pick.includes(w)&&pick.length<4)pick.push(w)};
+ rank(newest).slice(0,2).forEach(add);rank(learn).forEach(w=>{if(pick.length<3)add(w)});shuf(known).sort((x,y)=>last.includes(x)-last.includes(y)).slice(0,1).forEach(add);rank(open).forEach(add);
+ const set=shuf(pick);if(!DEV())save.hwLast=set;return set};
 const hwSeen=w=>{const HW=hwList();return HW.indexOf(w)>=0&&(hwS()[w]||HW.slice(0,3).includes(w))};
 const hwHeart=(w,size)=>{const t=HWT[w]||'',i=t?w.toLowerCase().lastIndexOf(t):-1;const lab=i<0?esc(w):esc(w.slice(0,i))+`<b>${esc(w.slice(i,i+t.length))}</b>`+esc(w.slice(i+t.length));return `<span class="hwh${size?' '+size:''}"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86 C20 64 4 48 4 28 C4 12 16 2 30 2 C40 2 46 8 50 16 C54 8 60 2 70 2 C84 2 96 12 96 28 C96 48 80 64 50 86Z"/></svg><i>${lab}</i></span>`};
 function hwNote(w,ok){if(DEV())return;const v=hwS()[w]||[0,0,1];v[ok?0:1]++;v[2]=ok?1:0;hwS()[w]=v;noteStat('lit','heart',ok);if(!ok)noteWord(w,true);keep()}
 
 // ---------- Heart word balloons (Ronan): hear the heart word, then pop every balloon that says it ----------
 function hballGame(pg){
- const B=save.hball=save.hball||{lv:0},set=hwSet(),HW=hwList(),R=2,NT=6;let r=0,tm=0,raf=0;
+ const B=save.hball=save.hball||{lv:0},set=hwSet(),HW=hwPool(),R=2,NT=6;let r=0,tm=0,raf=0;
  const COLS=['#ff5a6e','#ffb02e','#4ab8ff','#7ad45a','#b07aff','#ff7ac8','#2ed3c0'];
  pg.innerHTML=`<div class="ad hbal"><p class="prompt" id="hbP">Listen, then pop the heart word!</p><div class="hbfield" id="hbF"><div class="hbcount" id="hbC"></div></div><div class="adf"><button class="hear ic" id="hbHear" type="button" aria-label="Hear it">🔊</button><span id="hbN">Word 1 of ${R}</span></div></div>`;
  const F=$('hbF');const stop=()=>{cancelAnimationFrame(raf);raf=0};
@@ -166,7 +179,7 @@ function hballGame(pg){
 }
 
 function heartGame(pg){
- const HW=hwList(),LL=LVL(),set=hwSet(),ER=E('read');let tm=0;const heard=new Set();
+ const HW=hwPool(),LL=LVL(),set=hwSet(),ER=E('read');let tm=0;const heard=new Set();
  pg.innerHTML=`<div class="ad"><p class="prompt">Heart words! We learn these by heart.</p><div class="hwrow">${set.map(w=>`<button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w,'big')}</button>`).join('')}</div><div class="pbtns"><button class="big ic" id="hwgo" type="button" aria-label="Next" hidden>➜</button></div></div>`;
  $('tip').textContent=`These are heart words. Some letters are tricky, so we learn them by heart! Tap each heart to hear it.`;
  pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;say(w,.75);b.classList.add('on');heard.add(w);if(heard.size>=set.length){$('hwgo').hidden=false}});
