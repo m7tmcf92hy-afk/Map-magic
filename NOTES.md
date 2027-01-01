@@ -24,7 +24,7 @@ All the code files share one set of names, so the order of the `<script>` lines 
 
 Livia's worlds (princess style): Egypt (`egypt`), Sissi's Palace Gardens (`sissi`), Spooky Wood (`spooky`), Bobbin's Sewing Box (`bobbin`), The Gold and Silver Kingdoms (`goldsilver`), Starlight Sky (`starsky`), Winterhold (`snow`), Ancient Greece (`greece`), Crystal Caves (`crystal`), Elven Kingdom (`elven`), Mermaid Lagoon (`mermaid`).
 
-Ronan's worlds (creatures and dinosaurs): Dino World (`dino`), Ocean World (`ocean`), Reptile World (`reptile`), Animal World (`animal`), Robo Sky (`robo`), Shadow Mountains (`shadow`), Ice Age Giants (`ice`), Battle Championship (`battle`), Dino League (`league`), Monster Island (`monster`), Myth Island (`myth`), Mutant Dino Lab (`mutant`), Slime City (`slime`), The Stinky Swamp (`stinky`), Bug Hollow (`bugs`), Ghost Dino Museum (`ghost`), Junkyard Island (`junk`), Deep Sea Dive (`deepsea`), Lava Land (`lava`, save name `lvk`).
+Ronan's worlds (creatures and dinosaurs): Dino World (`dino`), Ocean World (`ocean`), Reptile World (`reptile`), Animal World (`animal`), Robo Sky (`robo`), Shadow Mountains (`shadow`), Ice Age Giants (`ice`), Battle Championship (`battle`), Dino League (`league`), Monster Island (`monster`), Myth Island (`myth`), Mutant Dino Lab (`mutant`), Slime City (`slime`), The Stinky Swamp (`stinky`), Bug Hollow (`bugs`), Ghost Dino Museum (`ghost`), Junkyard Island (`junk`), Deep Sea Dive (`deepsea`), Lava Land (`lava`, save name `lvk`), Fungus Forest (`fungus`, save name `fgk`).
 
 Each world's code is in `worlds/<name>.js`. `worlds/palace-rooms.js` adds the palace-room levels to several of Livia's worlds.
 
