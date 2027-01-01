@@ -95,6 +95,7 @@ function readGame(pg){
 
 // phonics lesson: learn a sound pattern, then listen and find the word
 function phonGame(pg){
+ if(LVL().phon&&LVL().phon.cvc)return phonCvc(pg,LVL().phon);
  const LL=LVL(),P0=LL.phon,SPL=P0.pat.includes('_'),P=SPL?Object.assign({},P0,{pat:P0.pat.replace('_','-')}):P0,mark=w=>SPL?esc(w).replace(new RegExp('('+P0.pat[0]+')([^aeiou]+)(e)','i'),(m,a,b,c)=>`<span class="ph">${a}</span>${b}<span class="ph">${c}</span>`):esc(w).replace(new RegExp(P.pat,'i'),m=>`<span class="ph">${m}</span>`);
  pg.innerHTML=`<div class="ad"><p class="prompt">${GN()}'s sound lesson</p><div class="phbig">${P.pat}</div><p class="phrule">${P.rule}</p>
   <div class="phwords">${P.words.map(w=>`<button class="phw" type="button" data-w="${w}">${mark(w)}</button>`).join('')}</div>
@@ -118,7 +119,7 @@ function phonGame(pg){
     tmiss+=Math.min(miss,1);b.classList.add('ok');b.innerHTML=mark(w);const rc=b.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,12);chime([784,988,1175]);
     pg.querySelectorAll('[data-o]').forEach(x=>x.onclick=null);r++;noteWord(w,miss>0);noteSnd(P.pat,w,miss===0);$('tip').textContent=`Yes! ${w} has the ${P.pat} sound!`;
     if(r<P.check.length)later(round,1400);
-    else later(()=>{coinRain(12);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;let up=false;if(RON()){const R=save.rph=save.rph||{s:0,w:0};if(RPH[R.s||0]===P){if(tmiss<=1)R.w=(R.w||0)+1;if(R.w>=2&&(R.s||0)<RPH.length-1){R.s=(R.s||0)+1;R.w=0;up=true}}keep()}$('tip').textContent=up?`You know the ${P.pat} sound! Next time you will learn a NEW sound: ${RPH[save.rph.s].pat}!`:`You know the ${P.pat} sound now! Look out for it in the story. Tap Next to start.`;if(up)say(`Well done! Next time, a new sound: ${RPH[save.rph.s].sound}!`,.9)},1200);
+    else later(()=>phonDone(P,tmiss),1200);
    } else {
     miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);
     $('tip').textContent=`Not that one. Listen again for ${P.pat}.`;later(hearQ,300);
@@ -207,6 +208,7 @@ function buildGame(pg){
 // bubble pop: listen to the word, pop the right bubble
 const CVCW=['cat','hat','mat','bat','sat','dog','log','fog','hog','sun','run','fun','bun','bug','hug','mug','rug','big','dig','pig','wig','hop','top','mop','pot','red','bed','fed','ten','hen','pen','pet','net','wet','jet','cup','pup','fan','van','can','man','map','tap','cap','sit','hit','pin','tin','fin','rat'];
 function popGame(pg){
+ if(LVL().phon&&LVL().phon.cvc)return blendGame(pg,{R:4,win:LVL().readWin});
  const LL=LVL(),R=LL.review&&LL.phon?Math.max(3,Math.min(6,LL.phon.check.length)):5;let r=0,tm=0;
  const P=LL.phon,sets=P?shuf([...(P.check||[]).map(c=>c.slice()),...P.words.map(w=>[w,...shuf(P.words.filter(x=>x!==w)).slice(0,2)])]):null;
  const mk=()=>{if(sets)return sets[r%sets.length];const t=CVCW[rndi(0,CVCW.length-1)],rime=CVCW.filter(w=>w!==t&&w.slice(1)===t.slice(1)),head=CVCW.filter(w=>w!==t&&w[0]===t[0]&&!rime.includes(w)),rest=CVCW.filter(w=>w!==t);
@@ -480,20 +482,30 @@ function bondGame(pg){
 let lastAct=Date.now();['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
 setInterval(()=>{try{if(document.hidden||!save||!who||DEV())return;const pl=$('players');if(pl&&!pl.hidden)return;if(Date.now()-lastAct>120000)return;const s=ST();s.min=s.min||{};const d=today();s.min[d]=(s.min[d]||0)+1;keep()}catch(e){}},60000);
 const ALT={add:['add','hop','memory','potion'],read:['read','build','pop'],name:['name','dmatch']};
-// ---------- Ronan's phonics ladder (standard synthetic phonics order, after CVC words) ----------
-// Each time Ronan plays a level, the next sound on the ladder is taught at the start.
-// Two good lessons (one mistake or fewer) move him up to the next sound.
+// ---------- Ronan's phonics ladder (NSW Kindergarten order, then the vowel sounds) ----------
+// It starts at the beginning: sounding out three-letter words made from the first letters (s a t p i n),
+// adding a few letters at each stage (cvc:1, nw = the new letters). Then ck, ll, ss ... and the vowel sounds.
+// Each time Ronan plays a level, the current stage is taught at the start. Two good lessons move him up.
+// Progress is saved in save.rph2 (save.rph was the older, shorter ladder that started at ck).
 const RPH=[
+ {pat:"s a t p i n",cvc:1,nw:["s", "a", "t", "p", "i", "n"],sound:"s, a, t, p, i, n",say:"s, a, t, p, i and n",rule:"Our first sounds: s, a, t, p, i and n! Tap each one to hear it.",words:["tap", "pan", "pin", "tin", "nap", "sit"]},
+ {pat:"m d",cvc:1,nw:["m", "d"],sound:"m, d",say:"m and d",rule:"New sounds: m and d! Tap each one to hear it.",words:["map", "man", "mad", "dad", "sad"]},
+ {pat:"g o",cvc:1,nw:["g", "o"],sound:"g, o",say:"g and o",rule:"New sounds: g and o! Tap each one to hear it.",words:["dog", "pig", "pot", "mop", "dig"]},
+ {pat:"c k",cvc:1,nw:["c", "k"],sound:"c, k",say:"c and k",rule:"New sounds: c and k! They both say the same sound. Tap each one to hear it.",words:["cat", "cap", "kid", "kit", "cop"]},
+ {pat:"e u r",cvc:1,nw:["e", "u", "r"],sound:"e, u, r",say:"e, u and r",rule:"New sounds: e, u and r! Tap each one to hear it.",words:["red", "pen", "ten", "sun", "run", "cup", "nut", "rat"]},
+ {pat:"h b f l",cvc:1,nw:["h", "b", "f", "l"],sound:"h, b, f, l",say:"h, b, f and l",rule:"New sounds: h, b, f and l! Tap each one to hear it.",words:["hat", "hen", "bed", "bus", "bat", "log", "leg", "bug", "lip"]},
+ {pat:"j v w x y z",cvc:1,nw:["j", "v", "w", "x", "y", "z"],sound:"j, v, w, x, y, z",say:"j, v, w, x, y and z",rule:"The last letters: j, v, w, x, y and z! Tap each one to hear it.",words:["jet", "jam", "van", "web", "fox", "box", "six", "yak", "zip", "wet"]},
  {pat:'ck',sound:'ck, as in duck',rule:'c and k together make one sound: ck! Like at the end of duck.',words:['duck','sock','back','kick'],check:[['duck','dug','dot'],['sock','sob','sun'],['kick','kid','kit']]},
  {pat:'ll',sound:'ll, as in bell',rule:'Two l\'s together still say l. Like at the end of bell.',words:['bell','doll','hill','tell'],check:[['bell','bed','beg'],['doll','dog','dot'],['hill','hit','him']]},
  {pat:'ss',sound:'ss, as in hiss',rule:'Two s\'s together still say sss, like a snake! Like in hiss.',words:['hiss','kiss','mess','boss'],check:[['hiss','hit','hip'],['kiss','kit','kid'],['mess','men','met']]},
  {pat:'ff',sound:'ff, as in puff',rule:'Two f\'s together still say fff. Like in puff.',words:['puff','huff','off','cuff'],check:[['puff','pup','pun'],['off','on','of'],['huff','hut','hum']]},
+ {pat:'zz',sound:'zz, as in buzz',rule:'Two z\'s together still say zzz, like a bee! Like in buzz.',words:['buzz','fizz','jazz','fuzz'],check:[['buzz','bus','bun'],['fizz','fig','fit'],['jazz','jam','jab']]},
  {pat:'sh',sound:'sh, as in ship',rule:'s and h together say sh! Put your finger on your lips: shhh! Like in ship and fish.',words:['ship','fish','shop','dish'],check:[['ship','sip','hip'],['fish','fit','fin'],['shop','sop','hop']]},
  {pat:'ch',sound:'ch, as in chip',rule:'c and h together say ch, like a choo-choo train! Like in chip and much.',words:['chip','chop','much','chin'],check:[['chip','hip','sip'],['chop','hop','cop'],['chin','tin','pin']]},
  {pat:'th',sound:'th, as in moth',rule:'t and h together say th. Poke out your tongue a little bit! Like in this and moth.',words:['this','that','moth','bath'],check:[['this','his','tis'],['moth','mop','mob'],['bath','bat','bad']]},
  {pat:'ng',sound:'ng, as in king',rule:'n and g together say ng, like a ringing bell! Like at the end of king.',words:['king','ring','sing','long'],check:[['king','kin','kit'],['ring','rig','rim'],['long','log','lot']]},
+ {pat:'wh',sound:'wh, as in when',rule:'w and h together say w, like the wind! Like in when and whip.',words:['when','whip','which','whiz'],check:[['when','hen','ten'],['whip','hip','ship'],['which','witch','rich']]},
  {pat:'qu',sound:'qu, as in quack',rule:'q and u are best friends. Together they say kw! Like a duck: quack!',words:['quack','quiz','quit','quick'],check:[['quack','back','pack'],['quiz','fizz','buzz'],['quick','kick','sick']]},
- {pat:'x',sound:'x, as in fox',rule:'x says ks, at the end of a word! Like in fox and box.',words:['fox','box','six','fix'],check:[['fox','fog','fot'],['box','bog','bot'],['six','sit','sip']]},
  {pat:'ai',sound:'ai, as in rain',rule:'a and i together say ay! Like in rain and tail.',words:['rain','tail','sail','wait'],check:[['rain','ran','ram'],['tail','tap','tan'],['sail','sat','sap']]},
  {pat:'ee',sound:'ee, as in bee',rule:'Two e\'s together say ee! Like a bee: bzzz! Like in see and tree.',words:['bee','see','tree','feet'],check:[['feet','fit','fat'],['tree','try','tray'],['see','sea','sun']]},
  {pat:'igh',sound:'igh, as in night',rule:'i, g and h together say eye! The g and h are quiet. Like in night and light.',words:['night','light','high','might'],check:[['night','nit','net'],['light','lit','let'],['high','hug','hog']]},
@@ -505,8 +517,56 @@ const RPH=[
  {pat:'ow',sound:'ow, as in cow',rule:'o and w together say ow, like when you bump your knee! Like in cow and down.',words:['cow','now','down','town'],check:[['cow','cot','cat'],['down','den','dog'],['town','tin','ten']]},
  {pat:'oi',sound:'oi, as in coin',rule:'o and i together say oy! Like in coin and oil.',words:['coin','oil','boil','join'],check:[['coin','can','con'],['boil','bell','bill'],['join','jam','jet']]}
 ];
-const rphStep=()=>Math.min(((save.rph||{}).s)||0,RPH.length-1);
-function vary(P){if(cur==='p')return P;if(RON()&&!P.some(p=>p.game==='phon'||p.game==='pickteam')){LVL().phon=RPH[rphStep()];P=[{game:'phon'},...P]}if(RON()&&P.some(p=>p.game==='pickteam')&&!P.some(p=>p.game==='phon')){LVL().phon=RPH[rphStep()];const i=P.findIndex(p=>p.game==='pickteam');P=[...P.slice(0,i+1),{game:'phon'},...P.slice(i+1)]}if(!P.some(p=>p.game==='heart')){const gi=P.findIndex(p=>p.game);P=gi>=0?[...P.slice(0,gi+1),{game:'heart'},...P.slice(gi+1)]:[...P,{game:'heart'}];if(RON()&&P.filter(p=>p.t&&p.a&&!p.game&&!p.fact).length>=2)P=[...P,{game:'recall'}]}if(RON()&&!P.some(p=>p.game==='hball')){const hi=P.findIndex(p=>p.game==='heart');if(hi>=0)P=[...P.slice(0,hi+1),{game:'hball'},...P.slice(hi+1)]}if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}if(!RON()&&!P.some(p=>p.game==='homo')&&(cur%2===1||!(save.homo&&save.homo.n))){const i=P.findIndex(p=>p.game==='read');if(i>=0)P=[...P.slice(0,i+1),{game:'homo'},...P.slice(i+1)]}if(!RON()&&cur%2===0&&!P.some(p=>p.game==='clock'||p.game==='money')){save.lmx=(save.lmx||0)+1;const g=save.lmx%2?'clock':'money';let i=P.findIndex(p=>p.game==='read');if(i<0)P.forEach((p,j)=>{if(p.game)i=j});P=i>=0?[...P.slice(0,i+1),{game:g},...P.slice(i+1)]:[...P,{game:g}]}if(RON()&&cur%2===1&&!LVL().gold&&world!=='clash'&&!P.some(p=>p.game==='bond')){let i=P.findIndex(p=>p.game==='add'||p.game==='count');if(i<0)i=P.findIndex(p=>p.game==='heart');P=i>=0?[...P.slice(0,i+1),{game:'bond'},...P.slice(i+1)]:[...P,{game:'bond'}]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;const g=A[(n+cur+s++)%A.length];return Object.assign({},p,{game:g})})}
+const rphStep=()=>Math.min(((save.rph2||{}).s)||0,RPH.length-1);
+// pictures for the three-letter words, an example word for each letter, and how each letter sounds when tapped
+const WPIC={"tap": "🚰", "pan": "🍳", "pin": "📌", "tin": "🥫", "nap": "😴", "sit": "🪑", "map": "🗺️", "man": "👨", "mad": "😠", "dad": "👨‍👧", "sad": "😢", "dog": "🐶", "pig": "🐷", "pot": "🍲", "mop": "🧹", "dig": "⛏️", "cat": "🐱", "cap": "🧢", "kid": "🧒", "kit": "🧰", "cop": "👮", "red": "🔴", "pen": "🖊️", "ten": "🔟", "sun": "☀️", "run": "🏃", "cup": "☕", "nut": "🥜", "rat": "🐀", "hat": "🎩", "hen": "🐔", "bed": "🛏️", "bus": "🚌", "bat": "🦇", "log": "🪵", "leg": "🦵", "bug": "🐛", "lip": "👄", "jet": "✈️", "jam": "🍓", "van": "🚐", "web": "🕸️", "fox": "🦊", "box": "📦", "six": "6️⃣", "yak": "🐃", "zip": "🤐", "wet": "💦", "ant": "🐜", "insect": "🐞", "net": "🥅", "gift": "🎁", "octopus": "🐙", "kite": "🪁", "egg": "🥚", "umbrella": "☂️", "fish": "🐟", "yes": "✅"};
+const LEX={"s": "sun", "a": "ant", "t": "ten", "p": "pig", "i": "insect", "n": "net", "m": "map", "d": "dog", "g": "gift", "o": "octopus", "c": "cat", "k": "kite", "e": "egg", "u": "umbrella", "r": "rat", "h": "hat", "b": "bat", "f": "fish", "l": "leg", "j": "jet", "v": "van", "w": "web", "x": "box", "y": "yak", "z": "zip"};
+const LSND={"s": "sss", "a": "a", "t": "t", "p": "p", "i": "i", "n": "nnn", "m": "mmm", "d": "d", "g": "g", "o": "o", "c": "c", "k": "k", "e": "e", "u": "u", "r": "rrr", "h": "h", "b": "b", "f": "fff", "l": "lll", "j": "j", "v": "vvv", "w": "w", "x": "ks", "y": "y", "z": "zzz"};
+const lsay=l=>LSND[l]&&LSND[l].length>1?LSND[l]:`${l}, as in ${LEX[l]}`;
+// the lesson's end: coins, and two good lessons (one mistake or fewer) move Ronan up the ladder
+function phonDone(P,tmiss){coinRain(12);if(!done.has(at)){done.add(at);addCoins(LVL().coin||3)}$('next').hidden=false;let up=false;if(RON()){const R=save.rph2=save.rph2||{s:0,w:0};if(RPH[R.s||0]===P){if(tmiss<=1)R.w=(R.w||0)+1;if(R.w>=2&&(R.s||0)<RPH.length-1){R.s=(R.s||0)+1;R.w=0;up=true}}keep()}const N=up&&RPH[save.rph2.s];$('tip').textContent=up?(N.cvc?`You can read words with ${P.say}! Next time you will learn NEW sounds: ${N.say}!`:`You know the ${P.pat} sound! Next time you will learn a NEW sound: ${N.pat}!`):(P.cvc?`Super sounding out! Look out for words like ${P.words[0]} in the story. Tap Next to start.`:`You know the ${P.pat} sound now! Look out for it in the story. Tap Next to start.`);if(up)say(N.cvc?`Well done! Next time, new sounds: ${N.say}!`:`Well done! Next time, a new sound: ${N.sound}!`,.9)}
+// three-letter word lesson: meet the new letters (with a picture each), then sound out three words
+function phonCvc(pg,P){
+ pg.innerHTML=`<div class="ad"><p class="prompt">${GN()}'s sound lesson</p><p class="phrule">${P.rule}</p>
+  <div class="phwords">${P.nw.map(l=>`<button class="phw lw" type="button" data-l="${l}"><span class="wpic">${WPIC[LEX[l]]||''}</span><span class="lbigl">${esc(l)}</span></button>`).join('')}</div>
+  <div class="pbtns"><button class="hear ic" id="phs" type="button" aria-label="Hear the sounds">🔊</button><button class="big ic" id="phgo" type="button" aria-label="Next">➜</button></div></div>`;
+ $('tip').textContent=`New sounds: ${P.nw.join(', ')}! Tap each letter to hear its sound, then tap the arrow.`;
+ $('phs').onclick=()=>say(P.nw.map(lsay).join('. '),.8);
+ later(()=>say(P.rule,.9,false,true),300);
+ pg.querySelectorAll('.phw').forEach(b=>b.onclick=()=>{say(lsay(b.dataset.l),.75);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
+ $('phgo').onclick=()=>{chime([784,988]);blendGame(pg,{R:3,lesson:P})};
+}
+// Sound it out: tap each letter of a three-letter word to hear its sound, tap Blend, then pick the matching picture.
+// o.lesson: words from that stage (the end of a sound lesson). Otherwise a mix of the words learned so far.
+function blendGame(pg,o){
+ const k=rphStep(),R=o.R||4,stages=RPH.slice(0,k+1).filter(Q=>Q.cvc),pool=(stages.length?stages:[RPH[0]]).flatMap(Q=>Q.words.map(w=>[w,Q]));
+ const cur=o.lesson||stages[stages.length-1]||RPH[0];let r=0,tm=0,tmiss=0;const used=[];
+ const round=()=>{
+  const mine=shuf(cur.words.filter(w=>!used.includes(w))),w=(o.lesson||Math.random()<.6?mine[0]:shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)))[0])||cur.words[0],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
+  const shares=x=>[...x].filter((c,i)=>w[i]===c).length;
+  const others=shuf(pool.map(x=>x[0]).filter(x=>x!==w)).sort((a,b)=>shares(b)-shares(a)).slice(0,2),opts=shuf([w,...others]);
+  let miss=0,blends=0,tapped=new Set();
+  pg.innerHTML=`<div class="ad snd"><p class="prompt">Sound it out!</p>
+   <div class="ltiles" id="ltiles">${[...w].map((c,i)=>`<button class="ltile" type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>
+   <div class="pbtns"><button class="big" id="blend" type="button">Blend it! 🔗</button></div>
+   <div class="ans bpics" id="bpics" hidden>${opts.map(x=>`<button class="bpic" type="button" data-w="${x}" aria-label="picture">${WPIC[x]||esc(x)}</button>`).join('')}</div>
+   <div class="adf"><span>Word ${r+1} of ${R}</span></div></div>`;
+  $('tip').textContent=r===0?'Tap each letter and say its sound. Then tap Blend it!':'Tap each letter, say the sounds, then blend them together!';
+  if(r===0)later(()=>say('Tap each letter and say its sound. Then tap blend it!',.9,false,true),300);
+  pg.querySelectorAll('.ltile').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;tapped.add(i);b.classList.add('on');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');say(LSND[w[i]]||w[i],.75)});
+  $('blend').onclick=()=>{blends++;$('ltiles').classList.add('joined');pg.querySelectorAll('.ltile').forEach(t=>t.classList.add('on'));
+   say(`${[...w].map(c=>LSND[c]||c).join('... ')}...${blends>1?' '+w+'!':' What word is it?'}`,.7);
+   $('bpics').hidden=false;$('tip').textContent=blends>1?`${[...w].join('-')}... ${w}! Which picture is ${w}?`:`${[...w].join('-')}... What word is it? Tap the picture!`;$('blend').textContent='Blend again 🔗'};
+  pg.querySelectorAll('.bpic').forEach(b=>b.onclick=()=>{const v=b.dataset.w;
+   if(v===w){tmiss+=Math.min(miss,1);b.classList.add('ok');okFx(b);noteWord(w,miss>0);noteSnd(Q.pat,w,miss===0);pg.querySelectorAll('.bpic,.ltile').forEach(x=>x.onclick=null);$('blend').onclick=null;r++;
+    $('tip').textContent=`Yes! ${[...w].join('-')}, ${w}! You read it!`;say(`Yes! ${w}!`,.85);
+    if(r<R)later(round,1900);else if(o.lesson)later(()=>phonDone(o.lesson,tmiss),1600);else later(()=>gWin(o.win||`Super sounding out, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm),1400)}
+   else{miss++;tm++;noFx(b);$('tip').textContent=`That picture is ${v}. Sound it out again: ${[...w].join('-')}.`;say(`That's ${v}. Tap blend again and listen.`,.85);
+    if(miss>=2){pg.querySelector(`.bpic[data-w="${w}"]`).classList.add('hint');say(`${[...w].map(c=>LSND[c]||c).join('... ')}... ${w}!`,.7)}}});
+ };
+ round();
+}
+function vary(P){if(cur==='p')return P;if(RON()&&!P.some(p=>p.game==='phon'||p.game==='pickteam')){LVL().phon=RPH[rphStep()];P=[{game:'phon'},...P]}if(RON()&&P.some(p=>p.game==='pickteam')&&!P.some(p=>p.game==='phon')){LVL().phon=RPH[rphStep()];const i=P.findIndex(p=>p.game==='pickteam');P=[...P.slice(0,i+1),{game:'phon'},...P.slice(i+1)]}if(!P.some(p=>p.game==='heart')){const gi=P.findIndex(p=>p.game);P=gi>=0?[...P.slice(0,gi+1),{game:'heart'},...P.slice(gi+1)]:[...P,{game:'heart'}];if(RON()&&P.filter(p=>p.t&&p.a&&!p.game&&!p.fact).length>=2)P=[...P,{game:'recall'}]}if(RON()&&!P.some(p=>p.game==='hball')){const hi=P.findIndex(p=>p.game==='heart');if(hi>=0)P=[...P.slice(0,hi+1),{game:'hball'},...P.slice(hi+1)]}if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}if(!RON()&&!P.some(p=>p.game==='homo')&&(cur%2===1||!(save.homo&&save.homo.n))){const i=P.findIndex(p=>p.game==='read');if(i>=0)P=[...P.slice(0,i+1),{game:'homo'},...P.slice(i+1)]}if(!RON()&&cur%2===0&&!P.some(p=>p.game==='clock'||p.game==='money')){save.lmx=(save.lmx||0)+1;const g=save.lmx%2?'clock':'money';let i=P.findIndex(p=>p.game==='read');if(i<0)P.forEach((p,j)=>{if(p.game)i=j});P=i>=0?[...P.slice(0,i+1),{game:g},...P.slice(i+1)]:[...P,{game:g}]}if(RON()&&cur%2===1&&!LVL().gold&&world!=='clash'&&!P.some(p=>p.game==='bond')){let i=P.findIndex(p=>p.game==='add'||p.game==='count');if(i<0)i=P.findIndex(p=>p.game==='heart');P=i>=0?[...P.slice(0,i+1),{game:'bond'},...P.slice(i+1)]:[...P,{game:'bond'}]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;let g=A[(n+cur+s++)%A.length];if(RON()&&(g==='read'||g==='build')&&RPH[rphStep()].cvc)g='pop';return Object.assign({},p,{game:g})})}
 
 // Bobbin: a cheeky cotton reel who chatters in the dress-up room and design studio
 (function(){

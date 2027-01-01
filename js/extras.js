@@ -28,6 +28,7 @@ const GOLDLINES=[
 const GOLDSPK=`<g class="gspk" fill="#fffbe0" stroke="#e8a820" stroke-width="1.2">${[[70,75,9,0],[235,60,11,.5],[150,45,7,1],[255,160,8,1.4],[55,170,7,.8],[190,120,6,1.8]].map(([x,y,r,d])=>`<path style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z"/>`).join('')}</g>`;
 // Sound Hunt: review every sound Ronan has learned on his phonics ladder
 function sndGame(pg){
+ if(RPH[rphStep()].cvc)return blendGame(pg,{R:5});
  const k=rphStep(),pool=RPH.slice(0,k+1),R=5;let r=0,tm=0;
  const ex=P=>(P.sound.split('as in ')[1]||'').trim();
  const hasPat=(w,p)=>w.includes(p);
@@ -235,7 +236,7 @@ function litReport(o,ron,nm,boy){if(boy===undefined)boy=ron;
  area('story','Remembering the story',L.story,`After each page of a book, ask "what just happened?" before turning the page. Slowing down helps ${his==='her'?'her':'him'} take the story in.`);
  area('heart','Heart words',L.heart,`Stick the heart words on the fridge and read them together each day. They have to be learned by heart, not sounded out.`);
  if(!ron)area('homo','Sound-alike words (homophones)',L.homo,`When reading together, point out words like sun and son, or there and their, and talk about what each spelling means.`);
- if(ron){const k=Math.min(((o.rph||{}).s)||0,RPH.length-1);if(k>0)good.push(`Phonics ladder: has learned ${RPH.slice(0,k).map(p=>p.pat).join(', ')}, and is now learning ${RPH[k].pat}`)}
+ if(ron){const k=Math.min(((o.rph2||{}).s)||0,RPH.length-1);if(k>0)good.push(`Phonics ladder: has learned ${RPH.slice(0,k).map(p=>p.pat).join(', ')}, and is now learning ${RPH[k].pat}`)}
  if(!ron)area('spell','Spelling',L.spell,`Say a word slowly and let ${his==='her'?'her':'him'} tap one finger per sound before writing it.`);
  if(ron&&s.nm){const nm=Object.values(s.nm).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);area('names','Reading dino names',nm,`Read dino names together in his books. He knows lots already, so ask him to find them on the page.`)}
  if(hwHard.length)work.push([`Heart words that keep tripping ${his==='her'?'her':'him'} up: ${hwHard.join(', ')}`,`Write these on cards and play a quick "find the word" game.`]);

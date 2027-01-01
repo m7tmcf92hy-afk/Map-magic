@@ -95,8 +95,8 @@ A backup holds the local storage keys that start with `lw.` (except `lw.dev`, `l
 
 Changes are made on a branch and put up as a pull request. They go live, by merging into `main`, only after Kat has tried them on the iPad (usually in the test copy) and said yes. The children play whatever is on `main`, so `main` should always be a working game.
 
-## Ronan's phonics ladder (test copy, Jan 1, 2027)
+## Ronan's phonics ladder (live since Jan 1, 2027)
 
-Kat asked for Ronan's phonics to go back to the beginning and focus on sounding out three-letter words. In the test copy (`preview/js/games.js`), `RPH` now starts with seven stages of three-letter words in NSW Kindergarten letter order (s a t p i n, then m d, g o, c k, e u r, h b f l, j v w x y z), then ck, ll, ss, ff, zz, sh, ch, th, ng, wh, qu and the vowel sounds. Stages marked `cvc:1` use the Sound it out game (`blendGame`): tap each letter to hear its sound, tap Blend, then pick the matching picture (emoji in `WPIC`). While Ronan is on those stages, the Pop bubbles, Sound Hunt and the sentence games in his worlds become Sound it out too.
+Kat asked for Ronan's phonics to go back to the beginning and focus on sounding out three-letter words. In `js/games.js`, `RPH` now starts with seven stages of three-letter words in NSW Kindergarten letter order (s a t p i n, then m d, g o, c k, e u r, h b f l, j v w x y z), then ck, ll, ss, ff, zz, sh, ch, th, ng, wh, qu and the vowel sounds. Stages marked `cvc:1` use the Sound it out game (`blendGame`): tap each letter to hear its sound, tap Blend, then pick the matching picture (emoji in `WPIC`). While Ronan is on those stages, the Pop bubbles, Sound Hunt and the sentence games in his worlds become Sound it out too.
 
-His place on the new ladder is saved in `save.rph2`. The old `save.rph` (the shorter ladder that started at ck) is left alone, because the test copy shares saves with the live game. When this goes live, the live game reads `rph2` too and `rph` is simply no longer used.
+His place on the new ladder is saved in `save.rph2`. The old `save.rph` (the shorter ladder that started at ck) is no longer used. It was left in place so the test copy and the live game could run different ladders side by side without mixing up his place.
