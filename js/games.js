@@ -135,7 +135,7 @@ const ITEM_CAKE={n:'cakes',pet:'Fluff',vb:'0 0 60 52',svg:'<path d="M12 26 H48 L
  add:(a,b)=>`${a} ${a===1?'cake is':'cakes are'} on the plate. ${b} more come out of the oven. How many cakes now?`,sub:(a,b)=>`There are ${a} cakes. Fluff the dog eats ${b}. How many are left?`};
 // adding and taking away with fish
 let gLock=0,gWrong=0,gLastW=0;
-const GUARDED=['count','add','hop','pop','potion','read','name','phon','build','spell'];
+const GUARDED=['count','add','hop','pop','potion','read','name','phon','build','spell','wbuild'];
 function guardGame(pg,kind){
  pg.__kind=kind;gWrong=0;gLock=0;pg.classList.remove('glock');if(pg.__guarded)return;pg.__guarded=1;
  new MutationObserver(ms=>{if(!GUARDED.includes(pg.__kind))return;for(const m of ms){const t=m.target;if(m.attributeName==='class'&&t.classList&&t.classList.contains('no')&&!/\bno\b/.test(m.oldValue||'')){const now=Date.now();if(now-gLastW>9000)gWrong=0;gWrong++;gLastW=now;const ms_=gWrong>=3?3200:gWrong===2?2000:1100;gLock=now+ms_;pg.classList.add('glock');clearTimeout(pg.__gl);pg.__gl=setTimeout(()=>pg.classList.remove('glock'),ms_);if(gWrong===3)later(()=>say('Slow down. Look carefully, then choose.',.85,false,true),400);break}}}).observe(pg,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
@@ -304,31 +304,28 @@ function potionGame(pg){
 }
 // ---------- homophones: words that sound the same ----------
 const HOMO=[
- {w:['deer','dear'],p:['🦌','💌'],m:['an animal with antlers','a kind word for someone you love, like in a letter'],s:['A ___ ran into the forest.','___ Grandma, thank you for my present.']},
- {w:['sun','son'],p:['☀️','👦'],m:['the big bright star in the sky','a boy in a family'],s:['The ___ is hot and bright.','The king and queen have a little ___.']},
- {w:['sea','see'],p:['🌊','👀'],m:['lots and lots of salty water','what you do with your eyes'],s:['Fish swim in the ___.','I can ___ a bird with my eyes.']},
- {w:['pear','pair'],p:['🍐','🧦'],m:['a juicy fruit','two things that go together'],s:['I ate a juicy green ___.','I have a ___ of socks.']},
- {w:['knight','night'],p:['🛡️','🌙'],m:['a brave helper of the king, with a sword and shield','when it is dark and we go to sleep'],s:['The brave ___ rode a horse.','The stars come out at ___.']},
- {w:['bee','be'],p:['🐝','😊'],m:['a buzzy insect that makes honey','a little word, like in: be kind'],s:['A ___ makes honey.','Please ___ kind to your friends.']},
- {w:['hear','here'],p:['👂','📍'],m:['what you do with your ears','this place, right where we are'],s:['I ___ music with my ears.','Come ___ and sit with me.']},
- {w:['blue','blew'],p:['🔵','💨'],m:['the colour of the sky','what the wind did'],s:['The sky is ___.','The wind ___ my hat away.']},
- {w:['tail','tale'],p:['🐒','📖'],m:['the long part at the back of an animal','a story'],s:['The monkey has a long ___.','Read me a fairy ___.']},
- {w:['eight','ate'],p:['8️⃣','🍽️'],m:['the number 8','what you did when you had your dinner'],s:['A spider has ___ legs.','I ___ all my dinner.']},
- {w:['hare','hair'],p:['🐇','💇‍♀️'],m:['an animal like a big rabbit','what grows on your head'],s:['The ___ ran very fast.','I brush my ___ every morning.']},
- {w:['won','one'],p:['🏆','1️⃣'],m:['what you did when you came first','the number 1'],s:['We ___ the race!','I have ___ nose.']}
+ {w:['deer','dear'],p:['🦌','💌'],m:['an animal with antlers','a kind word for someone you love, like in a letter']},
+ {w:['sun','son'],p:['☀️','👦'],m:['the big bright star in the sky','a boy in a family']},
+ {w:['sea','see'],p:['🌊','👀'],m:['lots and lots of salty water','what you do with your eyes']},
+ {w:['pear','pair'],p:['🍐','🧦'],m:['a juicy fruit','two things that go together']},
+ {w:['knight','night'],p:['🛡️','🌙'],m:['a brave helper of the king, with a sword and shield','when it is dark and we go to sleep']},
+ {w:['bee','be'],p:['🐝','😊'],m:['a buzzy insect that makes honey','a small word for how you are, like kind or happy']},
+ {w:['hear','here'],p:['👂','📍'],m:['what you do with your ears','this place, right where we are']},
+ {w:['blue','blew'],p:['🔵','💨'],m:['the colour of the sky','what the wind did']},
+ {w:['tail','tale'],p:['🐒','📖'],m:['the long part at the back of an animal','a story']},
+ {w:['eight','ate'],p:['8️⃣','🍽️'],m:['the number 8','what you did when you had your dinner']},
+ {w:['hare','hair'],p:['🐇','💇‍♀️'],m:['an animal like a big rabbit','what grows on your head']},
+ {w:['won','one'],p:['🏆','1️⃣'],m:['what you did when you came first','the number 1']}
 ];
-const THERE={w:['there','their',"they're"],p:['👉','🐶','🎉'],m:['a place, over there. It has the word "here" inside it!','belongs to them, like their puppy','a short way to say "they are"'],
- s:['The ball is over ___.','The children love ___ puppy.','___ going to the party!']};
 function homoGame(pg){
  const H=save.homo=save.homo||{n:0,seen:{}};H.n++;keep();const ER=E('read');let tm=0;
  const key=it=>it.w.join('/');const seen=it=>H.seen[key(it)]||0;
  const pairs=shuf([...HOMO]).sort((a,b)=>seen(a)-seen(b)).slice(0,2);
- const useThere=H.n>=3&&H.n%2===1;
+ // No fill-the-gap sentences (Kat, Jan 1 2027): each word is matched to its picture, or to what it means.
  const plan=[];
- const addPair=it=>{const k=0;if(seen(it)<2)plan.push({t:'teach',it});plan.push({t:'pic',it,k});plan.push({t:'sent',it,k:1-k});H.seen[key(it)]=seen(it)+1};
+ const addPair=it=>{if(seen(it)<2)plan.push({t:'teach',it});plan.push({t:'pic',it,k:0});plan.push({t:'mean',it,k:1});H.seen[key(it)]=seen(it)+1};
  if(H.n===1)plan.push({t:'intro'});
- addPair(pairs[0]);
- if(useThere){if(!H.there)plan.push({t:'teach',it:THERE});H.there=(H.there||0)+1;shuf([0,1,2]).forEach(k=>plan.push({t:'sent',it:THERE,k}))}else addPair(pairs[1]);
+ addPair(pairs[0]);addPair(pairs[1]);
  keep();let step=0;
  const big=(e,cls='')=>`<span class="hme ${cls}">${e}</span>`;
  const wordCard=(it,i)=>`<div class="hmw"><button class="hmpic" type="button" data-say="${i}">${big(it.p[i])}</button><b>${esc(it.w[i])}</b><small>${esc(it.m[i])}</small></div>`;
@@ -345,16 +342,14 @@ function homoGame(pg){
    $('tip').textContent=three?'There, their and they\'re all sound the same. Look at what each one means!':'They sound the same, but look at the spelling and the meaning!';
    later(()=>say(three?'There, their, and they\'re all sound the same. There means a place. Their means it belongs to them. They\'re means they are.':`${it.w[0]}, ${it.m[0]}. And ${it.w[1]}, ${it.m[1]}.`,.85),300);
    pg.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(it.w[+b.dataset.say],.8));$('hmgo').onclick=next;return}
-  const k=s.k,ans=it.w[k],sent=s.t==='sent';let miss=0;
+  const k=s.k,ans=it.w[k],mean=s.t==='mean';let miss=0;
   const opts=shuf([...it.w]);
-  const q=sent?it.s[k].replace('___','<span class="hmblank">?</span>'):'';
-  pg.innerHTML=`<div class="ad hm"><p class="prompt">${sent?'Which word fits?':'Which word matches the picture?'}</p><div class="hmq">${big(it.p[k],'hmbig')}${sent?`<p class="hms">${q}</p>`:''}</div><div class="ans">${opts.map(o=>`<button class="stone hmb" type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="hmhear" type="button" aria-label="Hear it">🔊</button></div></div>`;
-  const readQ=()=>say(sent?it.s[k].replace('___',ans):ans,.85);$('hmhear').onclick=readQ;
-  $('tip').textContent=sent?'Read the sentence. Which spelling makes sense?':'They all sound the same! Which spelling goes with the picture?';
+  pg.innerHTML=`<div class="ad hm"><p class="prompt">${mean?'Which spelling means this?':'Which word matches the picture?'}</p><div class="hmq">${big(it.p[k],'hmbig')}${mean?`<p class="hms">${esc(it.m[k])}</p>`:''}</div><div class="ans">${opts.map(o=>`<button class="stone hmb" type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="hmhear" type="button" aria-label="Hear it">🔊</button></div></div>`;
+  const readQ=()=>say(mean?`Which spelling means ${it.m[k]}?`:ans,.85);$('hmhear').onclick=readQ;
+  $('tip').textContent=mean?`They sound the same! Which spelling means ${it.m[k]}?`:'They all sound the same! Which spelling goes with the picture?';
   later(readQ,300);
   pg.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const v=b.dataset.a;
    if(v===ans){b.classList.add('ok');const r=b.getBoundingClientRect();sparkle(r.left+r.width/2,r.top+r.height/2,12);chime([784,988,1175]);noteStat('lit','homo',miss===0);
-    if(sent){const p=pg.querySelector('.hmblank');if(p){p.textContent=ans;p.classList.add('ok')}}
     $('tip').textContent=`Yes! ${ans}: ${it.m[k]}.`;say(`Yes! ${ans}. ${it.m[k]}.`,.9);pg.querySelectorAll('[data-a]').forEach(x=>x.onclick=null);later(next,2200)}
    else{miss++;tm++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);const j=it.w.indexOf(v);
     $('tip').textContent=`That spelling means ${it.m[j]}. Look again!`;say(`${v} means ${it.m[j]}. Try again!`,.9);
@@ -566,7 +561,44 @@ function blendGame(pg,o){
  };
  round();
 }
-function vary(P){if(cur==='p')return P;if(RON()&&!P.some(p=>p.game==='phon'||p.game==='pickteam')){LVL().phon=RPH[rphStep()];P=[{game:'phon'},...P]}if(RON()&&P.some(p=>p.game==='pickteam')&&!P.some(p=>p.game==='phon')){LVL().phon=RPH[rphStep()];const i=P.findIndex(p=>p.game==='pickteam');P=[...P.slice(0,i+1),{game:'phon'},...P.slice(i+1)]}if(!P.some(p=>p.game==='heart')){const gi=P.findIndex(p=>p.game);P=gi>=0?[...P.slice(0,gi+1),{game:'heart'},...P.slice(gi+1)]:[...P,{game:'heart'}];if(RON()&&P.filter(p=>p.t&&p.a&&!p.game&&!p.fact).length>=2)P=[...P,{game:'recall'}]}if(RON()&&!P.some(p=>p.game==='hball')){const hi=P.findIndex(p=>p.game==='heart');if(hi>=0)P=[...P.slice(0,hi+1),{game:'hball'},...P.slice(hi+1)]}if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}if(!RON()&&!P.some(p=>p.game==='homo')&&(cur%2===1||!(save.homo&&save.homo.n))){const i=P.findIndex(p=>p.game==='read');if(i>=0)P=[...P.slice(0,i+1),{game:'homo'},...P.slice(i+1)]}if(!RON()&&cur%2===0&&!P.some(p=>p.game==='clock'||p.game==='money')){save.lmx=(save.lmx||0)+1;const g=save.lmx%2?'clock':'money';let i=P.findIndex(p=>p.game==='read');if(i<0)P.forEach((p,j)=>{if(p.game)i=j});P=i>=0?[...P.slice(0,i+1),{game:g},...P.slice(i+1)]:[...P,{game:g}]}if(RON()&&cur%2===1&&!LVL().gold&&world!=='clash'&&!P.some(p=>p.game==='bond')){let i=P.findIndex(p=>p.game==='add'||p.game==='count');if(i<0)i=P.findIndex(p=>p.game==='heart');P=i>=0?[...P.slice(0,i+1),{game:'bond'},...P.slice(i+1)]:[...P,{game:'bond'}]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;let g=A[(n+cur+s++)%A.length];if(RON()&&(g==='read'||g==='build')&&RPH[rphStep()].cvc)g='pop';return Object.assign({},p,{game:g})})}
+// Build the word (Ronan): hear a word, then tap its sounds in order to build it. Tiles are sounds (d, o, g or sh, i, p),
+// so the later stages work too. Words come from the phonics ladder up to where Ronan is, mostly from his current stage.
+const GRAPH=['igh','ck','ll','ss','ff','zz','sh','ch','th','ng','wh','qu','ai','ee','oa','oo','ar','or','ur','ow','oi'];
+const GSND={ck:'k',ll:'lll',ss:'sss',ff:'fff',zz:'zzz',sh:'shhh',ch:'ch',th:'th',ng:'ng',wh:'w',qu:'kw',ai:'ay',ee:'ee',igh:'eye',oa:'oh',oo:'oo',ar:'ar',or:'or',ur:'er',ow:'ow',oi:'oy'};
+const gsplit=w=>{const o=[];let i=0;while(i<w.length){const g=GRAPH.find(x=>w.startsWith(x,i));if(g){o.push(g);i+=g.length}else{o.push(w[i]);i++}}return o};
+const gsay=g=>GSND[g]||LSND[g]||g;
+const SAME=[['c','k','ck','qu'],['s','ss'],['l','ll'],['f','ff'],['z','zz','s'],['w','wh'],['x','ks']];
+function wordBuildGame(pg,o={}){
+ const k=rphStep(),R=o.R||4,learned=RPH.slice(0,k+1),cur=RPH[k];let r=0,tm=0;const used=[];
+ const pool=learned.flatMap(Q=>Q.words.map(w=>[w,Q]));
+ const known=[...new Set([...learned.flatMap(Q=>Q.nw||[]),...learned.filter(Q=>!Q.cvc).map(Q=>Q.pat)])];
+ const round=()=>{
+  const mine=shuf(cur.words.filter(w=>!used.includes(w))),rest=shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)));
+  const w=(Math.random()<.65?mine[0]:rest[0])||mine[0]||cur.words[r%cur.words.length],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
+  const G=gsplit(w),alike=g=>SAME.some(S=>S.includes(g)&&S.some(x=>G.includes(x))),extra=shuf(known.filter(g=>!G.includes(g)&&!alike(g))).slice(0,G.length>3?1:2);
+  const tiles=shuf([...G,...extra]),pic=WPIC[w]||'';let at2=0,miss=0,mt=0;
+  pg.innerHTML=`<div class="sp wb"><div class="spl"><div class="pic">${pic?`<svg viewBox="0 0 200 150"><text x="100" y="80" font-size="92" text-anchor="middle" dominant-baseline="central">${pic}</text></svg>`:`<p class="prompt" style="font-size:40px">🔊</p>`}</div><button class="hear ic" id="wbh" type="button" aria-label="Hear the word">🔊</button><p class="prompt">Build the word!</p></div>
+   <div><div class="slots">${G.map((_,i)=>`<button class="sl" type="button" data-i="${i}" aria-label="Sound ${i+1}"></button>`).join('')}</div>
+   <div class="tiles">${tiles.map((g,i)=>`<button class="stone tile" type="button" data-t="${i}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+   <div class="adf"><span>Word ${r+1} of ${R}</span></div></div></div>`;
+  const slots=[...pg.querySelectorAll('.sl')],tl=[...pg.querySelectorAll('.tile')];
+  const stretch=()=>G.map(gsay).join('... ');
+  const hear=()=>say(`${w}. ${stretch()}. ${w}!`,.7);$('wbh').onclick=hear;
+  $('tip').textContent=r===0?`Listen: ${w}. Say it slowly: ${G.join('-')}. Tap the sounds in order!`:`Listen: ${w}. Which sound comes first?`;
+  later(()=>say(r===0?`Let's build the word ${w}. Say it slowly. ${stretch()}. Tap the first sound.`:`Build the word ${w}. ${stretch()}.`,.75,false,true),300);
+  tl.forEach(t=>t.onclick=()=>{if(t.classList.contains('used'))return;const g=t.dataset.g;
+   if(g===G[at2]){t.classList.add('used');slots[at2].textContent=g;slots[at2].classList.add('f','ok');chime([880+at2*110],.1);say(gsay(g),.75);pg.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));at2++;miss=0;
+    if(at2>=G.length){tl.forEach(x=>x.onclick=null);tm+=Math.min(mt,2);noteWord(w,mt>0);noteSnd(Q.pat,w,mt===0);
+     const rc=pg.querySelector('.slots').getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,18);chime([784,988,1175,1568]);
+     $('tip').textContent=`${G.join('-')}... ${w}! You built it!`;later(()=>say(`${stretch()}... ${w}! You built it!`,.75),500);r++;
+     if(r<R)later(round,2600);else later(()=>gWin(o.win||`You can build words, ${KID()==='girl'?'clever girl':'clever boy'}!`,'read',tm),2200)}
+    else $('tip').textContent=`Yes, ${g}! What sound comes next? ${G.slice(0,at2).join('-')}...`}
+   else{miss++;mt++;noFx(t);say(`That says ${gsay(g)}. Listen: ${stretch()}.`,.75);$('tip').textContent=at2===0?`That one says ${g}. Listen to the start of ${w}.`:`That one says ${g}. What comes after ${G.slice(0,at2).join('-')}?`;
+    if(miss>=2){const h=tl.find(x=>!x.classList.contains('used')&&x.dataset.g===G[at2]);if(h)h.classList.add('hint')}}});
+ };
+ round();
+}
+function vary(P){if(cur==='p')return P;if(RON()&&!P.some(p=>p.game==='phon'||p.game==='pickteam')){LVL().phon=RPH[rphStep()];P=[{game:'phon'},...P]}if(RON()&&P.some(p=>p.game==='pickteam')&&!P.some(p=>p.game==='phon')){LVL().phon=RPH[rphStep()];const i=P.findIndex(p=>p.game==='pickteam');P=[...P.slice(0,i+1),{game:'phon'},...P.slice(i+1)]}if(!P.some(p=>p.game==='heart')){const gi=P.findIndex(p=>p.game);P=gi>=0?[...P.slice(0,gi+1),{game:'heart'},...P.slice(gi+1)]:[...P,{game:'heart'}];if(RON()&&P.filter(p=>p.t&&p.a&&!p.game&&!p.fact).length>=2)P=[...P,{game:'recall'}]}if(RON()&&!P.some(p=>p.game==='hball')){const hi=P.findIndex(p=>p.game==='heart');if(hi>=0)P=[...P.slice(0,hi+1),{game:'hball'},...P.slice(hi+1)]}if(!RON()&&!P.some(p=>p.game==='read')){const i=P.findIndex(p=>p.game==='spell');if(i>=0)P=[...P.slice(0,i+1),{game:'read'},...P.slice(i+1)]}if(!RON()&&!P.some(p=>p.game==='homo')&&(cur%2===1||!(save.homo&&save.homo.n))){const i=P.findIndex(p=>p.game==='read');if(i>=0)P=[...P.slice(0,i+1),{game:'homo'},...P.slice(i+1)]}if(!RON()&&cur%2===0&&!P.some(p=>p.game==='clock'||p.game==='money')){save.lmx=(save.lmx||0)+1;const g=save.lmx%2?'clock':'money';let i=P.findIndex(p=>p.game==='read');if(i<0)P.forEach((p,j)=>{if(p.game)i=j});P=i>=0?[...P.slice(0,i+1),{game:g},...P.slice(i+1)]:[...P,{game:g}]}if(RON()&&cur%2===1&&!LVL().gold&&world!=='clash'&&!P.some(p=>p.game==='bond')){let i=P.findIndex(p=>p.game==='add'||p.game==='count');if(i<0)i=P.findIndex(p=>p.game==='heart');P=i>=0?[...P.slice(0,i+1),{game:'bond'},...P.slice(i+1)]:[...P,{game:'bond'}]}if(RON()&&!P.some(p=>p.game==='wbuild')){let i=P.findIndex(p=>p.game==='add'||p.game==='count');if(i<0)i=P.findIndex(p=>p.game==='hball'||p.game==='heart');P=i>=0?[...P.slice(0,i+1),{game:'wbuild'},...P.slice(i+1)]:[...P,{game:'wbuild'}]}save.plays=save.plays||{};const key=world+cur,n=save.plays[key]=(save.plays[key]||0)+1;keep();let s=0;return P.map(p=>{const A=p.game&&ALT[p.game];if(!A)return p;let g=A[(n+cur+s++)%A.length];if(RON()&&(g==='read'||g==='build')&&RPH[rphStep()].cvc)g='pop';return Object.assign({},p,{game:g})})}
 
 // Bobbin: a cheeky cotton reel who chatters in the dress-up room and design studio
 (function(){

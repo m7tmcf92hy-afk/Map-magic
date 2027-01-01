@@ -171,13 +171,12 @@ function heartGame(pg){
  $('tip').textContent=`These are heart words. Some letters are tricky, so we learn them by heart! Tap each heart to hear it.`;
  pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;say(w,.75);b.classList.add('on');heard.add(w);if(heard.size>=set.length){$('hwgo').hidden=false}});
  $('hwgo').onclick=()=>quiz();
- const story=(LL.pages||[]).filter(p=>p.t&&!p.game).map(p=>p.t);
  const quiz=()=>{const R=5;let r=0;
   const round=()=>{
    const target=set[r%set.length];let miss=0;
    const pool=HW.filter(x=>x!==target&&!set.includes(x)&&HW.indexOf(x)<HW.indexOf(set[set.length-1])+6);
    const n=ER>=1?1:ER<0?3:2,opts=shuf([target,...shuf([...set.filter(x=>x!==target),...pool]).slice(0,n)]);
-   let sent=null;if(r===R-1){const cands=story.map(t=>{const toks=t.split(' ');const i=toks.findIndex(k=>set.includes(k.replace(/[^A-Za-z']/g,'').toLowerCase())&&k.replace(/[^A-Za-z']/g,'')!=='I'&&k.replace(/[^A-Za-z']/g,'')!=='a');return i>=0?[toks,i]:null}).filter(Boolean);if(cands.length)sent=cands[Math.floor(Math.random()*cands.length)]}
+   const sent=null; // no missing-word sentence round any more (Kat, Jan 1 2027): every round is listen and find
    const tw=sent?sent[0][sent[1]].replace(/[^A-Za-z']/g,'').toLowerCase():target;
    const optsF=sent?shuf([tw,...shuf(HW.filter(x=>x!==tw&&Math.abs(x.length-tw.length)<=2&&x!=='I'&&x!=='a')).slice(0,n)]):opts;
    pg.innerHTML=`<div class="ad"><p class="prompt">${sent?'Which heart word goes in the gap?':'Find the heart word!'}</p>${sent?`<p class="hwsent">${sent[0].map((k,i)=>i===sent[1]?`<span class="hwgap">${hwHeart('?','sm')}</span>`:esc(k)).join(' ')}</p>`:''}<div class="hwrow">${optsF.map(w=>`<button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w)}</button>`).join('')}</div><div class="adf"><button class="hear ic" id="hwHear" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
