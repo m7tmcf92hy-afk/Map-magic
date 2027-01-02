@@ -76,7 +76,7 @@ async function story(size){
  for(const kw of WLIST){const [kid,w]=kw.split(':');
   await loadGame();
   let n=0;try{n=ev(`load('${kid}');${EASE!==null?`save.ease={math:${EASE},spell:${EASE},read:${EASE},name:${EASE},snd:${EASE}};`:''}world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den','corner'].forEach(i=>$(i).hidden=true);openStory(${LEVEL});pages.length`)}catch(e){log('  '+kw+': error '+e.message);continue}
-  for(let i=0;i<n;i++){ev(`at=${i};show()`);await sleep(WAIT);const kind=ev(`pages[${i}].game||(pages[${i}].fact?'fact page':'story page')`);report(size,`${kid} ${w} L${LEVEL+1} page ${i+1} ${kind}`,G().document.getElementById('page'))}
+  for(let i=0;i<n;i++){ev(`at=${i};show()`);await sleep(WAIT);const kind=ev(`pages[${i}].game||(pages[${i}].fact?'fact page':'story page')`);report(size,`${kid} ${w} L${LEVEL+1} page ${i+1} ${kind}`,G().document.getElementById('page'));if(kind!=='story page'&&kind!=='fact page')for(let c=0;c<CLICKS;c++){const pg=G().document.getElementById('page');if(G().document.getElementById('story').hidden||ev('at')!==i)break;const bs=[...pg.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!/hear|🔊/.test(b.className+b.textContent)&&!b.closest('.adf'));if(!bs.length)break;bs[Math.floor(Math.random()*bs.length)].click();await sleep(1300);report(size,`${kid} ${w} L${LEVEL+1} page ${i+1} ${kind} after tap ${c+1}`,G().document.getElementById('page'))}}
  }
 }
 (async()=>{
