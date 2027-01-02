@@ -773,3 +773,14 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 .kwchip{position:relative;padding-right:34px}
 .kwx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#0001;color:#555;font:700 13px/24px sans-serif;padding:0}
 @media (max-height:780px) and (min-width:601px){.iknow{font-size:13px;padding:5px 10px}.hwc,.phc{gap:4px}}
+/* Jan 2027: screens fit the iPad with no scrolling (see the fit-to-screen code at the end of js/story.js) */
+#story{grid-template-columns:minmax(0,1fr)}
+.page.fitz{overflow:hidden}
+@media (max-height:820px) and (min-width:601px){
+ .bar{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:6px}.home{width:46px;height:46px}
+ .frieze{height:10px}
+ .nav{padding-top:4px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}.back{width:54px;height:54px;font-size:26px}.tip svg{width:48px;height:48px}
+ .page{padding-top:clamp(10px,1.6vh,22px)}
+}
+.potsc{max-height:min(378px,38vh)}
+.tsvg{width:min(78vw,46vh,440px)}
