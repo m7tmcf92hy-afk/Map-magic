@@ -165,7 +165,7 @@ Kat asked for same-size world thumbnails, no scrolling to see the exercises, a f
 - Make a scene's Places button showed no backgrounds after the split, because `LSCBG` in `js/den.js` kept only pictures with long addresses. It now keeps every background.
 - `preview/fit-check.html` is a test tool: it opens the test copy at iPad and phone sizes in a frame and lists any screen that needs scrolling. For example `preview/fit-check.html?sizes=768x1024,1024x768&t=screens,games,story`. `pause=<screen name>` stops on a screen and lists what sticks out past the edge. It uses the browser's own saved progress, not the iPad's.
 
-## Orangutan Jungle (in the test copy since Jan 2 2027, not live yet)
+## Orangutan Jungle (live since Jan 2 2027, offline version mm-split-35)
 
 Ronan's primate world, built from Kat's 30 pictures and her plan. World key `orangutan`, save name `ogk`, code in `worlds/orangutan.js`. Guide Dr Sari (`sariS`), pet Peep the tarsier (`ogpeep`/`ogpeepS`), story character baby Jambu (prop `og_jambu`), boss Raja (`raja`). Families `orangutan`, `gibbon`, `proboscis`, `slowloris` and `sumatran` 1-3 (new names on purpose, because Animal World already uses `monkey1`-`monkey4`). Backgrounds `rainforest_rescue`, `school`, `river`, `night`, `wild`; props `og_fruit`, `og_nest`, `og_milk`, `og_trophy` (the Golden Tree), coin `og_coin`, map `og_mapimg`.
 
