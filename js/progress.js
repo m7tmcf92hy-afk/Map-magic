@@ -93,7 +93,7 @@ function openStickers(){
  ws.forEach(w=>{const W=WORLDS[w];if(!W)return;const lv=save[WKEY[w]]||0;
   const st=W.levels.map((L,i)=>{const rw=L.reward||'',on=items.includes(rw)||lv>i;let inner='',name=L.title||'';
    try{if(String(rw).startsWith('dino-')){const c=CHAINS.find(x=>x.id===rw.slice(5));if(c){const sp=c.stages[0];name=SPECIES[sp].n;inner=`<svg viewBox="0 30 300 190">${drawDino(sp)}</svg>`}}
-    else{const it=ITEMS.find(x=>x.id===rw);if(it){name=it.n;inner=`<svg viewBox="${it.vb}">${wa(it.id)}</svg>`}else if(L.rewardArt){inner=L.rewardArt()}}}catch(e){}
+    else{const it=ITEMS.find(x=>x.id===rw);if(it){name=it.n;inner=rwImg(it.id)||`<svg viewBox="${it.vb}">${wa(it.id)}</svg>`}else if(L.rewardArt){inner=rwImg(rw)||L.rewardArt()}}}catch(e){}
    if(!inner)inner=`<svg viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36Z" fill="#ffcf4a"/></svg>`;
    return stk(inner,name,on,((i*37+w.length*11)%13)-6)}).join('');
   h+=`<section><h3>${esc(W.mapTitle||w)}</h3><div class="stks">${st}</div></section>`});

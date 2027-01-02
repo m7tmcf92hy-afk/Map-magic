@@ -56,7 +56,7 @@ Object.assign(art,{
  x2:()=>`${WOODS()}<g fill="#8a6a4a" opacity=".7">${[[120,400],[250,372],[400,366],[520,374]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="8"/>`).join('')}</g>
   ${upper('sissiS',240,190,100,110,'0 0 300 330')}<g transform="translate(290 340) scale(.9)"><g data-swap="horse_black">${HORSE('#2b2230','#14101a','#1e1824')}</g></g>${upper('livS2',440,257,60,75,'0 0 160 200')}<g transform="translate(470 360) scale(.65)"><g data-swap="pony_grey">${HORSE('#b9b4c2','#6e6878','#9e98a8')}</g></g>
   <use href="#dogS" x="80" y="300" width="80" height="80"/><text x="200" y="120" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#7a4f2a">clip clop!</text>`,
- x3:()=>`${WOODS()}<g transform="translate(300 370) scale(1.5)">${GOAT}</g>
+ x3:()=>`${WOODS()}${(()=>{const I=LIVX.goat,W=150,H=W*I.r;return `<image href="${I.u}" x="${300-W/2}" y="${(398-H).toFixed(1)}" width="${W}" height="${H.toFixed(1)}"/>`})()}
   ${upper('livS2',57,228,66,82,'0 0 160 200')}<g transform="translate(90 340) scale(.7)"><g data-swap="pony_grey">${HORSE('#b9b4c2','#6e6878','#9e98a8')}</g></g><use href="#dogS" x="460" y="290" width="90" height="90"/>
   <g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M450 300 l-16 -10 M448 324 h-20"/></g><text x="380" y="240" font-family="Nunito,sans-serif" font-weight="900" font-size="36" fill="#e0405a">Woof!</text>`,
  x4:()=>`<rect width="600" height="420" fill="#cfeaf7"/>${[[60,140],[540,140]].map(([x,y])=>`<rect x="${x-10}" y="${y}" width="20" height="130" fill="#7a4f2a"/><circle cx="${x}" cy="${y}" r="60" fill="#3f8a46"/>`).join('')}<rect y="250" width="600" height="40" fill="#7fbf6a"/><rect y="280" width="600" height="140" fill="#5fa8d9"/>
@@ -95,7 +95,7 @@ Object.assign(art,{
   <circle cx="330" cy="250" r="110" fill="#ffd76a" opacity=".25"/><use href="#sissiS" x="260" y="110" width="160" height="251"/>${PROP('sissi_lamp',398,214,28)}
   <use href="#livS2" x="430" y="200" width="100" height="188"/><text x="420" y="180" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="#fff3a0">Fluff!</text>`,
  y4:()=>`<rect width="600" height="420" fill="#8a2a20"/><g stroke="#6e2018" stroke-width="4">${[60,130,200,270,340,410,480,550].map(x=>`<path d="M${x} 0 V300"/>`).join('')}</g><rect y="300" width="600" height="120" fill="#c9a050"/><circle cx="300" cy="260" r="200" fill="#ffd76a" opacity=".22"/>
-  <path d="M170 360 Q220 270 300 280 Q380 270 430 360Z" fill="#e8c060"/><g stroke="#c9a050" stroke-width="3">${[200,240,280,320,360,400].map(x=>`<path d="M${x} 360 l10 -40"/>`).join('')}</g>
+  ${(()=>{const W=300,H=W*PROPIMG.prop_haypile.r;return PROP('prop_haypile',300-W/2,372-H,W)})()}
   <use href="#dogS" x="230" y="270" width="80" height="80"/><g transform="translate(350 316) scale(1.3)"><g data-swap="lamb">${LAMB}</g></g><g font-family="Nunito,sans-serif" font-weight="900" fill="#fff3a0"><text x="400" y="270" font-size="22">z</text><text x="414" y="252" font-size="28">z</text></g>
   <use href="#livS2" x="60" y="180" width="110" height="206"/><use href="#sissiS" x="460" y="130" width="140" height="219"/>`,
  y5:()=>`${NIGHT('ng5')}${SKYSTARS(60)}<path transform="translate(470 80) scale(3)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff3a0"/><circle cx="470" cy="80" r="40" fill="#fff3a0" opacity=".2"/>
