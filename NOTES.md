@@ -217,3 +217,13 @@ A new world with a fierce top form needs its family added to `BRAVE_FAM`, and a 
 ## Palace tables (live Jan 2 2027, offline version mm-split-40)
 
 Kat painted five tables for Livia's palace rooms: `fur_table_tea`, `fur_table_banquet`, `fur_table_dressing`, `fur_table_marble` and `fur_table_flowers` in `PROPIMG` (`js/pictures.js`), right after `fur_table`. They're new furniture, not swaps: Livia's Things list (`LSCPROPS` in `js/den.js`) shows every `fur_` picture, so a new `fur_` painting needs only its `PROPIMG` line and its `sw.js` entry. Kat's originals are in the project's files under props/palace-tables.
+
+## The Rose Castle (test copy only, Jan 2 2027)
+
+Livia's new world, built from Kat's 25 pictures and her plan, in the same pattern as the Snow Queen's Ice Palace. World key `rose`, save name `rsw`, code in `worlds/rose.js` (only in `preview/` until Kat says yes). Guide Princess Rosalind (`rosalindS`, scene picture `rosalind`), pet the firefly (`rosefireflyS`, picture `firefly`, called "Firefly" in the sentence games), characters `rosebeast` (the Beast; not `beast`, which the game already uses), `prince_leo`, `rose_fairy` and `papa`. Backgrounds `rose_forest`, `rose_hall`, `rose_garden`, `rose_library`, `rose_mirror_room`, `rose_ballroom`; props `prop_rosetree`, `prop_rosetree_glow`, `prop_magicmirror`, `prop_rosebook`, `prop_watercan`, `prop_birdfeeder`, `prop_rosering`; map `rose_mapimg`.
+
+- Levels and map stops: The Rose Forest, The Castle Hall, The Rose Garden, The Mirror Tower, The Rose Ball. Sounds igh, ea, ar, ow (cow), ce. Kat's five facts are word for word.
+- Rewards in order: `acc_rosetiara`, `acc_roseslippers`, `acc_rosenecklace`, `acc_rosewings` (ACC in `js/dressup.js`, pictures in `DRESSIMG`) and the dress `rose` (`livP_rose` symbol, `FEET.rose`, hair recolouring uses the default mask like the Snow gown).
+- Story rules from Kat: only her own names, nothing from films, the Beast gentle and silly-grumpy, a story about kindness. The Beast is Prince Leo after a flower spell from a magic book went wrong; a true friend's kindness undoes it at the ball.
+- Livia's Things: `LIVPFX` in `js/den.js` now also keeps the six character pictures by exact name; `LSCBG` keeps `rose_` backgrounds. Brave mode needs nothing (no fierce forms, world not hidden).
+- Build scripts and Kat's originals are in the project files under rose-world/ (`tools/port_rose.py CODE_DIR INDEX PICS_JSON ROSE_JS [SW_JS]` applies the whole world to live or test files; run it on the live files to go live, then copy `worlds/rose.js`, add the pictures to `sw.js` and bump `V`, which the script does when given `sw.js`).
