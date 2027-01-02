@@ -78,12 +78,12 @@ const WAVES_old=y=>`<g stroke="#cfeeff" stroke-width="5" stroke-linecap="round" 
 Object.assign(art,{
  r1:()=>`${SKY('sk1')}<circle cx="520" cy="70" r="34" fill="#fff0b0"/><path d="M0 250 Q150 230 300 245 T600 240 V300 H0Z" fill="#7fcf6a"/>${PALM(60,262,.8)}${PALM(540,256,.7)}
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  ${PROP('prop_boat',110,30,380,' data-flat="1"')}<use href="#cleoS" x="190" y="235" width="102" height="160"/><use href="#livS" x="290" y="285" width="58" height="110"/>${BOATF(110,30,380,'hullR1')}<use href="#catS" x="414" y="292" width="44" height="52"/>
+  ${PROP('prop_boat',110,30,380,' data-flat="1"')}<use href="#cleoS" x="190" y="235" width="102" height="160"/><use href="#livS" x="290" y="262" width="58" height="110"/>${BOATF(110,30,380,'hullR1')}<use href="#catS" x="414" y="292" width="44" height="52"/>
   ${WAVES(380)}`,
  r2:()=>`${SKY('sk2')}<path d="M0 250 Q150 232 300 246 T600 238 V300 H0Z" fill="#7fcf6a"/>
   <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"><path d="M40 120 Q100 100 160 120"/><path d="M70 170 Q140 150 210 170"/><path d="M30 210 Q90 196 140 210"/></g>
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  ${PROP('prop_boat',260,92,320,' data-flat="1"')}<use href="#cleoS" x="330" y="290" width="70" height="110"/><use href="#livS" x="400" y="318" width="44" height="82"/>${BOATF(260,92,320,'hullR2')}
+  ${PROP('prop_boat',260,92,320,' data-flat="1"')}<use href="#cleoS" x="330" y="278" width="70" height="110"/><use href="#livS" x="400" y="298" width="44" height="82"/>${BOATF(260,92,320,'hullR2')}
   ${PROP('egypt_jumping_fish',70,196,130)}${WAVES(370)}`,
  r3:()=>`<rect width="600" height="130" fill="#9fdcf5"/><rect y="120" width="600" height="300" fill="#3d86c6"/>
   ${PROP('egypt_fish',402,236,64,' data-flat="1" opacity=".85"')}
