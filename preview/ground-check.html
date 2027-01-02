@@ -14,7 +14,11 @@ const f=document.getElementById('f');
 f.onload=()=>setTimeout(prep,900);
 f.src='Index.html.html?gc='+Date.now();
 // cmp=1 draws each picture twice: before (the live game's code) and after (the test copy's code)
-async function prep(){if(Q.get('cmp')==='1'){try{const W=f.contentWindow;const sc=await (await fetch('../js/scenes.js?'+Date.now())).text(),co=await (await fetch('../js/core.js?'+Date.now())).text();
+async function prep(){
+ // load the test copy's newest shadow and Livia code, in case the browser kept an older copy of those files
+ try{const W=f.contentWindow;const sc=await (await fetch('js/scenes.js?'+Date.now())).text(),co=await (await fetch('js/core.js?'+Date.now())).text();
+  const a=sc.indexOf('const GBASE=')>=0?sc.indexOf('const GBASE='):sc.indexOf('function groundShade(');W.eval(sc.slice(a,sc.indexOf('function decoClean('))+'\n'+co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')))}catch(e){document.title='fresh error '+e.message}
+ if(Q.get('cmp')==='1'){try{const W=f.contentWindow;const sc=await (await fetch('../js/scenes.js?'+Date.now())).text(),co=await (await fetch('../js/core.js?'+Date.now())).text();
  const g=sc.slice(sc.indexOf('function groundShade('),sc.indexOf('function decoClean(')).replace('function groundShade(','function groundShadeOld(').replace("'#gshdG'","'#gshdO'").replace(/id="gshdG"/,'id="gshdO"').replace(/url\(#gshdG\)/g,'url(#gshdO)');
  const l=co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')).replace('function livSym(','function livSymOld(');W.eval(g+'\n'+l)}catch(e){document.title='cmp error '+e.message}}run()}
 function run(){
