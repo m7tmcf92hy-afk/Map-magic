@@ -820,3 +820,11 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
  #paint .pe{width:48px;height:48px;font-size:22px}#paint #pstk{max-height:none}
  #paint .pbgb{width:72px;height:50px}
 }
+@media (orientation:landscape) and (max-height:600px){
+ #paint:not(:has(#psvg[viewBox^="-50"])) #pstk,#paint:has(#psvg[viewBox^="-50"]) #pstk{max-height:none}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psw,#paint:has(#psvg[viewBox^="-50"]) .psw{width:36px;height:36px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psz button{width:40px;height:40px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pmodes button,#paint:has(#psvg[viewBox^="-50"]) .pmodes button{flex:1 1 40%;padding:6px 4px;font-size:14px}
+ #paint:has(#psvg[viewBox^="-50"]){grid-template-columns:minmax(0,1fr) clamp(200px,32vw,300px);column-gap:10px;row-gap:6px}
+ #paint:has(#psvg[viewBox^="-50"]) .ptools{padding:6px;gap:6px}
+}
