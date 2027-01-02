@@ -832,3 +832,11 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 .stagec{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #doll{max-height:96%;justify-self:center;align-self:end}
 @media (max-width:900px){#room .bar h2{display:none}}
+
+/* What they love: interests picker and starred worlds (Jan 2027) */
+.lkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.lkb{display:flex;align-items:center;gap:8px;text-align:left;font:800 15px/1.2 Nunito,sans-serif;color:#3a1a10;background:#fff;border:3px solid #e8d2a8;border-radius:14px;padding:8px 10px;min-height:48px}
+.lkb span{font-size:24px}
+.lkb.on{background:#fff3c4;border-color:#f0c23a;box-shadow:0 0 0 3px #ffe27a}
+.wc{position:relative}
+.wc .lkstar{position:absolute;top:6px;right:8px;font-size:22px;font-style:normal;filter:drop-shadow(0 1px 2px #0004);pointer-events:none}

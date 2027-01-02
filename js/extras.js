@@ -274,3 +274,35 @@ function litReport(o,ron,nm,boy){if(boy===undefined)boy=ron;
   <h5>🎯 To work on</h5>${work.length?`<ul class="lwork">${work.map(([a,t])=>`<li><b>${esc(a)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:`<p class="pnote">Nothing stands out. ${He} is doing well across the board.</p>`}`;
  const text=`${name}'s reading report\n${summary}\n${lvlNote.join('\n')}\n\nGoing well:\n${good.map(g=>'- '+g).join('\n')||'- Nothing stands out yet'}\n\nTo work on:\n${work.map(([a,t])=>'- '+a+'. '+t).join('\n')||'- Nothing stands out'}`;
  return {html,text}}
+
+// ---------- What they love (Jan 2027): an interests picker on the grown-ups page ----------
+// save.likes = the interest ids ticked for this player. Worlds with a matching interest move to the top of the
+// world list (each section sorted on its own) with a star, and where a game has a word with a matching picture,
+// that word comes up more often. Every world stays open; nothing is hidden.
+const LIKES=[['dinos','🦖','Dinosaurs'],['wild','🦁','Wild animals'],['sea','🐙','Sea creatures'],['bugs','🐞','Bugs and creepy crawlies'],['monsters','👹','Monsters and myths'],['gross','🤢','Slime and stinky things'],['robots','🤖','Robots and machines'],['fire','🌋','Volcanoes and dragons'],['snow','❄️','Snow and ice'],['space','⭐','Space and stars'],['princess','👑','Princesses and palaces'],['magic','🧚','Fairies, elves and mermaids'],['spooky','🎃','Spooky things'],['gems','💎','Gems and treasure'],['history','🏛️','Long ago (Egypt, Greece)'],['fashion','👗','Dress-ups and sewing']];
+const WTAGS={dino:['dinos'],league:['dinos'],mutant:['dinos','monsters'],ghost:['dinos','spooky'],battle:['dinos','wild','monsters'],robo:['robots','dinos'],reptile:['wild','dinos'],
+ ocean:['sea','dinos'],deepsea:['sea'],mermaid:['sea','magic'],animal:['wild'],hyena:['wild'],sabretooth:['wild','history'],ice:['wild','snow','history'],orangutan:['wild'],
+ bugs:['bugs'],stinky:['bugs','gross'],fungus:['bugs','gross'],slime:['gross','monsters'],junk:['robots','gross'],monster:['monsters'],clash:['monsters'],myth:['monsters','history'],shadow:['monsters','fire','spooky'],lava:['fire','gems'],
+ egypt:['princess','history'],sissi:['princess','fashion'],goldsilver:['princess','gems'],snow:['princess','snow','magic'],elven:['princess','magic','fire'],crystal:['gems','magic'],starsky:['space','robots','magic'],bobbin:['fashion'],spooky:['spooky','magic'],greece:['history','princess']};
+const LIKEW={wild:'cat bat hog rat yak fox pig pup dog hen cow goat sheep seal skunk rabbit frog snake duck chick bird owl lion',sea:'fin fish net crab shell seal shark prawn ship boat sail turtle wet octopus',bugs:'bug ant moth bee web snail buzz insect',
+ dinos:'bone egg tail claw roar',monsters:'dragon fright roar',robots:'robot rocket jet van truck screw cog',fire:'hot sun fire torch light red dragon',snow:'ice snow coat scarf sled',space:'rocket star moon night light jet',
+ princess:'king ring crown queen castle',magic:'star wish ring crown kite',spooky:'night moon bat web fright moth',gems:'ring gem gold star',history:'king boat ship sail pot',fashion:'hat wig coat sock shirt scarf purse tie ring dress',gross:'mud bug mess stew slime'};
+const likes=(sv=save)=>Array.isArray(sv.likes)?sv.likes:[];
+const likedWord=w=>{const L=likes();return !!L.length&&L.some(t=>(' '+(LIKEW[t]||'')+' ').includes(' '+String(w).toLowerCase()+' '))};
+// put liked words first most of the time (not always, so the same word doesn't lead every game)
+const likeFirst=a=>!likes().length||Math.random()>=.6?a:[...a.filter(likedWord),...a.filter(w=>!likedWord(w))];
+function likesSort(){const box=$('wcards');if(!box)return;box.querySelectorAll('.lkstar').forEach(x=>x.remove());box.querySelectorAll('.wc.liked').forEach(b=>b.classList.remove('liked'));
+ const L=likes();if(!L.length)return;
+ const score=d=>{const b=d.querySelector('.wc[data-w]');return b?(WTAGS[b.dataset.w]||[]).filter(t=>L.includes(t)).length:0};
+ let run=[];const flush=()=>{if(run.length>1){const anchor=run[run.length-1].nextSibling;run.map((d,i)=>[d,score(d),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).forEach(([d])=>box.insertBefore(d,anchor))}run=[]};
+ [...box.children].forEach(c=>{if(c.tagName==='DIV'&&c.querySelector('.wc[data-w]'))run.push(c);else flush()});flush();
+ box.querySelectorAll('.wc[data-w]').forEach(b=>{if(score(b.parentNode)>0){b.classList.add('liked');b.insertAdjacentHTML('beforeend','<i class="lkstar" aria-hidden="true">⭐</i>')}})}
+function openLikes(){const nm=who==='livia'?'Livia':who==='ronan'?'Ronan':((PME()||{}).name||'this player');
+ const paint=()=>{const L=likes();$('gcard').innerHTML=`<h3>What ${esc(nm)} loves</h3><p class="gnote">Tick the things ${esc(nm)} is into right now. Worlds that match move to the top of the world list with a ⭐, and words with matching pictures come up more often in the word games. Every world stays open.</p>
+  <div class="lkgrid">${LIKES.map(([id,em,lab])=>`<button type="button" class="lkb${L.includes(id)?' on':''}" data-lk="${id}"><span>${em}</span>${esc(lab)}</button>`).join('')}</div>
+  <p class="gnote">${L.length?`${L.length} ticked.`:'Nothing ticked, so the worlds stay in their usual order.'} You can change this any time.</p>
+  <div class="gfoot"><button class="swap" style="color:#3a1a10;border-color:#d39a3a;background:#fff" type="button" id="lkBack">Back</button><button class="big" type="button" id="lkDone">Done</button></div>`;
+  $('gcard').querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const id=b.dataset.lk,L2=likes().slice(),i=L2.indexOf(id);if(i<0)L2.push(id);else L2.splice(i,1);save.likes=L2;keep();chime(i<0?[784,988]:[523,392]);paint()});
+  $('lkBack').onclick=()=>grownPanel();
+  $('lkDone').onclick=()=>{$('grown').hidden=true;if(!$('worlds').hidden)openWorlds();if(!$('map').hidden)openMap()}};
+ paint()}

@@ -75,7 +75,7 @@ function openWorlds(){PID++;
    <div><button class="wc ks" type="button" data-w="clash"><svg class="face" viewBox="0 30 300 190" aria-hidden="true">${drawDino('kongo3',{})}</svg><b>Monster Clash</b><span>with Captain Kai · ${Math.min(save.mcl||0,WORLDS.clash.levels.length)} of ${WORLDS.clash.levels.length} matches</span></button></div>`;
   if(who!=='ronan'){window.__RC=RC}else{$('wcards').innerHTML=RC;
   $('wcards').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='soon'){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);return}world=w;chime([784,988,1175,1568]);openMap()});
-  squareFaces();return;}
+  squareFaces();if(typeof likesSort==='function')likesSort();return;}
  }
  const open=true;
  $('wcards').innerHTML=(CUSTOM()?'<h2 class="wsec">Princess worlds</h2>':'')+`<div><button class="wc eg" type="button" data-w="egypt">${face('cleoS')}<b>Ancient Egypt</b><span>with Cleopatra · ${save.lv||0} of 4 levels</span></button></div>
@@ -103,7 +103,7 @@ function openWorlds(){PID++;
   else if(w==='spooky'){world='spooky';chime([523,622,784,1047]);openMap()}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);if(w==='sissi')$('siMsg').textContent='Finish all 4 Egypt levels first!'}
  });
- squareFaces();
+ squareFaces();if(typeof likesSort==='function')likesSort();
  const u=$('unl');if(u)u.onclick=()=>{if(!unlockAsk){unlockAsk=true;openWorlds()}else{save.unlockSissi=true;keep();unlockAsk=false;chime([784,988,1175]);openWorlds()}};
 }
 function openGrown(){
@@ -116,7 +116,7 @@ function grownPanel(){
  const st=SET(),seg=(k,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button type="button" data-k="${k}" data-v="${v}" class="${String(st[k])===String(v)?'on':''}">${n}</button>`).join('')}</div>`;
  const lvl=['at the normal level','a bit easier','much easier'];
  const vs=voices();let cur=null;try{cur=localStorage.getItem('lw.voice')}catch(e){}
- $('gcard').innerHTML=`<h3>Settings for ${who==='livia'?'Livia':who==='ronan'?'Ronan':esc((PME()||{}).name||'this player')}</h3><button class="big" type="button" id="gProg" style="width:100%;margin:0 0 12px">📊 See progress</button><button class="big" type="button" id="gSafe" style="width:100%;margin:0 0 12px">💾 Keep saves safe (backup)</button>
+ $('gcard').innerHTML=`<h3>Settings for ${who==='livia'?'Livia':who==='ronan'?'Ronan':esc((PME()||{}).name||'this player')}</h3><button class="big" type="button" id="gProg" style="width:100%;margin:0 0 12px">📊 See progress</button><button class="big" type="button" id="gSafe" style="width:100%;margin:0 0 12px">💾 Keep saves safe (backup)</button><button class="big" type="button" id="gLikes" style="width:100%;margin:0 0 12px">⭐ What ${who==='livia'?'Livia':who==='ronan'?'Ronan':esc((PME()||{}).name||'this player')} loves</button>
   <div class="grow"><b>Maths</b>${seg('math',[['auto','Auto'],['gentle','Easier'],['std','Standard'],['hard','Harder']])}
    <p class="gnote">Auto makes the sums and counting easier after a game with three or more mistakes (or two games in a row with two), and steps them up (bigger numbers) after two games with no mistakes. One slip never changes it. ${st.math==='auto'?`Right now it is at ${EASEW(save.ease.math)}.`:''} Easier, Standard and Harder stay put until you change them.</p></div>
   <div class="grow"><b>Spelling</b>${seg('spell',[['auto','Auto'],['help','Extra help'],['std','Standard']])}
@@ -132,7 +132,7 @@ function grownPanel(){
   <div class="gfoot"><button class="hear" type="button" id="gtest">Test sound</button><button class="big" type="button" id="gdone">Done</button></div>`;
  $('gcard').querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k,v=x.dataset.v;st[k]=k==='tapAll'||k==='readAloud'?v==='true':v;if(k!=='tapAll'&&k!=='readAloud'&&v==='auto')save.ease[k]=0;keep();grownPanel()});
  $('gvoice').onchange=e=>{try{e.target.value?localStorage.setItem('lw.voice',e.target.value):localStorage.removeItem('lw.voice')}catch(er){}voice=null;pickVoice();say('Hello Livia! Can you hear me?')};
- $('gProg').onclick=()=>openProgress();$('gSafe').onclick=()=>openBackup();$('gtest').onclick=()=>{chime([784,988,1175]);setTimeout(()=>say('Hello Livia! Can you hear me?'),500)};
+ $('gProg').onclick=()=>openProgress();$('gSafe').onclick=()=>openBackup();$('gLikes').onclick=()=>openLikes();$('gtest').onclick=()=>{chime([784,988,1175]);setTimeout(()=>say('Hello Livia! Can you hear me?'),500)};
  $('devOn').onclick=()=>{try{localStorage.setItem('lw.dev','1')}catch(e){}document.body.classList.add('dev');grownPanel()};
  $('devOff').onclick=()=>{try{localStorage.removeItem('lw.dev')}catch(e){}document.body.classList.remove('dev');grownPanel()};
  $('gdone').onclick=()=>{$('grown').hidden=true;if(!$('worlds').hidden)openWorlds();if(!$('map').hidden)openMap()};
