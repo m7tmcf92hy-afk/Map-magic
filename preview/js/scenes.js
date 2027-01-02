@@ -69,7 +69,7 @@ function gbaseOf(e,d){if(!e||d>4)return null;const t=e.tagName;
  if(t==='use'){const h=(e.getAttribute('href')||'').slice(1);const s=h&&document.getElementById(h);if(!s)return null;
   const im=s.querySelector(':scope>image');if(im)return gbaseOf(im,d+1);const u=s.querySelector(':scope>use');return u?gbaseOf(u,d+1):null}
  return null}
-function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{const bg=svg.querySelector(':scope>image[data-bg]');if(bg&&/^(robo_storm|robo_space|egypt_nile)$/.test(bg.getAttribute('data-bg')||''))return}const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||vb.width!==600)return;
+function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{const bg=svg.querySelector(':scope>image[data-bg]');if(bg&&/^(robo_storm|robo_space|egypt_nile)$/.test(bg.getAttribute('data-bg')||'')){svg.querySelectorAll(':scope>svg ellipse[fill="#000"]').forEach(e=>{if(/^\.[12]/.test(e.getAttribute('opacity')||''))e.remove()});return}}const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||vb.width!==600)return;
  const M=svg.getScreenCTM();if(!M)return;const I=M.inverse(),NS='http://www.w3.org/2000/svg';
  const toL=r=>{const p=svg.createSVGPoint();p.x=r.left;p.y=r.top;const a=p.matrixTransform(I);p.x=r.right;p.y=r.bottom;const b=p.matrixTransform(I);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}};
  let defs=svg.querySelector(':scope>defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild)}
