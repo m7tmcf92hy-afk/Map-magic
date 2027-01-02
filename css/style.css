@@ -764,3 +764,12 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 @media (max-width:600px) and (max-height:760px){#players .logo{--lw:min(240px,58vw,34vh)}#players .pc svg{height:15vh}}
 @media (orientation:landscape) and (min-width:601px) and (max-height:900px){#players .logo{--lw:min(480px,80vw,40vh)}#players .pc svg{height:min(24vh,220px)}#players .cards.many .pc svg{height:min(19vh,170px)}#players h1{font-size:clamp(30px,4.2vw,50px)}}
 @media (max-height:500px){#players .logo{display:none}#players .pc svg{height:24vh}}
+
+/* "I know it" buttons for Livia (Jan 2027) */
+.hwc,.phc{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.iknow{font:800 15px/1 Nunito,sans-serif;color:#7a4a00;background:#fff3c4;border:2px solid #f0c23a;border-radius:999px;padding:7px 12px;box-shadow:0 3px 0 #d8a520;white-space:nowrap}
+.iknow.on{color:#14603a;background:#d6f5e0;border-color:#2ea86a;box-shadow:0 3px 0 #1f8a52}
+.iknow[hidden]{display:none}
+.kwchip{position:relative;padding-right:34px}
+.kwx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#0001;color:#555;font:700 13px/24px sans-serif;padding:0}
+@media (max-height:780px) and (min-width:601px){.iknow{font-size:13px;padding:5px 10px}.hwc,.phc{gap:4px}}

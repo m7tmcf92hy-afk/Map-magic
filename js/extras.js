@@ -118,8 +118,9 @@ const HWL=['I','a','is','as','to','do','he','be','she','my','the','of','two','th
 const hwList=(kid)=>(kid?kid==='ronan':RON())?HW:HWL;
 const HWT={which:'wh',who:'wh',why:'y',their:'eir',were:'ere',because:'au',would:'oul',could:'oul',should:'oul',people:'eo',friend:'ie',once:'o',two:'w',four:'ou',any:'a',many:'a',again:'ai',other:'o',mother:'o',water:'a',move:'o',into:'o',pull:'u',push:'u',laugh:'augh',eye:'eye',busy:'u',pretty:'e',school:'h',island:'s',through:'ough',thought:'ough',enough:'ough',beautiful:'eau',clothes:'e',whole:'w',answer:'w',touch:'ou',the:'e',to:'o',his:'s',she:'e',he:'e',by:'y',they:'ey',we:'e',me:'e',be:'e',my:'y',you:'ou',was:'as',said:'ai',of:'f',are:'re',do:'o',go:'o',no:'o',so:'o',all:'ll',have:'e',like:'e',come:'o',some:'o',one:'one',there:'ere',what:'a',where:'ere',here:'ere',from:'o',look:'oo',down:'ow',now:'ow',over:'o',when:'wh',call:'all',want:'a',your:'our',saw:'aw',please:'ea',fall:'all',ball:'all',Thursday:'ur',keep:'ee',home:'o',house:'ou',about:'ou',before:'ore',little:'le',more:'ore',right:'igh',first:'ir',or:'or',out:'ou',new:'ew',into:'o',eight:'eigh',see:'ee',say:'ay',day:'ay',play:'ay',for:'or',put:'u',only:'o',old:'o',off:'ff',has:'s',happy:'y',been:'ee',well:'ll',came:'a',made:'a',time:'i',make:'a',will:'ll',back:'ck',is:'s',as:'s',our:'our'};
 const hwS=()=>{save.hw=save.hw||{};return save.hw};
-const hwKnown=w=>{const v=hwS()[w],L=hwList(),i=L.indexOf(w),need=L===HWL&&i>=0&&i<37?2:4;return !!v&&v[0]>=need&&v[2]!==0};
-const hwSet=()=>{if(RON())return hwSetR();const HW=hwList();const learn=HW.filter(w=>!hwKnown(w)).slice(0,3),known=shuf(HW.filter(hwKnown)).slice(0,learn.length<3?3-learn.length+1:1);return [...learn,...known].slice(0,4)};
+const hwKnown=w=>{const v=hwS()[w],L=hwList(),i=L.indexOf(w),need=L===HWL&&i>=0&&i<37?2:4;return !!v&&(v[0]>=need||v[3]>=1)&&v[2]!==0};
+const hwSelf=w=>{const v=hwS()[w];return v&&v[3]===1?1:0};
+const hwSet=()=>{if(RON())return hwSetR();const HW=hwList();const learn=HW.filter(w=>!hwKnown(w)).slice(0,3),known=shuf(HW.filter(hwKnown)).sort((a,b)=>hwSelf(b)-hwSelf(a)).slice(0,learn.length<3?3-learn.length+1:1);return [...learn,...known].slice(0,4)};
 // Ronan: the words open to him now (save.hwOpen). Opens the next pack when all but 2 are known, or he has tried all but 1 of them at least 8 times.
 const hwOpen=()=>{const S=hwS();let n=Math.max(HWP,Math.min(HW.length,save.hwOpen||HWP));const open=HW.slice(0,n),known=open.filter(hwKnown).length,tried=open.filter(w=>{const v=S[w];return v&&v[0]+v[1]>=8}).length;
  if(n<HW.length&&(known>=n-2||tried>=n-1)){n=Math.min(HW.length,n+HWP);if(!DEV()){save.hwOpen=n;keep()}}return HW.slice(0,n)};
@@ -133,7 +134,7 @@ const hwSetR=()=>{const open=hwOpen(),S=hwS(),last=save.hwLast||[],tries=w=>{con
  const set=shuf(pick);if(!DEV())save.hwLast=set;return set};
 const hwSeen=w=>{const HW=hwList();return HW.indexOf(w)>=0&&(hwS()[w]||HW.slice(0,3).includes(w))};
 const hwHeart=(w,size)=>{const t=HWT[w]||'',i=t?w.toLowerCase().lastIndexOf(t):-1;const lab=i<0?esc(w):esc(w.slice(0,i))+`<b>${esc(w.slice(i,i+t.length))}</b>`+esc(w.slice(i+t.length));return `<span class="hwh${size?' '+size:''}"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86 C20 64 4 48 4 28 C4 12 16 2 30 2 C40 2 46 8 50 16 C54 8 60 2 70 2 C84 2 96 12 96 28 C96 48 80 64 50 86Z"/></svg><i>${lab}</i></span>`};
-function hwNote(w,ok){if(DEV())return;const v=hwS()[w]||[0,0,1];v[ok?0:1]++;v[2]=ok?1:0;hwS()[w]=v;noteStat('lit','heart',ok);if(!ok)noteWord(w,true);keep()}
+function hwNote(w,ok){if(DEV())return;const v=hwS()[w]||[0,0,1];v[ok?0:1]++;v[2]=ok?1:0;if(v[3])v[3]=ok?2:0;hwS()[w]=v;kwCheck(w,ok);noteStat('lit','heart',ok);if(!ok)noteWord(w,true);keep()}
 
 // ---------- Heart word balloons (Ronan): hear the heart word, then pop every balloon that says it ----------
 function hballGame(pg){
@@ -180,10 +181,21 @@ function hballGame(pg){
 
 function heartGame(pg){
  const HW=hwPool(),LL=LVL(),set=hwSet(),ER=E('read');let tm=0;const heard=new Set();
- pg.innerHTML=`<div class="ad"><p class="prompt">Heart words! We learn these by heart.</p><div class="hwrow">${set.map(w=>`<button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w,'big')}</button>`).join('')}</div><div class="pbtns"><button class="big ic" id="hwgo" type="button" aria-label="Next" hidden>➜</button></div></div>`;
- $('tip').textContent=`These are heart words. Some letters are tricky, so we learn them by heart! Tap each heart to hear it.`;
- pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;say(w,.75);b.classList.add('on');heard.add(w);if(heard.size>=set.length){$('hwgo').hidden=false}});
- $('hwgo').onclick=()=>quiz();
+ // Livia can tap "I know it" under a heart word she already knows (up to 3 a game): it swaps for a new word and comes back less.
+ const IK=!RON(),IKMAX=3;let ik=0;
+ const cell=w=>`<span class="hwc"><button class="hwb" type="button" data-w="${esc(w)}">${hwHeart(w,'big')}</button>${IK&&!hwKnown(w)?`<button class="iknow" type="button" data-k="${esc(w)}">⭐ I know it</button>`:''}</span>`;
+ const paint=()=>{pg.innerHTML=`<div class="ad"><p class="prompt">Heart words! We learn these by heart.</p><div class="hwrow">${set.map(cell).join('')}</div><div class="pbtns"><button class="big ic" id="hwgo" type="button" aria-label="Next"${set.every(w=>heard.has(w))?'':' hidden'}>➜</button></div></div>`;
+  if(ik>=IKMAX)pg.querySelectorAll('.iknow').forEach(b=>b.hidden=true);
+  $('hwgo').onclick=()=>quiz();
+  pg.querySelectorAll('.hwb').forEach(b=>b.onclick=()=>{const w=b.dataset.w;say(w,.75);b.classList.add('on');heard.add(w);if(set.every(x=>heard.has(x))){$('hwgo').hidden=false}});
+  pg.querySelectorAll('.iknow').forEach(b=>b.onclick=()=>{const w=b.dataset.k,i=set.indexOf(w);if(i<0||ik>=IKMAX)return;ik++;kwMark(w,'heart');heard.delete(w);
+   b.textContent='✓ You know it!';b.classList.add('on');b.onclick=null;okFx(b);chime([784,988,1175]);
+   const nw=hwList().find(x=>!set.includes(x)&&!hwKnown(x)&&!heard.has(x));
+   $('tip').textContent=nw?`Great, you know ${w}! Here is a new heart word instead.`:`Great, you know ${w}!`;say(`Great! You know ${w}!`,.85);
+   later(()=>{if(nw)set[i]=nw;else heard.add(w);paint();if(ik>=IKMAX)$('tip').textContent=`Now let's learn these ones. Tap each heart to hear it.`},1300)})};
+ paint();
+ $('tip').textContent=IK?`These are heart words. Tap each heart to hear it. If you already know one, tap "I know it".`:`These are heart words. Some letters are tricky, so we learn them by heart! Tap each heart to hear it.`;
+
  const quiz=()=>{const R=5;let r=0;
   const round=()=>{
    const target=set[r%set.length];let miss=0;
@@ -236,7 +248,7 @@ function litReport(o,ron,nm,boy){if(boy===undefined)boy=ron;
  const pc=v=>v&&v[0]+v[1]?Math.round(100*v[0]/(v[0]+v[1])):null,n=v=>v?v[0]+v[1]:0,enough=v=>n(v)>=5;
  const days=Object.keys(s.days||{}).filter(d=>Date.now()-new Date(d).getTime()<14*DAYMS).length;
  const lv=(ron?RON_W:LIV_W).reduce((t,w)=>t+Math.min(o[WKEY[w]]||0,(WORLDS[w]||{levels:[]}).levels.length),0);
- const HWx=hwList(ron?'ronan':'livia'),hw=o.hw||{},hwK=HWx.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),hwL=HWx.filter(w=>hw[w]&&!hwK.includes(w)),hwHard=hwL.filter(w=>hw[w][1]>=2);
+ const HWx=hwList(ron?'ronan':'livia'),hw=o.hw||{},hwK=HWx.filter(w=>hw[w]&&(hw[w][0]>=4||hw[w][3]>=1)&&hw[w][2]!==0),hwL=HWx.filter(w=>hw[w]&&!hwK.includes(w)),hwHard=hwL.filter(w=>hw[w][1]>=2);
  const tw=Object.keys(o.tw||{}).sort((a,b)=>o.tw[b].miss-o.tw[a].miss),mast=(o.mastered||[]).length;
  const ez=o.ease||{},good=[],work=[];
  const area=(key,label,v,tip)=>{if(!enough(v))return;const p=pc(v);if(p>=85)good.push(`${label} (${p}% right first time)`);else if(p<70)work.push([`${label}: ${p}% right first time`,tip])};
