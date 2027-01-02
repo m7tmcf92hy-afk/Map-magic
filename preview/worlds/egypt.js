@@ -72,26 +72,26 @@ Object.assign(art,{
 const SHIP=(sail=true)=>`<path d="M-200 0 Q0 70 200 0 Q210 -16 230 -30 Q200 -6 0 -6 Q-200 -6 -230 -30 Q-210 -16 -200 0Z" fill="#8a4c1f"/><path d="M-200 0 Q0 50 200 0" stroke="#ffcf4a" stroke-width="7" fill="none"/><path d="M-230 -30 Q-250 -50 -236 -66 M230 -30 Q250 -50 236 -66" stroke="#ffcf4a" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="60" y="-50" width="90" height="44" fill="#f3e5c4"/><rect x="60" y="-56" width="90" height="8" fill="#2ec4b6"/>${sail?'<path d="M-10 -6 V-230" stroke="#5a2e14" stroke-width="8"/><path d="M-4 -222 Q90 -140 -4 -40Z" fill="#b388eb"/><path d="M-4 -222 Q40 -140 -4 -40Z" fill="#9c6fd8"/>':''}`;
 const PALM_old=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-6 -60 10 -120" stroke="#7b4a24" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#2f7a3e"><path d="M10 -120 Q-30 -140 -66 -110 Q-30 -126 10 -116Z"/><path d="M10 -120 Q50 -146 86 -108 Q46 -126 10 -116Z"/><path d="M10 -120 Q-10 -160 -46 -160 Q-10 -146 8 -118Z"/><path d="M10 -120 Q36 -166 66 -158 Q30 -146 12 -118Z"/></g></g>`;
 const CROC=`<path d="M-180 10 Q-80 -26 40 -16 L170 -12 Q196 -4 170 8 L40 14 Q-80 30 -180 10Z" fill="#4f8f3a"/><g fill="#3f7a2e">${[-140,-110,-80,-50,-20,10].map(x=>`<circle cx="${x}" cy="-14" r="9"/>`).join('')}</g><circle cx="40" cy="-24" r="13" fill="#4f8f3a"/><circle cx="42" cy="-26" r="7" fill="#fff"/><circle cx="44" cy="-26" r="3.5" fill="#1c1830"/><path d="M60 0 Q115 8 170 -2" stroke="#2f5a22" stroke-width="3" fill="none"/><g fill="#fff">${[80,100,120,140].map(x=>`<path d="M${x} 1 l6 7 l6 -7Z"/>`).join('')}</g><circle cx="160" cy="-10" r="2.5" fill="#1c1830"/>`;
+const BOATF=(x,y,w,id)=>`<defs><clipPath id="${id}"><rect x="${x}" y="${(y+w*1.035*.79).toFixed(1)}" width="${w}" height="${w}"/></clipPath></defs>${PROP('prop_boat',x,y,w,` data-flat="1" clip-path="url(#${id})"`)}`; // the front of the boat's hull, drawn over people standing in the boat
 const SKY=id=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f0"/><stop offset="1" stop-color="#fde3a7"/></linearGradient></defs><rect width="600" height="420" fill="url(#${id})"/>`;
 const WAVES_old=y=>`<g stroke="#cfeeff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M40 ${y} h60 M260 ${y+30} h90 M470 ${y+8} h70 M140 ${y+60} h50"/></g>`;
 Object.assign(art,{
  r1:()=>`${SKY('sk1')}<circle cx="520" cy="70" r="34" fill="#fff0b0"/><path d="M0 250 Q150 230 300 245 T600 240 V300 H0Z" fill="#7fcf6a"/>${PALM(60,262,.8)}${PALM(540,256,.7)}
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  <use href="#cleoS" x="205" y="140" width="102" height="160"/><use href="#livS" x="300" y="182" width="58" height="110"/><use href="#catS" x="372" y="228" width="44" height="52"/>
-  ${PROP('prop_boat',110,20,380,' data-flat="1"')}${WAVES(380)}`,
+  ${PROP('prop_boat',110,30,380,' data-flat="1"')}<use href="#cleoS" x="190" y="235" width="102" height="160"/><use href="#livS" x="290" y="285" width="58" height="110"/>${BOATF(110,30,380,'hullR1')}<use href="#catS" x="414" y="292" width="44" height="52"/>
+  ${WAVES(380)}`,
  r2:()=>`${SKY('sk2')}<path d="M0 250 Q150 232 300 246 T600 238 V300 H0Z" fill="#7fcf6a"/>
   <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"><path d="M40 120 Q100 100 160 120"/><path d="M70 170 Q140 150 210 170"/><path d="M30 210 Q90 196 140 210"/></g>
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  <use href="#cleoS" x="325" y="190" width="70" height="110"/><use href="#livS" x="398" y="218" width="44" height="82"/>
-  ${PROP('prop_boat',250,80,330,' data-flat="1"')}
+  ${PROP('prop_boat',260,92,320,' data-flat="1"')}<use href="#cleoS" x="330" y="290" width="70" height="110"/><use href="#livS" x="400" y="318" width="44" height="82"/>${BOATF(260,92,320,'hullR2')}
   ${PROP('egypt_jumping_fish',70,196,130)}${WAVES(370)}`,
  r3:()=>`<rect width="600" height="130" fill="#9fdcf5"/><rect y="120" width="600" height="300" fill="#3d86c6"/>
-  <g data-swap="fish"><g fill="#ffb74d"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g><g transform="translate(520 380) scale(-1.3 1.3)"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g></g></g>
+  ${PROP('egypt_fish',402,236,64,' data-flat="1" opacity=".85"')}
   <g fill="none" stroke="#7cc0ea" stroke-width="4"><ellipse cx="430" cy="250" rx="40" ry="10"/><ellipse cx="430" cy="250" rx="70" ry="18"/></g>
-  <use href="#livS" x="60" y="110" width="110" height="206"/>${PROP('prop_boat',-20,34,400,' data-flat="1"')}<use href="#catS" x="272" y="176" width="90" height="105"/>`,
+  ${PROP('prop_boat',-20,10,400,' data-flat="1"')}<use href="#livS" x="40" y="189" width="110" height="206"/>${BOATF(-20,10,400,'hullR3')}<use href="#catS" x="286" y="240" width="90" height="105"/>`,
  r4:()=>`<rect width="600" height="150" fill="#9fdcf5"/><rect y="140" width="600" height="280" fill="#3d86c6"/>
-  <use href="#catS" x="148" y="200" width="84" height="98"/>${PROP('prop_boat',30,110,300,' data-flat="1"')}<g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M138 210 l-14 -12 M136 240 l-18 0 M242 210 l14 -12"/></g>
-  <text x="258" y="250" font-family="Nunito,sans-serif" font-weight="900" font-size="60" fill="#e0405a">!</text>
+  ${PROP('prop_boat',30,113,300,' data-flat="1"')}<use href="#catS" x="150" y="303" width="84" height="98"/>${BOATF(30,113,300,'hullR4')}<g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M140 312 l-14 -12 M138 340 l-18 0 M244 312 l14 -12"/></g>
+  <text x="252" y="330" font-family="Nunito,sans-serif" font-weight="900" font-size="60" fill="#e0405a">!</text>
   <g transform="translate(380 300)"><g data-swap="crocodile">${CROC}</g></g>
   <path d="M0 304 Q150 292 300 306 T600 300 V420 H0Z" fill="#3d86c6" opacity=".85"/>${WAVES(360)}`,
  r5:()=>`${SKY('sk5')}<rect y="250" width="600" height="170" fill="#3d86c6"/>

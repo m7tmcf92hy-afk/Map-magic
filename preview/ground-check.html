@@ -12,7 +12,8 @@
 const Q=new URLSearchParams(location.search);
 const f=document.getElementById('f');
 f.onload=()=>setTimeout(prep,900);
-f.src='Index.html.html?gc='+Date.now();
+// fetch the newest copy of the test copy's story files first, so the browser doesn't draw from an older saved copy
+Promise.all([...(Q.get('worlds')||'').split(',').filter(w=>/^[a-z-]+$/.test(w)).map(w=>'worlds/'+w+'.js'),'js/scenes.js','js/core.js','js/story.js'].map(u=>fetch(u,{cache:'reload'}).catch(()=>0))).then(()=>{f.src='Index.html.html?gc='+Date.now()});
 // cmp=1 draws each picture twice: before (the live game's code) and after (the test copy's code)
 async function prep(){
  // load the test copy's newest shadow and Livia code, in case the browser kept an older copy of those files
