@@ -174,3 +174,10 @@ Level 5 ends in a long-call contest, not a fight: its level has `call:1`, which 
 ## Livia's palace rooms show only her own things (live Jan 2 2027, offline version mm-split-36)
 
 Livia didn't like Ronan's characters (baby Jambu, the troll, the astronaut and the rest) turning up in her palace rooms. The Things picker in the palace rooms and in her Make a scene comes from `LSCPROPS()` in `js/den.js`, which is now a keep-list: furniture (`fur_`), pictures whose names start with one of Livia's world prefixes (`LIVPFX`), and `prop_` pictures that aren't in `RONPROP` (the everyday props used only in Ronan's worlds). Ronan's new worlds need nothing. A new world for Livia with its own prefix needs adding to `LIVPFX`. Things already placed in a saved room still show there, and Livia can take them out with ❌. Ronan's Make a scene and Build a creature are unchanged.
+
+## What they love: interests picker (test copy only, Jan 2 2027)
+
+Kat asked for the game to follow each child's interests. In the test copy, Grown-ups has "⭐ What <name> loves" (`openLikes()` at the end of `extras.js`), with 16 interests (`LIKES`) to tick. They're saved per player in `save.likes`.
+
+- World list: `likesSort()` (called at the end of `openWorlds()` in `map.js`) moves worlds whose tags in `WTAGS` match to the top of each section, in their usual order otherwise, and adds a ⭐. No world is hidden. A new world needs an entry in `WTAGS`.
+- Word games: `likeFirst()` puts words with a matching picture (`LIKEW`) first about 60% of the time in Sound it out and Build the word (Ronan), and `spxPick` in `story.js` prefers them for Livia's spelling challenges. Words only come from the sound being learned, so this only shows when such a word exists.

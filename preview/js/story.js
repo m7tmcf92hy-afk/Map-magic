@@ -173,7 +173,7 @@ function spxPick(skip){
  const snd=ST().snd||{},n=v=>v?v[0]+v[1]:0,known=k=>n(snd[k])>=3&&snd[k][0]/n(snd[k])>=.7;
  const recent=save.spx=Array.isArray(save.spx)?save.spx:[],used=new Set([...skip,...Object.keys(KW()).map(x=>x.toLowerCase())]);
  const pick=keys=>{const all=[];keys.forEach(k=>(SPX[k]||[]).forEach(e=>{const m=e.match(/^([a-z]+)(.+)$/);if(m&&!used.has(m[1]))all.push({w:m[1],pic:m[2],k})}));
-  const fresh=all.filter(x=>!recent.includes(x.w)),pool=fresh.length?fresh:all;if(!pool.length)return null;const x=pool[Math.floor(Math.random()*pool.length)];used.add(x.w);return x};
+  const fresh=all.filter(x=>!recent.includes(x.w)),pool0=fresh.length?fresh:all,lk=pool0.filter(x=>likedWord(x.w)),pool=lk.length&&Math.random()<.6?lk:pool0;if(!pool.length)return null;const x=pool[Math.floor(Math.random()*pool.length)];used.add(x.w);return x};
  const kk=SND_NEXT.flatMap(g=>g[1]).filter(k=>SPX[k]&&known(k));
  const a=pick(kk.length&&Math.random()<.6?kk:['blend'])||pick(['blend']);
  const ng=SND_NEXT.find(g=>!g[1].some(x=>n(snd[x])));

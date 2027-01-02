@@ -540,7 +540,7 @@ function blendGame(pg,o){
  const k=rphStep(),R=o.R||4,stages=RPH.slice(0,k+1).filter(Q=>Q.cvc),pool=(stages.length?stages:[RPH[0]]).flatMap(Q=>Q.words.map(w=>[w,Q]));
  const cur=o.lesson||stages[stages.length-1]||RPH[0];let r=0,tm=0,tmiss=0;const used=[];
  const round=()=>{
-  const mine=shuf(cur.words.filter(w=>!used.includes(w))),w=(o.lesson||Math.random()<.6?mine[0]:shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)))[0])||cur.words[0],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
+  const mine=likeFirst(shuf(cur.words.filter(w=>!used.includes(w)))),w=(o.lesson||Math.random()<.6?mine[0]:likeFirst(shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x))))[0])||cur.words[0],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
   const shares=x=>[...x].filter((c,i)=>w[i]===c).length;
   const ES=E('snd'),others=shuf(pool.map(x=>x[0]).filter(x=>x!==w)).sort((a,b)=>shares(b)-shares(a)).slice(0,ES>=1?1:ES<0?3:2),opts=shuf([w,...others]);
   let miss=0,blends=0,tapped=new Set();
@@ -576,7 +576,7 @@ function wordBuildGame(pg,o={}){
  const pool=learned.flatMap(Q=>Q.words.map(w=>[w,Q]));
  const known=[...new Set([...learned.flatMap(Q=>Q.nw||[]),...learned.filter(Q=>!Q.cvc).map(Q=>Q.pat)])];
  const round=()=>{
-  const mine=shuf(cur.words.filter(w=>!used.includes(w))),rest=shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x)));
+  const mine=likeFirst(shuf(cur.words.filter(w=>!used.includes(w)))),rest=likeFirst(shuf(pool.map(x=>x[0]).filter(x=>!used.includes(x))));
   const w=(Math.random()<.65?mine[0]:rest[0])||mine[0]||cur.words[r%cur.words.length],Q=(pool.find(x=>x[0]===w)||[w,cur])[1];used.push(w);
   const G=gsplit(w),alike=g=>SAME.some(S=>S.includes(g)&&S.some(x=>G.includes(x))),extra=shuf(known.filter(g=>!G.includes(g)&&!alike(g))).slice(0,Math.max(0,(G.length>3?1:2)+(E('snd')<0?1:0)-(E('snd')>=1?1:0)));
   const tiles=shuf([...G,...extra]),pic=WPIC[w]||'',card=(typeof pics!=='undefined'&&pics[w])||'';let at2=0,miss=0,mt=0;
