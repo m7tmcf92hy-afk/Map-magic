@@ -2,7 +2,7 @@ const art={
  palace:(extra='')=>`<rect width="600" height="420" fill="#f6dca8"/><rect y="300" width="600" height="120" fill="#e3a45a"/><rect y="300" width="600" height="10" fill="#c98742"/>
   ${[70,530].map(x=>PROP('egypt_pillar',x-66,-4,132)).join('')}
   <path d="M150 0 H450 V40 Q300 70 150 40Z" fill="#1f3a93"/><path d="M150 0 H450 V12 Q300 42 150 12Z" fill="#ffcf4a" opacity=".8"/>${extra}`,
- p1:()=>art.palace(`<ellipse cx="200" cy="372" rx="70" ry="10" fill="#b97a3a" opacity=".5"/><use href="#catS" x="140" y="232" width="120" height="140"/><ellipse cx="400" cy="395" rx="95" ry="12" fill="#b97a3a" opacity=".5"/><use href="#cleoS" x="320" y="100" width="190" height="298"/>`),
+ p1:()=>art.palace(`<use href="#catS" x="140" y="232" width="120" height="140"/><use href="#cleoS" x="320" y="100" width="190" height="298"/>`),
  p2:()=>art.palace(`${PROP('egypt_max_sleeping',190,196,290)}
   <g font-family="Nunito,sans-serif" font-weight="900" fill="#1f3a93"><text x="230" y="250" font-size="30">z</text><text x="252" y="220" font-size="38">z</text><text x="280" y="184" font-size="48">Z</text></g>`),
  p3:()=>`<rect width="600" height="420" fill="#f2d39a"/><rect y="300" width="600" height="120" fill="#d99a52"/>
