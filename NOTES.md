@@ -143,4 +143,4 @@ Kat asked for a way for Livia to show she already knows a word. In the test copy
 
 - Heart words (`heartGame` in `extras.js`): a marked word is swapped for the next unknown heart word, up to 3 a game. It counts as known (`save.hw[word][3]` = 1, or 2 once she gets it right later), and `hwSet` picks a marked, unchecked word as the one review word in her next game. A miss takes the mark off (`hwNote`).
 - Sound lessons (`phonGame` in `games.js`): tap to mark, tap again to take it back. A marked word is taken out of the tricky-word review, and `spxPick` in `story.js` skips marked words as spelling challenges. A miss in a later game takes the mark off (`noteWord` calls `kwCheck`).
-- The progress page has a "Words she says she knows" section, with ✕ to take a word off. If this goes live, add `kw` to nothing in `backup.js`: it sits inside the player's save, so backups already include it.
+- The progress page has a "Words she says she knows" section, with ✕ to take a word off. `backup.js` needs no change: `kw` sits inside the player's save, which backups already include.
