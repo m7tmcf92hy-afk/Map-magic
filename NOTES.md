@@ -205,3 +205,11 @@ Kat asked for a Grown-ups setting that keeps out anything too scary for a child 
 - `BRAVE_HIDE` worlds (Spooky Halloween, Ghost Dino Museum, Shadow Mountains, Deep Sea Dive, Mutant Dino Lab) are hidden from the world list (`braveWorlds()`, run after `likesSort()`).
 
 A new world with a fierce top form needs its family added to `BRAVE_FAM`, and a new boss needs a `BRAVE_STANDIN` entry.
+
+## Characters standing on the ground (test copy only, Jan 2 2027)
+- Story scenes: `groundShade` in js/scenes.js draws a soft shadow under each standing picture. `GBASE` lists, per picture file (name without mm_ and .webp), how far in from the left and right its solid bottom is (in %), plus any empty space under it (in 1/1000 of the height). The shadow is sized to that base and sits mostly behind the feet. Made by measuring each picture's bottom 12% (alpha over 60, columns at least 60% solid). New pictures without a GBASE entry still get a shadow, just a plainer one; re-measure and add them when convenient.
+- No shadows at all on backgrounds matched by `/^(robo_storm|robo_space|egypt_nile)$/` (sky, space, open water). Mark a picture `data-flat="1"` for no shadow, or `data-fly` on a nested svg to drop its own shadow.
+- Livia's worn treasures in the worlds (`livSym` in js/core.js) are now placed exactly like the dress-up room (`accGeo`): shoes sit at FEET and peek out under the hem, two-piece capes keep their front and back layers.
+- Egypt: new background `egypt_nile_bank` (mm_4f563de7a1.webp, a sandy front bank made from Kat's Nile and desert paintings) for pages where people stand by the Nile (p4, p5, r5). The sailing pages r1 to r4 show Kat's painted reed boat (`prop_boat`) on open water, with people standing inside it: `BOATF` in worlds/egypt.js draws the hull's front again over them. Old drawn floor patches removed in Egypt p1 and Greece gk4; the crystal fish in cv14 now swims in the lake.
+- Test tool: preview/ground-check.html?kid=livia&worlds=egypt,sissi (add &cmp=1 for before and after, &line=1 for red lines at the shadows, &wear={...} to dress Livia). It changes no saves.
+- Going live also needs mm_4f563de7a1.webp added to FILES in sw.js.
