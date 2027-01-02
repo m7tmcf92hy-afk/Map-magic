@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Map ground check (test tool)</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%;display:block}</style>
+<iframe id="f"></iframe>
+<script>
+// Test tool for grown-ups: shows every story picture of the chosen worlds side by side, so it's easy to spot characters that
+// float above the ground. It draws the pictures in this browser only and changes no saved progress.
+// Use: ground-check.html?worlds=sissi,egypt&kid=livia&w=300&per=12&pg=0  (line=1 draws a red line where each shadow sits)
+const Q=new URLSearchParams(location.search);
+const f=document.getElementById('f');
+f.onload=()=>setTimeout(run,900);
+f.src='Index.html.html?gc='+Date.now();
+function run(){
+ const W=f.contentWindow,d=f.contentDocument;
+ const worlds=(Q.get('worlds')||'sissi').split(','),kid=Q.get('kid')||'livia',tw=+(Q.get('w')||300),per=+(Q.get('per')||12),pg=+(Q.get('pg')||0),line=Q.get('line')==='1';
+ const lvOnly=Q.get('lv');
+ W.eval(`who=${JSON.stringify(kid)};save={coins:0,wear:{}};`);
+ const items=[];
+ for(const w of worlds){const L=W.eval(`WORLDS[${JSON.stringify(w)}]&&WORLDS[${JSON.stringify(w)}].levels`);if(!L){items.push({w,err:'no world'});continue}
+  L.forEach((lv,i)=>{if(lvOnly!=null&&String(i)!==lvOnly)return;(lv.pages||[]).forEach((p,j)=>{if(p.game||!p.a)return;items.push({w,i,j,a:p.a})});if(lv.endArt)items.push({w,i,j:'end',a:lv.endArt})})}
+ const show=items.slice(pg*per,pg*per+per);
+ const ov=d.createElement('div');ov.id='gcov';ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start;font:12px system-ui';
+ d.body.appendChild(ov);
+ const head=d.createElement('div');head.style.cssText='width:100%;font-weight:bold';head.textContent=`${worlds.join(', ')}: pictures ${pg*per+1}-${pg*per+show.length} of ${items.length}`;ov.appendChild(head);
+ for(const it of show){const box=d.createElement('div');box.style.cssText=`width:${tw}px`;
+  if(it.err){box.textContent=it.w+': '+it.err;ov.appendChild(box);continue}
+  let html='';try{html=W.eval(`world=${JSON.stringify(it.w)};document.body.dataset.world=world;cur=${it.i};art[${JSON.stringify(it.a)}]().replace(/#livS2?"/g,'#'+livSym()+'"')`)}catch(e){html='';box.textContent='error '+e.message}
+  box.innerHTML=`<svg viewBox="0 0 600 420" style="width:${tw}px;height:${tw*.7}px;display:block;border:1px solid #999">${html}</svg><div>${it.w} L${it.i+1} p${it.j==='end'?'end':it.j+1} ${it.a}</div>`;ov.appendChild(box);
+  const sv=box.querySelector('svg');
+  for(const fn of ['swapArt','bgFix','decoClean','livWrap','groundShade']){try{if(fn==='bgFix')W.bgFix(sv,it.a);else W[fn](sv)}catch(e){}}
+  const bg=sv.querySelector(':scope>image[data-bg]');box.lastChild.textContent+=' '+(bg?bg.dataset.bg:'(drawn)');
+  if(line)sv.querySelectorAll(':scope>.gshd').forEach(e=>{const y=+e.getAttribute('cy'),cx=+e.getAttribute('cx'),rx=+e.getAttribute('rx');sv.insertAdjacentHTML('beforeend',`<line x1="${cx-rx}" x2="${cx+rx}" y1="${y}" y2="${y}" stroke="red" stroke-width="2"/>`)});
+ }
+ document.title='READY '+items.length;
+}
+</script>
