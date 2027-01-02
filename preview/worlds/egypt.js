@@ -77,24 +77,21 @@ const WAVES_old=y=>`<g stroke="#cfeeff" stroke-width="5" stroke-linecap="round" 
 Object.assign(art,{
  r1:()=>`${SKY('sk1')}<circle cx="520" cy="70" r="34" fill="#fff0b0"/><path d="M0 250 Q150 230 300 245 T600 240 V300 H0Z" fill="#7fcf6a"/>${PALM(60,262,.8)}${PALM(540,256,.7)}
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  <use href="#cleoS" x="150" y="180" width="102" height="160"/><use href="#livS" x="225" y="232" width="58" height="110"/>
-  <g transform="translate(300 345) scale(.9)">${SHIP()}</g><use href="#catS" x="372" y="246" width="44" height="52"/>${WAVES(380)}`,
+  <use href="#cleoS" x="205" y="140" width="102" height="160"/><use href="#livS" x="300" y="182" width="58" height="110"/><use href="#catS" x="372" y="228" width="44" height="52"/>
+  ${PROP('prop_boat',110,20,380,' data-flat="1"')}${WAVES(380)}`,
  r2:()=>`${SKY('sk2')}<path d="M0 250 Q150 232 300 246 T600 238 V300 H0Z" fill="#7fcf6a"/>
   <g stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"><path d="M40 120 Q100 100 160 120"/><path d="M70 170 Q140 150 210 170"/><path d="M30 210 Q90 196 140 210"/></g>
   <rect y="280" width="600" height="140" fill="#3d86c6"/>
-  <use href="#cleoS" x="240" y="215" width="70" height="110"/><use href="#livS" x="305" y="245" width="44" height="82"/>
-  <g transform="translate(400 330) scale(.75)">${SHIP()}</g>
+  <use href="#cleoS" x="325" y="190" width="70" height="110"/><use href="#livS" x="398" y="218" width="44" height="82"/>
+  ${PROP('prop_boat',250,80,330,' data-flat="1"')}
   ${PROP('egypt_jumping_fish',70,196,130)}${WAVES(370)}`,
  r3:()=>`<rect width="600" height="130" fill="#9fdcf5"/><rect y="120" width="600" height="300" fill="#3d86c6"/>
   <g data-swap="fish"><g fill="#ffb74d"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g><g transform="translate(520 380) scale(-1.3 1.3)"><path d="M-22 0 Q-4 -18 16 0 Q-4 18 -22 0Z"/><path d="M14 0 L28 -12 L28 12Z" fill="#ff8a65"/></g></g></g>
   <g fill="none" stroke="#7cc0ea" stroke-width="4"><ellipse cx="430" cy="250" rx="40" ry="10"/><ellipse cx="430" cy="250" rx="70" ry="18"/></g>
-  <path d="M0 236 H342 L300 420 H0Z" fill="#a8622c"/><path d="M0 236 H342" stroke="#8a4c1f" stroke-width="6"/><path d="M342 236 L300 420" stroke="#ffcf4a" stroke-width="12"/>
-  <g stroke="#8a4c1f" stroke-width="3"><path d="M0 290 H330 M0 350 H316"/></g>
-  <use href="#livS" x="40" y="150" width="110" height="206"/><use href="#catS" x="250" y="122" width="100" height="117"/>`,
+  <use href="#livS" x="60" y="110" width="110" height="206"/>${PROP('prop_boat',-20,34,400,' data-flat="1"')}<use href="#catS" x="272" y="176" width="90" height="105"/>`,
  r4:()=>`<rect width="600" height="150" fill="#9fdcf5"/><rect y="140" width="600" height="280" fill="#3d86c6"/>
-  <g transform="translate(110 200) scale(.8)">${SHIP(false)}</g>
-  <use href="#catS" x="140" y="20" width="84" height="98"/><g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M130 30 l-14 -12 M128 60 l-18 0 M234 30 l14 -12"/></g>
-  <text x="250" y="70" font-family="Nunito,sans-serif" font-weight="900" font-size="60" fill="#e0405a">!</text>
+  <use href="#catS" x="148" y="200" width="84" height="98"/>${PROP('prop_boat',30,110,300,' data-flat="1"')}<g stroke="#e0405a" stroke-width="5" stroke-linecap="round"><path d="M138 210 l-14 -12 M136 240 l-18 0 M242 210 l14 -12"/></g>
+  <text x="258" y="250" font-family="Nunito,sans-serif" font-weight="900" font-size="60" fill="#e0405a">!</text>
   <g transform="translate(380 300)"><g data-swap="crocodile">${CROC}</g></g>
   <path d="M0 304 Q150 292 300 306 T600 300 V420 H0Z" fill="#3d86c6" opacity=".85"/>${WAVES(360)}`,
  r5:()=>`${SKY('sk5')}<rect y="250" width="600" height="170" fill="#3d86c6"/>
