@@ -17,7 +17,7 @@ const SIZES=(Q.get('sizes')||'768x1024,1024x768,820x1180,1180x820,834x1194,1194x
 const TESTS=(Q.get('t')||'screens,games,story').split(',');
 const WLIST=(Q.get('worlds')||'livia:egypt,livia:sissi,livia:bobbin,ronan:dino,ronan:lava,ronan:ocean').split(',');
 const LEVEL=+(Q.get('level')||0);
-const WAIT=+(Q.get('wait')||900);
+const WAIT=+(Q.get('wait')||900);const EASE=Q.get('ease');const REPS=+(Q.get('reps')||1);const GW=(Q.get('gworlds')||'livia:egypt,livia:mermaid,ronan:dino,ronan:lava').split(',').map(x=>x.split(':'));let minScale=1;
 const PAUSE=Q.get('pause');class Stop extends Error{}
 const out=document.getElementById('out'),f=document.getElementById('f'),box=document.getElementById('box');
 const lines=[];let bad=0,tot=0;
@@ -37,7 +37,7 @@ function offscreen(root){const W=G(),d=W.document,ih=W.innerHeight,iw=W.innerWid
 function probe(root){const W=G(),iw=W.innerWidth,ih=W.innerHeight,out=[];if(!root)return;
  root.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.right>iw+2||r.bottom>ih+2){let p=e,ok=true;while(p&&p!==root){if(W.getComputedStyle(p).display==='none')ok=false;p=p.parentElement}if(ok)out.push(`${e.tagName.toLowerCase()}#${e.id}.${(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)||''} [${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`)}});
  log('  probe (things past the edge): '+(out.slice(0,12).join(' | ')||'none'))}
-function report(size,name,el,extra=''){tot++;if(el&&el.style&&el.style.scale&&el.style.scale!=='1')extra+=' (shrunk to '+Math.round(el.style.scale*100)+'%)';const o=over(el),off=offscreen(el);let s;
+function report(size,name,el,extra=''){tot++;if(el&&el.style&&el.style.scale)minScale=Math.min(minScale,+el.style.scale);if(el&&el.style&&el.style.scale&&el.style.scale!=='1')extra+=' (shrunk to '+Math.round(el.style.scale*100)+'%)';const o=over(el),off=offscreen(el);let s;
  const probs=[];if(o&&o.v>2)probs.push('scrolls '+o.v+'px down');if(o&&o.h>2)probs.push('scrolls '+o.h+'px sideways');if(off)probs.push('item past screen edge by '+Math.max(off.b,off.rt)+'px ('+String(off.what).slice(0,30)+')');
  if(PAUSE&&name.includes(PAUSE)){log((probs.length?'✗ ':'✓ ')+size+' '+name+': '+probs.join('; ')+' '+extra+'  [paused here]');probe(el);throw new Stop()}
  if(probs.length){bad++;s=`✗ ${size} ${name}: ${probs.join('; ')}`}else s=`✓ ${size} ${name}`;log(s+(extra?' '+extra:''))}
@@ -66,16 +66,16 @@ function paintRep(size,name){const d=G().document,p=d.getElementById('paint');if
  if(PAUSE&&name.includes(PAUSE)){probe(p);log(name+' [paused here] drawing area '+Math.round(sv.width)+'x'+Math.round(sv.height)+' worst '+worst);throw new Stop()}
  tot++;const s=`${worst>2?'✗':'✓'} ${size} ${name}: drawing area ${Math.round(sv.width)}x${Math.round(sv.height)} of ${G().innerWidth}x${G().innerHeight}${worst>2?', tools cut off by '+worst+'px':''}`;if(worst>2)bad++;log(s)}
 async function games(size){
- for(const [kid,w] of [['livia','egypt'],['livia','mermaid'],['ronan','dino'],['ronan','lava']]){
-  await loadGame();ev(`load('${kid}');world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den'].forEach(i=>$(i).hidden=true);openCorner()`);await sleep(300);
+ for(const [kid,w] of GW){
+  await loadGame();ev(`load('${kid}');${EASE!==null?`save.set=Object.assign(save.set||{},{math:'auto',spell:'auto'});save.ease={math:${EASE},spell:${EASE},read:${EASE},name:${EASE},snd:${EASE}};`:''}world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den'].forEach(i=>$(i).hidden=true);openCorner()`);await sleep(300);
   const gs=[...G().document.querySelectorAll('#corner .gc')].filter(b=>!b.hidden).map(b=>b.dataset.g);
-  for(const g of gs){try{ev(`startPractice('${g}')`)}catch(e){log('  '+kid+' '+g+': error '+e.message);continue}await sleep(WAIT);report(size,`${kid} ${w} practice ${g}`,G().document.getElementById('page'));await sleep(1400);const o=over(G().document.getElementById('page'));if(o&&o.v>2)log(`   …and after 2 s it scrolls ${o.v}px`);ev(`$('story').hidden=true;$('corner').hidden=false`)}
+  for(const g of gs)for(let rp=0;rp<REPS;rp++){try{ev(`startPractice('${g}')`)}catch(e){log('  '+kid+' '+g+': error '+e.message);continue}await sleep(WAIT);report(size,`${kid} ${w} practice ${g}${REPS>1?' #'+(rp+1):''}`,G().document.getElementById('page'));await sleep(1400);const o=over(G().document.getElementById('page'));if(o&&o.v>2)log(`   …and after 2 s it scrolls ${o.v}px`);ev(`$('story').hidden=true;$('corner').hidden=false`)}
  }
 }
 async function story(size){
  for(const kw of WLIST){const [kid,w]=kw.split(':');
   await loadGame();
-  let n=0;try{n=ev(`load('${kid}');world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den','corner'].forEach(i=>$(i).hidden=true);openStory(${LEVEL});pages.length`)}catch(e){log('  '+kw+': error '+e.message);continue}
+  let n=0;try{n=ev(`load('${kid}');${EASE!==null?`save.ease={math:${EASE},spell:${EASE},read:${EASE},name:${EASE},snd:${EASE}};`:''}world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den','corner'].forEach(i=>$(i).hidden=true);openStory(${LEVEL});pages.length`)}catch(e){log('  '+kw+': error '+e.message);continue}
   for(let i=0;i<n;i++){ev(`at=${i};show()`);await sleep(WAIT);const kind=ev(`pages[${i}].game||(pages[${i}].fact?'fact page':'story page')`);report(size,`${kid} ${w} L${LEVEL+1} page ${i+1} ${kind}`,G().document.getElementById('page'))}
  }
 }
@@ -83,6 +83,6 @@ async function story(size){
  for(const [w,h] of SIZES){const size=w+'x'+h;fitBox(w,h);log(`— ${size} —`);
   try{if(TESTS.includes('screens'))await screens(size);if(TESTS.includes('games'))await games(size);if(TESTS.includes('story'))await story(size)}catch(e){if(e instanceof Stop){document.title='PAUSED';log('DONE: paused');return}log('ERROR '+e.message)}
  }
- log(`\nDONE: ${tot} screens checked, ${bad} need a fix.`);document.title='DONE '+bad;
+ log(`\nDONE: ${tot} screens checked, ${bad} need a fix. Smallest shrink: ${Math.round(minScale*100)}%.`);document.title='DONE '+bad;
 })();
 </script>
