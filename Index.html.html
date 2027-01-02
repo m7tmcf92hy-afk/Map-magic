@@ -308,6 +308,7 @@
 <script src="js/progress.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/backup.js"></script>
+<script src="js/brave.js"></script>
 <script>(function(){if(!('serviceWorker' in navigator)||(location.protocol!=='https:'&&location.hostname!=='localhost')||/claude|anthropic/.test(location.hostname))return;
 navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.mm!=='offline-ready')return;try{if(localStorage.getItem('lw.offline')===d.v)return;localStorage.setItem('lw.offline',d.v)}catch(err){}
  const t=document.createElement('div');t.textContent='✓ The Magic Map is saved on this device. It now works without internet!';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;background:#2a1b5e;color:#fff6d6;font:800 17px Nunito,sans-serif;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:3px solid #ffcf4a;max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),7000)});

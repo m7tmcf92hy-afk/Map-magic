@@ -126,6 +126,8 @@ function grownPanel(){
    <p class="gnote">Turn on "any word" on days they need more help reading the story. Any word also becomes tappable by itself when the reading games step down to easier.</p></div>
   <div class="grow"><b>Sounds</b><select id="gsnd">${SNDLV.map(([v,n])=>`<option value="${v}"${(st.sndLv||'auto')===v?' selected':''}>${esc(n)}</option>`).join('')}</select>
    <p class="gnote">Where ${esc(nm)} is with phonics. Auto leaves everything as it is. Picking a level moves ${esc(nm)} to that point in the creature worlds' sound lessons (now: ${esc(RPH[rphStep()].pat)}), and in the princess worlds a lesson on a sound ${esc(nm)} already knows is swapped for the next sound still to learn. The games still step up or down on their own after that.</p></div>
+  <div class="grow"><b>Brave mode</b><label style="display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer"><input type="checkbox" id="gbrave" style="width:26px;height:26px;margin:0"${String(st.brave)==='true'?' checked':''}> Keep everything gentle for ${esc(nm)}</label>
+   <p class="gnote">For a child who scares easily. When ticked, fierce creatures (the giant, grown-up and ultra forms) become cute golden ones, the big end-of-world bosses become golden babies too, battles become friendly calling contests with no hitting, and the five spookiest worlds (Spooky Halloween, Ghost Dino Museum, Shadow Mountains, Deep Sea Dive and Mutant Dino Lab) are hidden. Progress is kept, so unticking brings everything back.</p></div>
   <div class="grow"><b>Read instructions aloud</b>${seg('readAloud',[['true','On'],['false','Off']])}
    <p class="gnote">When on, the guide reads every instruction and maths question out loud.</p></div>
   <div class="grow"><b>Testing mode</b>${`<div class="seg"><button type="button" id="devOn" class="${DEV()?'on':''}">On</button><button type="button" id="devOff" class="${DEV()?'':'on'}">Off</button></div>`}
@@ -134,6 +136,7 @@ function grownPanel(){
    <p class="gnote">If a voice sounds odd, try another. iPhones and iPads have nicer "Enhanced" voices you can download in Settings, Accessibility, Spoken Content, Voices.</p></div>
   <div class="gfoot"><button class="hear" type="button" id="gtest">Test sound</button><button class="big" type="button" id="gdone">Done</button></div>`;
  $('gcard').querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const k=x.dataset.k,v=x.dataset.v;st[k]=k==='tapAll'||k==='readAloud'?v==='true':v;if(k!=='tapAll'&&k!=='readAloud'&&v==='auto')save.ease[k]=0;keep();grownPanel()});
+ $('gbrave').onchange=e=>{st.brave=e.target.checked?'true':'false';keep();chime([784,988]);grownPanel()};
  $('gsnd').onchange=e=>{const v=e.target.value;st.sndLv=v;if(v!=='auto')sndPlace(v);keep();chime([784,988]);grownPanel()};
  $('gvoice').onchange=e=>{try{e.target.value?localStorage.setItem('lw.voice',e.target.value):localStorage.removeItem('lw.voice')}catch(er){}voice=null;pickVoice();say(`Hello ${nm}! Can you hear me?`)};
  $('gProg').onclick=()=>openProgress();$('gSafe').onclick=()=>openBackup();$('gLikes').onclick=()=>openLikes();$('gtest').onclick=()=>{chime([784,988,1175]);setTimeout(()=>say(`Hello ${nm}! Can you hear me?`),500)};
