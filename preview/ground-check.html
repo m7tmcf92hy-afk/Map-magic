@@ -17,7 +17,7 @@ f.src='Index.html.html?gc='+Date.now();
 async function prep(){
  // load the test copy's newest shadow and Livia code, in case the browser kept an older copy of those files
  try{const W=f.contentWindow;const sc=await (await fetch('js/scenes.js?'+Date.now())).text(),co=await (await fetch('js/core.js?'+Date.now())).text();
-  const a=sc.indexOf('const GBASE=')>=0?sc.indexOf('const GBASE='):sc.indexOf('function groundShade(');W.eval(sc.slice(a,sc.indexOf('function decoClean('))+'\n'+co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')))}catch(e){document.title='fresh error '+e.message}
+  const a=sc.indexOf('const GBASE=')>=0?sc.indexOf('const GBASE='):sc.indexOf('function groundShade(');W.eval(sc.slice(a,sc.indexOf('function decoClean('))+'\n'+co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')))}catch(e){window.__gcErr='fresh error '+e.message}
  if(Q.get('cmp')==='1'){try{const W=f.contentWindow;const sc=await (await fetch('../js/scenes.js?'+Date.now())).text(),co=await (await fetch('../js/core.js?'+Date.now())).text();
  const g=sc.slice(sc.indexOf('function groundShade('),sc.indexOf('function decoClean(')).replace('function groundShade(','function groundShadeOld(').replace("'#gshdG'","'#gshdO'").replace(/id="gshdG"/,'id="gshdO"').replace(/url\(#gshdG\)/g,'url(#gshdO)');
  const l=co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')).replace('function livSym(','function livSymOld(');W.eval(g+'\n'+l)}catch(e){document.title='cmp error '+e.message}}run()}
@@ -32,7 +32,7 @@ function run(){
  const show=items.slice(pg*per,pg*per+per);
  const ov=d.createElement('div');ov.id='gcov';ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start;font:12px system-ui';
  d.body.appendChild(ov);
- const head=d.createElement('div');head.style.cssText='width:100%;font-weight:bold';head.textContent=`${worlds.join(', ')}: pictures ${pg*per+1}-${pg*per+show.length} of ${items.length}`;ov.appendChild(head);
+ const head=d.createElement('div');head.style.cssText='width:100%;font-weight:bold';head.textContent=`${window.__gcErr||''} new shadows: ${String(W.groundShade).includes('gbaseOf')} ${worlds.join(', ')}: pictures ${pg*per+1}-${pg*per+show.length} of ${items.length}`;ov.appendChild(head);
  const cmp=Q.get('cmp')==='1';const list=[];for(const it of show){if(cmp)list.push(Object.assign({old:1},it));list.push(it)}
  for(const it of list){const box=d.createElement('div');box.style.cssText=`width:${tw}px`;
   if(it.err){box.textContent=it.w+': '+it.err;ov.appendChild(box);continue}
