@@ -92,13 +92,16 @@ function traceGame(pg){
   const fail=()=>{drawing=false;hit[cur]=hit[cur].map(()=>false);nHit[cur]=0;prog[cur]=-1;off=0;oops++;pulse(true);later(clearInk,300);chime([330,262],.1);$('tip').textContent=oops>1?'Slowly! Put your finger on the green dot and follow the path.':'Oops! Stay on the path. Start at the green dot.';say(oops>1?'Slowly! Follow the path.':'Oops! Stay on the path.',.85)};
   const test=p=>{if(cur>=strokes.length)return;const s=strokes[cur],h=hit[cur];let any=false,near=99;for(let i=0;i<s.length;i++){const d=Math.hypot(s[i][0]-p[0],s[i][1]-p[1]);if(d<near)near=d;if(!h[i]&&d<11&&i<=prog[cur]+4&&(prog[cur]>=0||i<=2)){h[i]=true;nHit[cur]++;any=true;if(i>prog[cur])prog[cur]=i}}
    if(near>17){off++;if(off>8&&off>ink.length*.3){fail();return}}
-   if(any&&nHit[cur]>=s.length*.82&&h[h.length-1]&&h[0]){cur++;off=0;chime([660+cur*120],.12);clearInk();draw();
+   if(any&&strokeOK())finishStroke()};
+  // Jan 2027: a stroke counts as finished when the finger has come within about 3 dots of its end, not only when it touches the very last dot. Children stop a loop (6, 0, 8, 9) where it meets the line, just short of the last dot, and the game used to wait for another touch before it turned gold.
+  const strokeOK=()=>{const s=strokes[cur],h=hit[cur],L=s.length;return nHit[cur]>=L*.82&&h[0]&&(h[L-1]||prog[cur]>=L-4)};
+  const finishStroke=()=>{{cur++;off=0;chime([660+cur*120],.12);clearInk();draw();
     if(cur>=strokes.length){drawing=false;const rc=svg.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,20);chime([784,988,1175,1568]);
      s0.trc[ch]=(s0.trc[ch]||0)+1;noteStat('trc',ch,true);$('tip').textContent=isN?`Yes! That is ${name}! Clever boy!`:`Yes! That is the letter ${ch}! Clever boy!`;say(isN?`${name}!`:`${ch}!`,.8);r++;
      if(r<R)later(round,1800);else gWin('Super tracing! Tap Next.')}}};
   svg.onpointerdown=e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(er){}drawing=true;off=0;inv=null;const p=pt(e);if(!p)return;clearInk();pulse(false);addInk(p);test(p)};
   svg.onpointermove=e=>{if(!drawing)return;const p=pt(e);if(!p)return;addInk(p);test(p)};
-  svg.onpointerup=svg.onpointercancel=()=>{drawing=false;inv=null;pulse(true);if(cur<strokes.length){const h=hit[cur];if(nHit[cur]<h.length*.82){hit[cur]=h.map(()=>false);nHit[cur]=0;prog[cur]=-1;later(clearInk,350);$('tip').textContent='Nearly! Start at the green dot and follow the path all the way.'}}};
+  svg.onpointerup=svg.onpointercancel=()=>{drawing=false;inv=null;pulse(true);if(cur<strokes.length&&strokeOK()){finishStroke();return}if(cur<strokes.length){const h=hit[cur];if(nHit[cur]<h.length*.82){hit[cur]=h.map(()=>false);nHit[cur]=0;prog[cur]=-1;later(clearInk,350);$('tip').textContent='Nearly! Start at the green dot and follow the path all the way.'}}};
  };
  round();
 }
