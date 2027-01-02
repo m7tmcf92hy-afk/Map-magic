@@ -42,9 +42,9 @@ Object.assign(art,{
  w6:()=>`${BALL()}${CHAND(300,40)}<g data-swap="dancers">${[[120,'#f48fb1','#3b1f4a'],[300,'#b388eb','#1f3a93'],[480,'#7cc0ea','#3b1f4a']].map(([x,c1,c2],i)=>`<g transform="translate(${x} 300) rotate(${i%2?6:-6})"><circle cx="-18" cy="-130" r="14" fill="#f6d4c0"/><path d="M-32 -116 L-40 -60 L-58 0 H6 L-4 -60 L-6 -116Z" fill="${c1}"/><circle cx="20" cy="-140" r="14" fill="#f6d4c0"/><rect x="8" y="-126" width="26" height="70" rx="8" fill="${c2}"/><rect x="10" y="-60" width="9" height="60" fill="${c2}"/><rect x="23" y="-60" width="9" height="60" fill="${c2}"/><path d="M-6 -100 L10 -104" stroke="#f6d4c0" stroke-width="7" stroke-linecap="round"/></g>`).join('')}</g>
   <g font-family="Nunito,sans-serif" font-weight="900" fill="#b0306a" font-size="36"><text x="30" y="120">♪</text><text x="540" y="110">♫</text></g>`
 });
-pics.rain=`<rect width="200" height="150" fill="#9aa7bd"/><g fill="#eef2f8"><ellipse cx="80" cy="50" rx="44" ry="26"/><ellipse cx="120" cy="44" rx="40" ry="28"/><ellipse cx="100" cy="62" rx="56" ry="22"/></g><g stroke="#5fa8d9" stroke-width="5" stroke-linecap="round">${[60,85,110,135,72,98,124].map((x,i)=>`<path d="M${x} ${i<4?94:114} l-6 14"/>`).join('')}</g>`;
-pics.chain=`<rect width="200" height="150" fill="#fdf0f5"/><g fill="none" stroke="#ffcf4a" stroke-width="7">${[30,58,86,114,142,170].map((x,i)=>`<ellipse cx="${x}" cy="${60+Math.sin(i/5*Math.PI)*30}" rx="15" ry="9" transform="rotate(${i%2?90:0} ${x} ${60+Math.sin(i/5*Math.PI)*30})"/>`).join('')}</g><circle cx="100" cy="112" r="10" fill="#e0405a" stroke="#ffcf4a" stroke-width="4"/>`;
-pics.vienna=`<rect width="200" height="150" fill="#bfe6f7"/><rect y="118" width="200" height="32" fill="#8fd18a"/><g transform="translate(150 70)"><circle r="40" fill="none" stroke="#c0392b" stroke-width="4"/>${[0,30,60,90,120,150].map(a=>`<path d="M${Math.cos(a*Math.PI/180)*40} ${Math.sin(a*Math.PI/180)*40} L${-Math.cos(a*Math.PI/180)*40} ${-Math.sin(a*Math.PI/180)*40}" stroke="#c0392b" stroke-width="2"/>`).join('')}<path d="M-20 48 L0 0 L20 48" stroke="#c0392b" stroke-width="4" fill="none"/></g><rect x="10" y="70" width="90" height="50" fill="#f7d774"/><rect x="40" y="50" width="30" height="70" fill="#f9dd84"/><path d="M36 52 L55 38 L74 52Z" fill="#8a9a9a"/>`;
+pics.rain=`<image href="mm_84acb4a8d5.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.chain=`<image href="mm_3df3ded299.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.vienna=`<image href="mm_1e22dbe509.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
 const ITEM_ROSE={n:'roses',pet:'Fluff',vb:'0 0 50 60',svg:'<path d="M25 30 V58" stroke="#3f8a46" stroke-width="4"/><path d="M25 46 Q14 40 10 46 Q18 52 25 48Z" fill="#56a85a"/><circle cx="25" cy="20" r="15" fill="#e0405a"/><path d="M18 18 Q25 8 32 18 Q25 26 18 18Z" fill="#c2334a"/><path d="M14 24 Q25 34 36 24" stroke="#c2334a" stroke-width="2" fill="none"/>',
  add:(a,b)=>`${a} ${a===1?'rose is':'roses are'} in the vase. Livia puts in ${b} more. How many roses now?`,sub:(a,b)=>`There are ${a} roses in the vase. Fluff knocks out ${b}. How many are left?`};
 
@@ -73,7 +73,7 @@ Object.assign(art,{
   <g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M120 200 h-50 M130 230 h-60"/></g>`
 });
 pics.goat=`<rect width="200" height="150" fill="#cfeaf7"/><rect y="112" width="200" height="38" fill="#7fbf6a"/><g transform="translate(90 112) scale(1.3)">${GOAT}</g>`;
-pics.boat=`<rect width="200" height="150" fill="#cfeaf7"/><rect y="90" width="200" height="60" fill="#5fa8d9"/><path d="M40 92 Q100 130 160 92Z" fill="#8a4c1f"/><path d="M40 92 H160" stroke="#ffcf4a" stroke-width="5"/><path d="M60 92 L130 60" stroke="#7a4f2a" stroke-width="5"/>`;
+pics.boat=`<image href="mm_cfcdda6872.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
 pics.horse=`<rect width="200" height="150" fill="#cfeaf7"/><rect y="118" width="200" height="32" fill="#7fbf6a"/><g transform="translate(80 108) scale(.75)"><g data-swap="horse_black">${HORSE('#8a5a34','#3a2212','#734a2a')}</g></g>`;
 const ITEM_APPLE={n:'apples',pet:'Pip the pony',vb:'0 0 50 52',svg:'<path d="M25 14 Q10 6 6 22 Q4 44 20 48 Q25 46 30 48 Q46 44 44 22 Q40 6 25 14Z" fill="#e0405a"/><path d="M25 14 Q25 6 29 2" stroke="#6b4226" stroke-width="3" fill="none"/><path d="M28 8 Q38 2 40 10 Q32 12 28 8Z" fill="#56a85a"/><ellipse cx="16" cy="22" rx="4" ry="6" fill="#fff" opacity=".4"/>',
  add:(a,b)=>`Livia has ${a} ${a===1?'apple':'apples'} for the horses. Sissi gives her ${b} more. How many apples now?`,sub:(a,b)=>`There are ${a} apples. Pip the pony eats ${b}. How many are left?`};
@@ -106,9 +106,9 @@ Object.assign(art,{
   ${PROP('sissi_flag_hungary',294,50,54)}
   ${[[60,340],[160,360],[400,350],[500,340]].map(([x,y])=>PROP('sissi_flowers',x-10,y-56,70)).join('')}`
 });
-pics.star=`<rect width="200" height="150" fill="#1b1240"/><path transform="translate(100 75) scale(5)" d="M0 -8 L2.2 -2.2 8 0 2.2 2.2 0 8 -2.2 2.2 -8 0 -2.2 -2.2Z" fill="#fff3a0"/>${SKYSTARS(14).replace(/cx="(\d+)"/g,(m,x)=>`cx="${x/3}"`).replace(/cy="(\d+)"/g,(m,y)=>`cy="${y/2}"`)}`;
+pics.star=`<image href="mm_41436a2414.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
 pics.farm=`<image href="mm_0b7258cb3c.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
-pics.garden=`<rect width="200" height="150" fill="#bfe6f7"/><rect y="90" width="200" height="60" fill="#8fc87a"/>${[30,70,110,150].map((x,i)=>`<path d="M${x} 130 V100" stroke="#3f8a46" stroke-width="4"/><circle cx="${x}" cy="96" r="12" fill="${['#f48fb1','#e0405a','#ffcf4a','#b388eb'][i]}"/><circle cx="${x}" cy="96" r="4" fill="#fff6d6"/>`).join('')}<rect x="168" y="70" width="10" height="60" fill="#7a4f2a"/><circle cx="173" cy="60" r="24" fill="#4fa257"/>`;
+pics.garden=`<image href="mm_048e0e783a.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
 const ITEM_STAR={n:'stars',pet:'A cloud',subTip:'A cloud covered the faded stars. Count the ones that are left!',vb:'0 0 40 40',svg:'<path d="M20 2 L25 14 L38 15 L28 24 L31 37 L20 30 L9 37 L12 24 L2 15 L15 14Z" fill="#ffcf4a" stroke="#e89a1c" stroke-width="2" stroke-linejoin="round"/>',
  add:(a,b)=>`${a} ${a===1?'star is':'stars are'} shining in the sky. ${b} more come out. How many stars now?`,sub:(a,b)=>`There are ${a} stars in the sky. A cloud covers ${b}. How many can Livia still see?`};
 const SLV=[{n:"Sissi's Star Pins",x:270,y:470},{n:'The Palace Ball',x:450,y:320},{n:'Riding in the Woods',x:660,y:460},{n:'The Summer Castle',x:870,y:250},{n:'The Royal Painter',x:880,y:500}];

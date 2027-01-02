@@ -314,3 +314,35 @@ pics.sissi=`<rect width="200" height="150" fill="#2f5a3a"/><svg x="30" y="4" wid
 })();
 // Reward pictures: show Kat's painting of a dress-up item when there is one (Jan 2027)
 function rwImg(id){const I=typeof DRESSIMG!=='undefined'&&DRESSIMG[id];return I?`<svg viewBox="0 0 100 100"><image href="${I.u}" x="4" y="4" width="92" height="92"/></svg>`:''}
+// Kat's spelling cards, batch 7 (Jan 2)
+pics.ballroom=`<image href="mm_17e4320849.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.boat=`<image href="mm_cfcdda6872.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.boot=`<image href="mm_0a5ed61498.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.castle=`<image href="mm_3177567d8d.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.chain=`<image href="mm_3df3ded299.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.clue=`<image href="mm_bfc4263a0e.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.corn=`<image href="mm_7af699ea38.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.dawn=`<image href="mm_45ef9ba5f1.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.diamond=`<image href="mm_6db1be29ac.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.draw=`<image href="mm_21b5c2477a.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.fear=`<image href="mm_a06910649d.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.fork=`<image href="mm_befec29934.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.garden=`<image href="mm_048e0e783a.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.gem=`<image href="mm_11ec7a8b93.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.glitter=`<image href="mm_750a1dac7a.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.glue=`<image href="mm_967fbe534c.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.maze=`<image href="mm_21279dd719.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.medal=`<image href="mm_736e1861c5.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.moonlight=`<image href="mm_2be48f2541.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.olive=`<image href="mm_8ea4e17f55.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.palace=`<image href="mm_3591c3a34e.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.paw=`<image href="mm_ea6715b45b.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.pearl=`<image href="mm_a87fb4e584.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.rain=`<image href="mm_84acb4a8d5.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.river=`<image href="mm_ecc0953c8c.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.song=`<image href="mm_6c8a9280d5.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.spooky=`<image href="mm_5a36e29871.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.spoon=`<image href="mm_6d48e8bf69.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.star=`<image href="mm_41436a2414.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.tree=`<image href="mm_6fc2cb83d3.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
+pics.vienna=`<image href="mm_1e22dbe509.webp" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>`;
