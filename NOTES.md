@@ -182,7 +182,7 @@ Kat asked for the game to follow each child's interests. Live on her yes. Grown-
 - World list: `likesSort()` (called at the end of `openWorlds()` in `map.js`) moves worlds whose tags in `WTAGS` match to the top of each section, in their usual order otherwise, and adds a ⭐. No world is hidden. A new world needs an entry in `WTAGS`.
 - Word games: `likeFirst()` puts words with a matching picture (`LIKEW`) first about 60% of the time in Sound it out and Build the word (Ronan), and `spxPick` in `story.js` prefers them for Livia's spelling challenges. Words only come from the sound being learned, so this only shows when such a word exists.
 
-## Sounds level setting (live Jan 2 2027, offline version mm-split-NN)
+## Sounds level setting (live Jan 2 2027, offline version mm-split-38)
 
 Kat asked for a way for a parent to place a child on sounds, so an older child doesn't start at s a t p. Live on her yes. Grown-ups has a "Sounds" dropdown (`SNDLV` in `games.js`, saved as `save.set.sndLv`, default `auto`). Picking a level other than Auto does two things:
 
