@@ -31,7 +31,7 @@ const dueWords=()=>{ST();const now=Date.now();return Object.keys(save.tw).filter
 const LIV_W=['egypt','sissi','spooky','bobbin','goldsilver','starsky','snow','greece','crystal','elven','mermaid'],RON_W=['dino','ocean','reptile','animal','robo','shadow','ice','battle','league','monster','myth','mutant','slime','stinky','bugs','lava','ghost','junk','deepsea','fungus','hyena','sabretooth'];
 const WKEY={snow:'sqw',starsky:'ssw',goldsilver:'gsw',bobbin:'bbw',egypt:'lv',sissi:'sl',spooky:'hl',greece:'gl',crystal:'cl',elven:'el',mermaid:'mm',dino:'dl',ocean:'ol',reptile:'rl',animal:'al',robo:'bl',shadow:'ml',ice:'il',battle:'xl',league:'lgl',monster:'msl',myth:'myl',mutant:'mzl',slime:'slm',stinky:'swk',bugs:'bgk',lava:'lvk',ghost:'ghk',junk:'jnk',deepsea:'dsk',fungus:'fgk',hyena:'hyk',sabretooth:'sbk'};
 const livWords=()=>{const s=new Set();LIV_W.forEach(w=>(WORLDS[w]&&WORLDS[w].levels||[]).forEach(l=>{if(l.phon){(l.phon.words||[]).forEach(x=>s.add(String(x).toLowerCase()));(l.phon.check||[]).flat().forEach(x=>s.add(String(x).toLowerCase()))}}));return [...s].filter(x=>/^[a-z]+$/.test(x))};
-function startReview(){const due=dueWords().slice(0,6);if(!due.length){openCorner();return}lastG='review';
+function startReview(){const due=dueWords().slice(0,6);if(!due.length){openCorner();return}lastG='review';PRAC.coin=RON()?RON_PRAC_COIN:2;PRAC.got=0;PRAC.paid=false;
  const pool=RON()?CVCW:livWords();
  const sets=due.map(w=>{let near=shuf(pool.filter(x=>x!==w&&Math.abs(x.length-w.length)<=1&&!due.includes(x)));if(near.length<2)near=shuf(pool.filter(x=>x!==w));return [w,...near.slice(0,2)]});
  const sw=due.filter(w=>/^[a-z]+$/.test(w)).slice(0,3);

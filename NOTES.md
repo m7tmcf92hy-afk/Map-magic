@@ -132,3 +132,7 @@ What each level changes: reading picture game 2 / 3 / 4 pictures; sound lesson 2
 ## Who's-playing screen layout (live Jan 2 2027, offline version mm-split-25)
 
 Kat saw the Magic Map logo and the player pictures overlapping on the iPads. The block marked "who's-playing screen (Jan 2027)" at the end of `css/style.css` stacks the logo, heading, cards and Add button in a flex column (with `::before`/`::after` spacers for centring that still scrolls when too tall) and gives the logo and card pictures set heights, because iPad Safari can mis-size SVGs with `height:auto`. A landscape rule shrinks them so the screen fits on an iPad held sideways.
+
+## Ronan's treasure games pay more (live Jan 2 2027, offline version mm-split-28)
+
+Kat asked for bigger rewards in the games Ronan plays outside the worlds. In the treasure games corner (🎲 on each world map) and the Tricky words round, Ronan now gets 5 coins a round instead of 2 (`RON_PRAC_COIN` in `js/corner.js`; games that pay by effort still give a little less after mistakes), plus 5 bonus coins on the end screen for finishing (`RON_PRAC_BONUS`, paid once per go, `PRAC.paid`). `addCoins` in `js/core.js` counts what a corner go earned in `PRAC.got`, so the end screen shows the real amount. Livia's corner rounds still pay 2.
