@@ -47,7 +47,7 @@ Object.assign(art,{
  cv11:()=>`${CAVE()}${DIGBY(60,290,100)}${DIGBY(440,290,90)}${OPAL(250,70,150)}<use href="#livS2" x="160" y="170" width="80" height="150"/>`,
  cv12:()=>`${LAKE()}<use href="#livS2" x="140" y="170" width="86" height="161"/>${OPAL(340,90,130)}`,
  cv13:()=>`${LAKE()}${PROP('prop_raft',175,215,210)}<use href="#livS2" x="240" y="210" width="60" height="113"/>${DIGBY(310,270,60)}`,
- cv14:()=>`${LAKE()}${PROP('crystal_fish',236,278,124)}${OPAL(420,80,120)}<use href="#livS2" x="90" y="160" width="80" height="150"/>`,
+ cv14:()=>`${LAKE()}${PROP('crystal_fish',250,172,80,' data-flat="1"')}${OPAL(420,80,120)}<use href="#livS2" x="90" y="160" width="80" height="150"/>`,
  cv15:()=>`${LAKE()}<svg x="230" y="130" width="120" height="225" viewBox="0 0 160 300" style="overflow:visible"><image href="${PROPIMG.crystal_wings.u}" x="-35" y="50" width="230" height="${(230*PROPIMG.crystal_wings.r).toFixed(1)}"/><use href="#livS2" width="160" height="300"/></svg>${OPAL(420,90,110)}`,
  cv16:()=>`${CAVE()}<use href="#livS2" x="60" y="200" width="70" height="131"/>`,
  cv17:()=>`${CAVE()}${PROP('prop_mirror',240,170,120)}${OPAL(420,80,120)}<use href="#livS2" x="100" y="170" width="86" height="161"/>`,
