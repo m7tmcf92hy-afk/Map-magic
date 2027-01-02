@@ -55,7 +55,7 @@ Object.assign(art,{
  gk14:()=>`${MAZE()}<g data-swap="minotaur">${MINO(380,220,1.1)}</g><use href="#livS2" x="200" y="220" width="76" height="143"/><use href="#owlS" x="80" y="90" width="56" height="62"/>`,
  gk15:()=>`${GREEK()}<g data-swap="minotaur">${MINO(380,220,1.2)}</g><use href="#livS2" x="180" y="180" width="86" height="161"/>${ATH(40,80,130)}`,
  gk16:()=>`${OLYMPUS()}<g data-swap="pegasus">${PEG(300,200,1.3)}</g><use href="#livS2" x="270" y="60" width="70" height="131"/>`,
- gk17:()=>`${OLYMPUS()}<path d="M420 40 L400 100 H416 L400 160 L444 90 H426 L440 40Z" fill="#ffe14a"/>${ATH(80,60,150)}<use href="#livS2" x="240" y="170" width="90" height="169"/>`,
+ gk17:()=>`${OLYMPUS()}${(()=>{const H=130,W=H/PROPIMG.prop_lightning.r;return PROP('prop_lightning',422-W/2,165-H,W)})()}${ATH(80,60,150)}<use href="#livS2" x="240" y="170" width="90" height="169"/>`,
  gk18:()=>`${OLYMPUS()}${PROP('greece_feast_table',110,176,380)}${ATH(400,80,130)}<use href="#livS2" x="120" y="170" width="86" height="161"/>`,
  gk19:()=>`${OLYMPUS()}<g data-swap="pegasus">${PEG(220,200,1.2)}</g><svg x="320" y="120" width="120" height="225" viewBox="0 0 160 300" style="overflow:visible"><g transform="translate(-40 0)">${ART.pegwings()}</g><use href="#livS2" width="160" height="300"/></svg>`
 });

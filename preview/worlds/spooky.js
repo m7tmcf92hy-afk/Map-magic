@@ -51,7 +51,7 @@ Object.assign(art,{
  sq3:()=>`${PATCH()}${PROP('prop_spookytree',380,90,220)}<g data-swap="owl_spooky">${OWL(300,150)}</g><path d="M300 172 l-12 14 h24Z" fill="#c8a06a"/><use href="#witchS" x="80" y="110" width="150" height="235"/>${SPARK(220,110)}${LIVH(400,200,80)}`,
  sq4:()=>`${PATCH()}${PROP('spooky_shoots',70,222,460)}<use href="#witchS" x="220" y="70" width="150" height="235"/>${SPARK(330,80)}${SPARK(120,240)}<text x="40" y="90" font-family="Nunito,sans-serif" font-weight="900" font-size="36" fill="#ffe97a">Pop, pop!</text>`,
  sq5:()=>`${PATCH()}${[[70,360],[170,380],[270,355],[440,380],[540,360]].map(([x,y])=>PUMP(x,y,1.1)).join('')}<g data-swap="scarecrow">${SCARE(330,190,1)}</g><use href="#witchS" x="60" y="110" width="140" height="219"/>${LIVH(450,170,80)}`,
- sq6:()=>`${SPOOK()}${PUMP(220,280,4)}<g transform="translate(470 330)"><rect x="-50" y="-26" width="100" height="40" rx="10" fill="#e05050"/><circle cx="-30" cy="16" r="10" fill="#333"/><circle cx="30" cy="16" r="10" fill="#333"/><rect x="-24" y="-46" width="50" height="24" rx="6" fill="#e05050"/></g>`
+ sq6:()=>`${SPOOK()}${PUMP(220,280,4)}${(()=>{const W=130,H=W*PROPIMG.prop_car.r;return PROP('prop_car',470-W/2,350-H,W)})()}`
 });
 const HLEVEL2={title:'The Pumpkin Patch',count:67,countStyle:'candle',winText:'You lit all<br>the candles!',item:ITEM_TAPPLE,
   pages:[

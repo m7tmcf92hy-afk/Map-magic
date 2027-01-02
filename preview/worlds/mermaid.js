@@ -54,7 +54,7 @@ Object.assign(art,{
  mm19:()=>`${DEEP()}${MCOR(60,90,120)}${LIVM(220,130,80)}<g data-swap="dolphin">${DOLPH(420,150,.9)}</g><use href="#seahorseS" x="340" y="250" width="50" height="68"/>${NOTES(120,90)}${NOTES(380,70)}`,
  mm20:()=>`${DEEP()}${D('bluewhale',260,180,280,{size:1})}${NOTES(100,120)}<text x="60" y="380" font-family="Nunito,sans-serif" font-weight="900" font-size="30" fill="#e8f4ff">Mum!</text>`,
  mm21:()=>`<rect width="600" height="420" fill="#bfe6f7"/><path d="M0 230 H600 V420 H0Z" fill="#3a8ad8"/><g opacity=".6">${['#ff5a6a','#ff9f2e','#ffe14a','#6ad06a','#5ab8ff','#9a6aff'].map((c,i)=>`<path d="M${120+i*10} 230 A${180-i*10} ${180-i*10} 0 0 1 ${480-i*10} 230" stroke="${c}" stroke-width="10" fill="none"/>`).join('')}</g>${PROP('prop_shellhorn',240,110,120)}${D('bluewhale',40,190,320,{size:1})}${D('bluewhale',340,240,200,{size:1})}`,
- mm22:()=>`${DEEP()}${D('bluewhale',0,60,600,{size:1})}<g transform="translate(460 360)"><rect x="-70" y="-24" width="140" height="40" rx="8" fill="#ffcf4a"/><circle cx="-44" cy="18" r="9" fill="#333"/><circle cx="44" cy="18" r="9" fill="#333"/></g><text x="400" y="320" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#fff">school bus</text>`
+ mm22:()=>`${DEEP()}${D('bluewhale',0,60,600,{size:1})}${(()=>{const W=160,H=W*PROPIMG.prop_bus.r;return PROP('prop_bus',460-W/2,382-H,W)})()}<text x="400" y="320" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#fff">school bus</text>`
 });
 const MMLEVEL2={title:'The Sunken Ship',count:96,countStyle:'shell',winText:'You found all<br>the shells!',item:ITEM_PEARL,pages:[
  {game:'phon'},
