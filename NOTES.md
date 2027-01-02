@@ -171,11 +171,11 @@ Ronan's primate world, built from Kat's 30 pictures and her plan. World key `ora
 
 Level 5 ends in a long-call contest, not a fight: its level has `call:1`, which makes `battleGame` in `js/battle-game.js` talk about calling (Pick your caller, SUPER CALL, out of puff, a drink of water) and drop the punch, dizzy and impact pictures. Any future friendly contest can use `call:1` too. Kat's picture originals and the build scripts are in the project files under primate-world/.
 
-## Livia's palace rooms show only her own things (live Jan 2 2027, offline version mm-split-36)
+## Livia's palace rooms show only her own things (live Jan 2 2027, offline version mm-split-37)
 
 Livia didn't like Ronan's characters (baby Jambu, the troll, the astronaut and the rest) turning up in her palace rooms. The Things picker in the palace rooms and in her Make a scene comes from `LSCPROPS()` in `js/den.js`, which is now a keep-list: furniture (`fur_`), pictures whose names start with one of Livia's world prefixes (`LIVPFX`), and `prop_` pictures that aren't in `RONPROP` (the everyday props used only in Ronan's worlds). Ronan's new worlds need nothing. A new world for Livia with its own prefix needs adding to `LIVPFX`. Things already placed in a saved room still show there, and Livia can take them out with ❌. Ronan's Make a scene and Build a creature are unchanged.
 
-## What they love: interests picker (live Jan 2 2027, offline version mm-split-NN)
+## What they love: interests picker (live Jan 2 2027, offline version mm-split-37)
 
 Kat asked for the game to follow each child's interests. Live on her yes. Grown-ups has "⭐ What <name> loves" (`openLikes()` at the end of `extras.js`), with 16 interests (`LIKES`) to tick. They're saved per player in `save.likes`.
 
