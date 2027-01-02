@@ -182,9 +182,9 @@ Kat asked for the game to follow each child's interests. Live on her yes. Grown-
 - World list: `likesSort()` (called at the end of `openWorlds()` in `map.js`) moves worlds whose tags in `WTAGS` match to the top of each section, in their usual order otherwise, and adds a ⭐. No world is hidden. A new world needs an entry in `WTAGS`.
 - Word games: `likeFirst()` puts words with a matching picture (`LIKEW`) first about 60% of the time in Sound it out and Build the word (Ronan), and `spxPick` in `story.js` prefers them for Livia's spelling challenges. Words only come from the sound being learned, so this only shows when such a word exists.
 
-## Sounds level setting (test copy only, Jan 2 2027)
+## Sounds level setting (live Jan 2 2027, offline version mm-split-NN)
 
-Kat asked for a way for a parent to place a child on sounds, so an older child doesn't start at s a t p. In the test copy, Grown-ups has a "Sounds" dropdown (`SNDLV` in `games.js`, saved as `save.set.sndLv`, default `auto`). Picking a level other than Auto does two things:
+Kat asked for a way for a parent to place a child on sounds, so an older child doesn't start at s a t p. Live on her yes. Grown-ups has a "Sounds" dropdown (`SNDLV` in `games.js`, saved as `save.set.sndLv`, default `auto`). Picking a level other than Auto does two things:
 
 - Creature worlds: `sndPlace()` moves the child to that step of Ronan's ladder (`save.rph2 = {s, w: 0}`) once, at the moment it's picked. After that the ladder moves on as usual. Going back to Auto keeps their place.
 - Princess worlds: `phonPick()` (used by `phonGame`) swaps a level's sound lesson whose sound is in a skipped stage (`PSTAGE`) for the next sound, in stage order, that the child hasn't nailed (85% right first time, 3+ tries), taken from another princess level. Only the lesson game changes; the story's coloured words stay the level's own sound.
