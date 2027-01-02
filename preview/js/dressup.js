@@ -83,7 +83,7 @@ const ITEMS=[
  {id:'goldsilver',cat:'dress',n:'Gold and silver gown',lv:5,world:'Gold and Silver',vb:'40 152 160 216'},
  {id:'elfgown',cat:'dress',n:'Elven leaf gown',lv:1,world:'Elven Kingdom',vb:'40 152 160 216'},
  {id:'crystaltiara',cat:'crown',n:'Rainbow crystal tiara',lv:1,world:'Crystal Caves',vb:'70 14 100 70'},
- {id:'goldmedal',cat:'jewel',n:'Olympic gold medal',lv:2,world:'Greece',vb:'92 166 56 56'},
+ {id:'goldmedal',cat:'jewel',n:'Gold medal',lv:2,world:'Greece',vb:'92 166 56 56'},
  {id:'greekgown',cat:'dress',n:'Greek goddess gown',lv:3,world:'Greece',vb:'40 152 160 216'},
  {id:'pegwings',cat:'wings',n:'Pegasus feather wings',lv:4,world:'Greece',vb:'0 100 240 160'},
  {id:'firenecklace',cat:'jewel',n:'Fire opal necklace',lv:2,world:'Crystal Caves',vb:'92 166 56 48'},

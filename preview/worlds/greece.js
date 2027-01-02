@@ -59,9 +59,9 @@ Object.assign(art,{
  gk18:()=>`${OLYMPUS()}${PROP('greece_feast_table',110,176,380)}${ATH(400,80,130)}<use href="#livS2" x="120" y="170" width="86" height="161"/>`,
  gk19:()=>`${OLYMPUS()}<g data-swap="pegasus">${PEG(220,200,1.2)}</g><svg x="320" y="120" width="120" height="225" viewBox="0 0 160 300" style="overflow:visible"><g transform="translate(-40 0)">${ART.pegwings()}</g><use href="#livS2" width="160" height="300"/></svg>`
 });
-const GLEVEL2={title:'The Olympic Games',count:70,countStyle:'coin',winText:'You found all<br>the coins!',item:ITEM_OLIVE,pages:[
+const GLEVEL2={title:'The Great Games',count:70,countStyle:'coin',winText:'You found all<br>the coins!',item:ITEM_OLIVE,pages:[
  {game:'phon'},
- {t:'Athena takes Livia to the Olympic Games! There is a big stadium full of people cheering. Runners, jumpers and discus throwers are getting ready.',a:'gk7'},
+ {t:'Athena takes Livia to the Great Games! There is a big stadium full of people cheering. Runners, jumpers and discus throwers are getting ready.',a:'gk7'},
  {t:'"Would you like to join in?" asks Athena. Livia points at the running race. "That one, please!" A boy named Leo is racing too. He gives her a friendly smile.',a:'gk8'},
  {game:'count'},{game:'add'},
  {t:'Ready, set, go! Livia runs as fast as she can. Then Leo trips over a stone and falls down. Livia stops to help him up, and they run to the finish line together.',a:'gk9'},
@@ -72,7 +72,7 @@ const GLEVEL2={title:'The Olympic Games',count:70,countStyle:'coin',winText:'You
  phon:{pat:'oi',sound:'oi, as in coin',rule:'When o and i are together, they say oi! Like in coin and point.',words:['coin','point','join','oil'],check:[['coin','corn','cone'],['point','paint','pint'],['join','jam','jinx']]},
  countTip:'Count the gold coins in the stadium, from 70 down!',countWin:'You found the coins! Now let\'s do some olive sums.',addN:3,addMin:12,addMax:20,addTip:'Count the olives, then tap the answer.',addWin:'Wise sums! Tap Next. Ready, set, go!',
  spell:['coin','join','point'],starTip:'Point: p... oi... nt.',starDone:'You spelled point! Great job!',spellNext:'You spelled all three words! Tap Next to see who wins.',
- end:'You were kind at the Olympic Games, Princess Livia!',endArt:'gk10',reward:'goldmedal',rewardArt:()=>`<svg viewBox="92 166 56 56">${ART.goldmedal()}</svg>`,rewardText:'You unlocked the<br>Olympic Gold Medal!'};
+ end:'You were kind at the Great Games, Princess Livia!',endArt:'gk10',reward:'goldmedal',rewardArt:()=>`<svg viewBox="92 166 56 56">${ART.goldmedal()}</svg>`,rewardText:'You unlocked the<br>Gold Medal!'};
 const GLEVEL3={title:'The Labyrinth',count:80,countStyle:'coin',winText:'You found all<br>the coins!',item:ITEM_OLIVE,pages:[
  {game:'phon'},
  {t:'Athena takes Livia to a huge maze called the Labyrinth. The walls are tall and the paths twist and turn. "Take this red thread," says Athena. "Tie it here, so you can find your way back."',a:'gk12'},
@@ -102,7 +102,7 @@ const GLEVEL4={title:'Mount Olympus',count:100,countStyle:'coin',winText:'You co
  spell:['toy','joy','boy'],starTip:'Joy: j... oy.',starDone:'You spelled joy! What a happy word!',spellNext:'You spelled all three words! Tap Next for your present.',
  end:'You visited Mount Olympus, Princess Livia!',endArt:'gk19',reward:'pegwings',rewardArt:()=>`<svg viewBox="0 100 240 160">${ART.pegwings()}</svg>`,rewardText:'You unlocked the<br>Pegasus Feather Wings!'};
 const GLEVELS=[GLEVEL1,GLEVEL2,GLEVEL3,GLEVEL4];
-const GLV=[{n:"Athena's Golden Olive",x:220,y:470},{n:'The Olympic Games',x:430,y:320},{n:'The Labyrinth',x:650,y:460},{n:'Mount Olympus',x:860,y:250}];
+const GLV=[{n:"Athena's Golden Olive",x:220,y:470},{n:'The Great Games',x:430,y:320},{n:'The Labyrinth',x:650,y:460},{n:'Mount Olympus',x:860,y:250}];
 const GMAP=`<rect x="8" y="8" width="984" height="604" rx="34" fill="#cfe8fa" stroke="#3a78b8" stroke-width="10"/><path d="M8 400 Q300 360 520 420 Q760 480 992 420 V612 H8Z" fill="#3a8ad8"/><path d="M8 300 Q300 260 600 300 Q800 330 992 300 V420 Q760 470 520 410 Q300 350 8 390Z" fill="#e8dcc0"/><path d="M700 260 L840 60 L980 260Z" fill="#a8b8c8"/><path d="M800 120 L840 60 L880 120 Q860 110 840 124 Q820 110 800 120Z" fill="#fff"/><g transform="translate(120 160)"><path d="M0 0 L60 -30 L120 0Z" fill="#fffaf2"/>${[8,32,56,80,104].map(x=>`<rect x="${x}" y="2" width="10" height="56" fill="#fffaf2"/>`).join('')}</g>${[[360,200],[560,220]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="40" ry="22" fill="#8aa860"/>`).join('')}
 <path d="M220 470 Q320 360 430 320 Q560 300 650 460 Q740 330 860 250" stroke="#e8b84a" stroke-width="16" fill="none" stroke-dasharray="4 24" stroke-linecap="round"/>`;
 
