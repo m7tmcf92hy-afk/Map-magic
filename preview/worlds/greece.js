@@ -15,7 +15,7 @@ Object.assign(art,{
  gk1:()=>`${GREEK()}<use href="#livS2" x="200" y="150" width="100" height="188"/>${[[120,60],[300,90]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffe14a"/>`).join('')}`,
  gk2:()=>`${GREEK()}${ATH(250,50,190)}<use href="#owlS" x="362" y="128" width="66" height="73"/><use href="#livS2" x="80" y="160" width="96" height="180"/>`,
  gk3:()=>`${GREEK()}<g data-swap="pegasus">${PEG(420,200,1.1)}</g>${ATH(140,70,160)}<use href="#livS2" x="40" y="170" width="86" height="161"/>`,
- gk4:()=>`<rect width="600" height="420" fill="#cfe8fa"/><path d="M0 260 H600 V420 H0Z" fill="#3a8ad8"/><ellipse cx="460" cy="320" rx="120" ry="40" fill="#e8dcc0"/><g data-swap="goat">${GGOAT(450,290,1)}</g>${PROP('greece_olive_branch',494,232,46)}<g data-swap="pegasus">${PEG(200,150,1.2)}</g><use href="#livS2" x="170" y="40" width="70" height="131"/>`,
+ gk4:()=>`<rect width="600" height="420" fill="#cfe8fa"/><path d="M0 260 H600 V420 H0Z" fill="#3a8ad8"/><g data-swap="goat">${GGOAT(450,290,1)}</g>${PROP('greece_olive_branch',494,232,46)}<g data-swap="pegasus">${PEG(200,150,1.2)}</g><use href="#livS2" x="170" y="40" width="70" height="131"/>`,
  gk5:()=>`${GREEK()}${ATH(300,60,170)}<use href="#livS2" x="140" y="150" width="96" height="180"/><g data-swap="goat">${GGOAT(520,330,.8)}</g>${PROP('greece_apple',454,309,32)}${[[60,180],[230,200]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffe14a"/>`).join('')}`,
  gk6:()=>`<image href="${PROPIMG.greece_olympics.u}" width="600" height="420" preserveAspectRatio="xMidYMid slice"/>`,
 });
