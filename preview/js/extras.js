@@ -1,4 +1,5 @@
-// ---------- Ronan: 5 golden bonus levels per world (phonics first, a golden creature to find in each) ----------
+// ---------- Ronan: 1 golden bonus level per world (Jan 2, 2027: cut back from 5, Kat said a whole golden world was too much). Phonics first, a golden creature to find. ----------
+// The other 4 golden creatures per world stay defined (retired:1) so any Ronan already won still show in his Den.
 const GOLDSET={dino:['styraco','spino','stego','argentino','ankylo'],ocean:['lio','megalodon','mosa','squid','frilledshark'],reptile:['titanoboa','deino2','komodo','tortoise','saltie'],animal:['lion','elephant','polar','panther','monkey4'],robo:['quetzal','tapejara','titanhatzeg','cosmicquetz','pteranodon'],shadow:['firedragon','troll','shadowwolf','dragonking','skulk4'],ice:['mammoth4','sloth4','wombat4','sabre4','doedicurus'],battle:['velo','utah','sabre3','trex','monkey3'],league:['deino','kentro','tri','chung','refrex'],monster:['rumble4','glowmoth3','krabbor3','kongo2','hydra3']};
 const GOLDGUIDE={dino:'Rex',ocean:'Shelly',reptile:'Ziggy',animal:'Bongo',robo:'Bolt',shadow:'Bram',ice:'Woolly',battle:'Ref Rex',league:'Ref Rex',monster:'Captain Kai'};
 const GOLDNODES=[{x:150,y:450},{x:330,y:290},{x:520,y:450},{x:700,y:290},{x:870,y:450}];
@@ -12,9 +13,12 @@ const GOLDLINES=[
 (function(){
  Object.entries(GOLDSET).forEach(([w,list])=>{const W=WORLDS[w];if(!W||W.main)return;const base=W.levels,MAIN=base.length;
   const arts=base.map(L=>{const pg=Array.isArray(L.pages)?L.pages:[];const p=pg.find(x=>x.a&&!x.game&&!x.fact);return p?p.a:null});
-  const bonus=list.filter(sp=>SPECIES[sp]).map((sp,k)=>{const id='gold_'+sp,nm=SPECIES[sp].n;
+  const GL=list.filter(sp=>SPECIES[sp]);
+  GL.slice(1).forEach((sp,j)=>{const id='gold_'+sp,nm=SPECIES[sp].n;SPECIES[id]=Object.assign({},SPECIES[sp],{n:'Golden '+nm,gold:1});
+   if(!CHAINS.some(c=>c.id===id))CHAINS.push({id,stages:[id],evo:[0],lv:MAIN+1,sil:id,gold:1,retired:1,how:`The golden ${nm} was a golden level prize.`})});
+  const bonus=GL.slice(0,1).map((sp,k)=>{const id='gold_'+sp,nm=SPECIES[sp].n;
    SPECIES[id]=Object.assign({},SPECIES[sp],{n:'Golden '+nm,gold:1});
-   if(!CHAINS.some(c=>c.id===id))CHAINS.push({id,stages:[id],evo:[0],lv:MAIN+k+1,sil:id,gold:1,how:`Finish golden level ${k+1} in ${W.mapTitle} to find the golden ${nm}!`});
+   if(!CHAINS.some(c=>c.id===id))CHAINS.push({id,stages:[id],evo:[0],lv:MAIN+k+1,sil:id,gold:1,how:`Finish the golden level in ${W.mapTitle} to find the golden ${nm}!`});
    const L0=base[k%MAIN]||base[0],a=arts[k%MAIN]||arts.find(Boolean);
    const L=Object.assign({},L0);['also','team','foes','teamName','foeName','phon','winText','bg','fact','pickteam','spell','starTip','starDone','spellNext','addWin','countWin','readWin','nameWin'].forEach(f=>delete L[f]);
    return Object.assign(L,{title:'Golden '+nm,gold:1,count:40+k*10,addMin:10,coin:8,
@@ -107,8 +111,8 @@ function gevoBind(){const c=CHAINS.find(x=>x.id===denSel);if(!c||!c.gold)return;
   const before=save.coins||0;if(!spendCoins(cost,30))return;
   E[k]=1;keep();document.body.insertAdjacentHTML('beforeend','<div class="flash"></div>');chime([523,659,784,1047,1319,1568,2093],.2);
   setTimeout(()=>{document.querySelector('.flash')?.remove();drawDen();coinRain(16);roarSound();const t=`WOW! Your ${nm} grew golden ${lbl}! You had ${before} coins. ${before} take away ${cost} is ${before-cost}.`;$('dtip').textContent=t;say(`Wow! Your ${nm} grew golden ${lbl}!`,.9)},1200)})}
-function goldSec(own){if(!RON())return '';const G=CHAINS.filter(c=>c.gold),mine=G.filter(c=>own.includes(c));if(!G.length)return '';return `<div class="sec"><h3>✨ Golden creatures: ${mine.length} of ${G.length}</h3>${mine.length?`<div class="mydinos">${mine.map(c=>`<button class="md gold${c.id===denSel?' on':''}" type="button" data-c="${c.id}"><svg viewBox="0 30 300 190">${drawDino(c.stages[0],{})}</svg>${esc(SPECIES[c.stages[0]].n)}</button>`).join('')}</div>`:'<p class="gnote">Finish all the levels in a world to open its golden levels. Each one has a golden creature to find!</p>'}</div>`}
-(function(){const box=document.getElementById('worlds');if(!box)return;const fix=()=>{box.querySelectorAll('.wc[data-w]').forEach(b=>{const w=b.dataset.w,W=WORLDS[w];if(!W||!W.main||!GOLDSET[w])return;const lv=save[WKEY[w]]||0,sp=b.querySelector('span');if(!sp||lv<W.main||sp.textContent.includes('✨'))return;sp.textContent+=` · ✨ ${Math.min(lv-W.main,W.levels.length-W.main)} of ${W.levels.length-W.main} golden`})};new MutationObserver(fix).observe(box,{childList:true,subtree:true})})();
+function goldSec(own){if(!RON())return '';const G=CHAINS.filter(c=>c.gold&&(!c.retired||own.includes(c))),mine=G.filter(c=>own.includes(c));if(!G.length)return '';return `<div class="sec"><h3>✨ Golden creatures: ${mine.length} of ${G.length}</h3>${mine.length?`<div class="mydinos">${mine.map(c=>`<button class="md gold${c.id===denSel?' on':''}" type="button" data-c="${c.id}"><svg viewBox="0 30 300 190">${drawDino(c.stages[0],{})}</svg>${esc(SPECIES[c.stages[0]].n)}</button>`).join('')}</div>`:'<p class="gnote">Finish all the levels in a world to open its golden level. It has a golden creature to find!</p>'}</div>`}
+(function(){const box=document.getElementById('worlds');if(!box)return;const fix=()=>{box.querySelectorAll('.wc[data-w]').forEach(b=>{const w=b.dataset.w,W=WORLDS[w];if(!W||!W.main||!GOLDSET[w])return;const lv=save[WKEY[w]]||0,sp=b.querySelector('span');if(!sp||lv<W.main||sp.textContent.includes('✨'))return;sp.textContent+=lv>W.main?' · ✨ golden level done':' · ✨ golden level open'})};new MutationObserver(fix).observe(box,{childList:true,subtree:true})})();
 
 // ===== Ronan: story recall quiz + heart words =====
 // Ronan's heart words (Jan 1, 2027): 48 early tricky words in 8 packs of 6, easiest first. He starts with pack 1 and the next pack opens once he knows most of the open words, or has had a good go at all of them, so new words keep coming.

@@ -190,3 +190,7 @@ Kat asked for a way for a parent to place a child on sounds, so an older child d
 - Princess worlds: `phonPick()` (used by `phonGame`) swaps a level's sound lesson whose sound is in a skipped stage (`PSTAGE`) for the next sound, in stage order, that the child hasn't nailed (85% right first time, 3+ tries), taken from another princess level. Only the lesson game changes; the story's coloured words stay the level's own sound.
 
 Auto changes nothing, so Livia's and Ronan's progress stays as it is. The grown-ups page also now uses the child's own name in the voice test and the Testing mode note, and neutral wording elsewhere.
+
+## Ronan's golden levels cut back to one per world (test copy only, Jan 2 2027)
+
+Kat said Ronan wasn't enjoying a whole extra world of golden levels, and a golden creature didn't feel like enough of a prize. In `preview/js/extras.js` each of the 10 worlds in `GOLDSET` now gets one golden level (the first creature in its list) instead of five. On the map (`preview/js/map.js`) there's no separate gold map any more: once the world is finished, a "✨ Golden level" button starts it straight away, and shows a tick once it's done. The other four golden creatures per world stay defined with `retired:1`, so any he already won still show in his Den, and unwon ones don't show as locked. His saved progress isn't changed; a world number past the end just counts as the golden level done. The golden level's prize may change once Kat picks a new reward.

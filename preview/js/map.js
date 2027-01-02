@@ -155,7 +155,7 @@ let fresh=false;
 function openMap(){PID++;later(reviewBtn,50);
  try{speechSynthesis.cancel()}catch(e){}
  ['welcome','story','room','corner','worlds','den'].forEach(i=>$(i).hidden=true);$('map').hidden=false;$('toRoom').textContent=RON()?'🦖':'👗';$('toRoom').setAttribute('aria-label',RON()?'Dino Den':'Dress-up room');
- const W=WORLDS[world],LV=W.nodes,lv=wlv(),MAIN=W.main||W.levels.length,GPOK=!!W.main&&(lv>=MAIN||DEV()),GP=GPOK&&(window.__gp&&window.__gp[world]!==undefined?window.__gp[world]:lv>=MAIN),IDX=W.main?(GP?W.levels.map((_,i)=>i).slice(MAIN):[...Array(MAIN).keys()]):LV.map((_,i)=>i);document.body.dataset.world=world==='clash'?'monster':world;setGuide();
+ const W=WORLDS[world],LV=W.nodes,lv=wlv(),MAIN=W.main||W.levels.length,GPOK=!!W.main&&(lv>=MAIN||DEV()),GP=false,IDX=W.main?[...Array(MAIN).keys()]:LV.map((_,i)=>i);document.body.dataset.world=world==='clash'?'monster':world;setGuide();
  $('msvg').innerHTML=W.mapArt+(GP?'<rect x="0" y="0" width="1000" height="620" fill="#ffcf4a" opacity=".2"/>':'')+'<g id="nodes"></g>';document.querySelector('#map .bar h2').textContent=W.mapTitle;
  $('nodes').innerHTML=IDX.map(i=>{const L=LV[i];const st=!W.levels[i]?'locked':i<lv?'done':i===lv||DEV()?'open':'locked';
   return `<g class="node ${st}${i>=MAIN?' gold':''}" data-l="${i}" transform="translate(${L.x} ${L.y})"><g><circle class="ring" r="64"/><circle class="disc" r="54"/>
@@ -165,7 +165,7 @@ function openMap(){PID++;later(reviewBtn,50);
   <rect class="lab" x="-122" y="66" width="244" height="58" rx="18"/><text class="lt1" y="90" text-anchor="middle">${i>=MAIN?'Golden '+(i-MAIN+1):'Level '+(i+1)}</text><text class="lt2" y="113" text-anchor="middle">${W.levels[i]?esc(L.n):'Coming soon'}</text></g></g>`}).join('');
  const NLV=W.levels.length;$('pfill').style.width=Math.min(1,lv/NLV)*100+'%';$('ptxt').textContent=`${Math.min(lv,NLV)} of ${NLV} levels`;
  $('mtip').textContent=lv>=NLV?(fresh?W.doneFresh:W.done):fresh?`You finished Level ${lv}! Level ${lv+1} is unlocked. Your new treasure is waiting in the dress-up room.`:lv?'Tap the glowing level for your next adventure, or play an old one again!':W.hello||'Tap the glowing level to start your adventure!';
- {let gt=$('goldTab');if(!gt){gt=document.createElement('button');gt.id='goldTab';gt.type='button';$('map').appendChild(gt)}gt.hidden=!GPOK;gt.textContent=GP?'🗺️ First levels':'✨ Golden levels';gt.onclick=()=>{window.__gp=window.__gp||{};window.__gp[world]=!GP;chime([988,1319]);openMap()};if(GP)$('mtip').textContent=lv>=W.levels.length?'You found all the golden creatures here! Play again to earn more coins.':lv===MAIN&&!DEV()?'Golden levels are open! Each one has a golden creature to find. Tap the glowing level!':'Win the sound games to find the next golden creature!'}
+ {let gt=$('goldTab');if(!gt){gt=document.createElement('button');gt.id='goldTab';gt.type='button';$('map').appendChild(gt)}gt.hidden=!GPOK;gt.textContent=lv>MAIN?'✨ Golden level ✓':'✨ Golden level';gt.onclick=()=>{chime([784,988,1319]);openStory(MAIN)};if(GPOK&&lv===MAIN)$('mtip').textContent='You finished every level! A golden level is open now. Tap the gold button to play it!'}
  {const mw=document.querySelector('.mwrap');if(mw.scrollWidth>mw.clientWidth){const n=LV[Math.min(lv,NLV-1)];mw.scrollLeft=Math.max(0,n.x/1000*mw.scrollWidth-mw.clientWidth/2)}}
  if(fresh){fresh=false;setTimeout(()=>{coinRain(10);chime([784,988,1175,1568])},400)}
  $('nodes').querySelectorAll('.node').forEach(g=>g.onclick=()=>{
