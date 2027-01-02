@@ -33,7 +33,7 @@ function paintLayer(sp,cu,items,bodyStr){
  for(const it of items){if(it.t==='s')h+=stkSvg(it);else h+=`<path d="${it.d}" fill="none" stroke="${it.c}" stroke-width="${it.w}" stroke-linecap="round" stroke-linejoin="round"${it.t==='c'?` mask="url(#${u})" style="mix-blend-mode:multiply" opacity=".85"`:''}/>`}
  return h}
 function livPaintBody(){const id=livSym();return `<svg width="160" height="300" viewBox="0 0 160 300" overflow="visible" style="overflow:visible"><use href="#${id}" width="160" height="300"/></svg>`}
-const LSCBG=Object.keys(BGIMG).filter(n=>/^(egypt|mermaid|elven|crystal|greece|spooky|sissi|goldsilver|snow)_/.test(n)&&BGIMG[n]);
+const LSCBG=Object.keys(BGIMG).filter(n=>/^(egypt|mermaid|elven|crystal|greece|spooky|sissi|goldsilver|snow|rose)_/.test(n)&&BGIMG[n]);
 const RSCBG=Object.keys(BGIMG).filter(n=>/^(dino|sea|reptile|animal|robo|shadow|monkey)_/.test(n)&&BGIMG[n]);
 const PCATS=[['head','🐲 Heads'],['body','🫃 Bodies'],['legs','🦵 Legs & arms'],['tail','〰️ Tails'],['wings','🪽 Wings'],['spikes','🦏 Horns & spikes']];
 const PCATOF={rexhead:'head',triceratopshead:'head',sharkhead:'head',lionhead:'head',eaglehead:'head',dragonhead:'head',teeth:'head',eyes:'head',tusks:'head',trunk:'head',crown:'head',
@@ -46,7 +46,7 @@ const partCat=k=>{const n=k.replace(/^part_/,'');if(PCATOF[n])return PCATOF[n];r
 // Livia's "Things" picker (palace rooms and Make a scene) shows only her own things. Jan 2027: Livia didn't want Ronan's characters
 // in her rooms, so this is a keep-list, not a skip-list: furniture, things from Livia's worlds, and everyday props that aren't only Ronan's.
 // A new world for Livia with its own prefix needs adding to LIVPFX. Ronan's worlds need nothing. Things already placed in saved rooms still show.
-const LIVPFX=/^(fur|egypt|sissi|spooky|bobbin|gsc|sq|greece|crystal|elven|mermaid|dragon)_/;
+const LIVPFX=/^(fur|egypt|sissi|spooky|bobbin|gsc|sq|greece|crystal|elven|mermaid|dragon)_|^(rosalind|rosebeast|prince_leo|rose_fairy|papa|firefly)$/;
 const RONPROP=new Set(['prop_berries','prop_building','prop_campfire','prop_champion_belt','prop_chest_closed','prop_chest_open','prop_egg_hatch','prop_egg_nest','prop_eggshells','prop_footprints','prop_fossilskull','prop_goldegg','prop_gumleaves','prop_iceblock','prop_log','prop_mammothtusk','prop_medal_gold','prop_mud','prop_paintpots','prop_plane','prop_robotcrate','prop_rock','prop_rocket','prop_rocket_fly','prop_satellite','prop_snowball','prop_snowtree','prop_station','prop_sword','prop_table','prop_tarpool','prop_tent','prop_tower','prop_trophy_bronze','prop_trophy_gold','prop_trophy_silver','prop_vent','prop_waterhole']);
 const LSCPROPS=()=>{const k=Object.keys(PROPIMG).filter(k=>LIVPFX.test(k)||k.startsWith('prop_')&&!RONPROP.has(k));return k.filter(x=>x.startsWith('fur_')).concat(k.filter(x=>!x.startsWith('fur_')))};
 const LSTK=['⭐','💖','🌸','🦋','🌈','✨','👑','💎','🎀','🌷','🍓','🧁','🦄','🐱','🌙','☀️'];
