@@ -69,11 +69,11 @@ function gbaseOf(e,d){if(!e||d>4)return null;const t=e.tagName;
  if(t==='use'){const h=(e.getAttribute('href')||'').slice(1);const s=h&&document.getElementById(h);if(!s)return null;
   const im=s.querySelector(':scope>image');if(im)return gbaseOf(im,d+1);const u=s.querySelector(':scope>use');return u?gbaseOf(u,d+1):null}
  return null}
-function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{const bg=svg.querySelector(':scope>image[data-bg]');if(bg&&/robo_storm|robo_space/.test(bg.getAttribute('data-bg')||''))return}const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||vb.width!==600)return;
+function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{const bg=svg.querySelector(':scope>image[data-bg]');if(bg&&/robo_storm|robo_space|egypt_nile/.test(bg.getAttribute('data-bg')||''))return}const vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||vb.width!==600)return;
  const M=svg.getScreenCTM();if(!M)return;const I=M.inverse(),NS='http://www.w3.org/2000/svg';
  const toL=r=>{const p=svg.createSVGPoint();p.x=r.left;p.y=r.top;const a=p.matrixTransform(I);p.x=r.right;p.y=r.bottom;const b=p.matrixTransform(I);return{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y}};
  let defs=svg.querySelector(':scope>defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild)}
- if(!svg.querySelector('#gshdG')){defs.insertAdjacentHTML('beforeend','<radialGradient id="gshdG"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".5" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')}
+ if(!svg.querySelector('#gshdG')){defs.insertAdjacentHTML('beforeend','<radialGradient id="gshdG"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".45" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')}
  for(const c of [...svg.children]){const t=c.tagName;if(t==='defs'||t==='text'||c.hasAttribute('data-flat')||c.hasAttribute('data-bg')||c.classList.contains('gshd'))continue;
   if(t==='svg'){const own=[...c.querySelectorAll('ellipse[fill="#000"]')].filter(e=>/^\.2/.test(e.getAttribute('opacity')||''));
    if(c.hasAttribute('data-fly')){own.forEach(e=>e.remove());continue}
@@ -91,7 +91,7 @@ function groundShade(svg){if(!svg||svg.querySelector(':scope>.gshd'))return;{con
    bl=Math.min(bl,l);br=Math.max(br,rr)}
   if(!(br>bl)){bl=L+(R-L)*.2;br=R-(R-L)*.2}
   const bb=toL({left:bl,top:T,right:br,bottom:B});
-  const rx=Math.max(10,Math.min(b.w*.42,Math.max(bb.w*.62,b.w*.2))),ry=Math.max(3.5,Math.min(11,rx*.2)),cy=Math.min(414,b.y+b.h-ry*.5);
+  const rx=Math.max(9,Math.min(b.w*.34,Math.max(bb.w*.7,b.w*.22))),ry=Math.max(3,Math.min(9,rx*.17)),cy=Math.min(414,b.y+b.h-ry*.6);
   const el=document.createElementNS(NS,'ellipse');el.setAttribute('class','gshd');el.setAttribute('cx',(bb.x+bb.w/2).toFixed(1));el.setAttribute('cy',cy.toFixed(1));el.setAttribute('rx',rx.toFixed(1));el.setAttribute('ry',ry.toFixed(1));el.setAttribute('fill','url(#gshdG)');el.setAttribute('pointer-events','none');svg.insertBefore(el,c)}}
 function decoClean(svg){if(!svg||!svg.querySelector(':scope>image[data-bg]'))return;
  const hx=c=>{c=(c||'').trim();if(!/^#[0-9a-f]{3,6}$/i.test(c))return null;if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.substr(i,2),16))};
