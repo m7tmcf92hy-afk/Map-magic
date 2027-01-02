@@ -315,7 +315,7 @@ pics.sissi=`<rect width="200" height="150" fill="#2f5a3a"/><svg x="30" y="4" wid
 // Reward pictures: show Kat's painting of a dress-up item when there is one (Jan 2027)
 function rwImg(id){const I=typeof DRESSIMG!=='undefined'&&DRESSIMG[id];return I?`<svg viewBox="0 0 100 100"><image href="${I.u}" x="4" y="4" width="92" height="92"/></svg>`:''}
 // Jan 2027: every game and story page fits on the screen with no scrolling. When a page is taller than the space between the
-// top bar and the guide at the bottom, it is shrunk just enough to fit (never below 70%, or 55% on a phone held sideways).
+// top bar and the guide at the bottom, it is shrunk just enough to fit (never below 60%, or 50% on a phone held sideways).
 // It uses the CSS scale property, so taps, tracing and the page's slide-in animation all keep working.
 (function(){
  const pg=$('page'),sto=$('story');if(!pg||!sto||typeof MutationObserver==='undefined')return;
@@ -323,17 +323,25 @@ function rwImg(id){const I=typeof DRESSIMG!=='undefined'&&DRESSIMG[id];return I?
  const clear=()=>{pg.style.scale='';pg.style.width='';pg.style.height='';pg.style.transformOrigin='';pg.classList.remove('fitz');lastS=1};
  const apply=(s,W,H)=>{pg.style.transformOrigin='0 0';pg.style.width=(W/s)+'px';pg.style.height=(H/s)+'px';pg.style.scale=String(s);lastS=s};
  const over=()=>pg.scrollHeight-pg.clientHeight>2;
- function fit(){raf=0;if(busy)return;busy=true;try{
+ // If a page still can't fit, a bouncing arrow shows there is more below, and tapping it scrolls down (Jan 2027).
+ let hint=null;const more=()=>{if(!hint){hint=document.createElement('button');hint.type='button';hint.id='moreHint';hint.setAttribute('aria-label','More below');hint.textContent='⬇';hint.onclick=()=>pg.scrollTo({top:pg.scrollHeight,behavior:'smooth'});sto.appendChild(hint)}
+  const r=pg.getBoundingClientRect();hint.style.top=Math.round(r.bottom-70)+'px';hint.hidden=sto.hidden||pg.scrollHeight-pg.scrollTop-pg.clientHeight<=8};
+ pg.addEventListener('scroll',()=>{if(hint)more()},{passive:true});
+ function fit(){raf=0;if(busy)return;busy=true;try{fit0()}finally{busy=false;try{more()}catch(e){}}}
+ function fit0(){{
   if(sto.hidden){clear();return}
   if(!full&&!over())return;
   full=false;clear();
   const W=pg.clientWidth,H=pg.clientHeight;if(!W||!H||!over())return;
-  const MIN=innerHeight<520?.55:.7;let s=1;
+  const MIN=innerHeight<520?.5:.6;let s=1;
   for(let k=0;k<8&&over()&&s>MIN;k++){s=Math.max(MIN,s*pg.clientHeight/pg.scrollHeight*.99);apply(s,W,H)}
   pg.classList.toggle('fitz',!over());
- }finally{busy=false}}
+ }}
+ // A picture or font that finishes loading after the page is drawn can make it taller, so watch the page's parts too.
+ const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>later2(false)):null;
+ const watch=()=>{if(!ro)return;ro.disconnect();[...pg.children].forEach(c=>ro.observe(c))};
  const later2=f=>{full=full||f;if(!raf)raf=requestAnimationFrame(fit)};
- new MutationObserver(ms=>later2(ms.some(m=>m.target===pg||m.target===sto))).observe(pg,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(ms=>{if(ms.some(m=>m.target===pg))watch();later2(ms.some(m=>m.target===pg||m.target===sto))}).observe(pg,{childList:true,subtree:true,characterData:true});
  new MutationObserver(()=>later2(true)).observe(sto,{attributes:true,attributeFilter:['hidden']});
  addEventListener('resize',()=>later2(true));addEventListener('orientationchange',()=>setTimeout(()=>later2(true),300));
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>later2(true));

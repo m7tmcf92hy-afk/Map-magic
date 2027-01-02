@@ -17,7 +17,7 @@ const SIZES=(Q.get('sizes')||'768x1024,1024x768,820x1180,1180x820,834x1194,1194x
 const TESTS=(Q.get('t')||'screens,games,story').split(',');
 const WLIST=(Q.get('worlds')||'livia:egypt,livia:sissi,livia:bobbin,ronan:dino,ronan:lava,ronan:ocean').split(',');
 const LEVEL=+(Q.get('level')||0);
-const WAIT=+(Q.get('wait')||900);const EASE=Q.get('ease');const REPS=+(Q.get('reps')||1);const GW=(Q.get('gworlds')||'livia:egypt,livia:mermaid,ronan:dino,ronan:lava').split(',').map(x=>x.split(':'));let minScale=1;
+const WAIT=+(Q.get('wait')||900);const CLICKS=+(Q.get('clicks')||0);const EASE=Q.get('ease');const REPS=+(Q.get('reps')||1);const GW=(Q.get('gworlds')||'livia:egypt,livia:mermaid,ronan:dino,ronan:lava').split(',').map(x=>x.split(':'));let minScale=1;
 const PAUSE=Q.get('pause');class Stop extends Error{}
 const out=document.getElementById('out'),f=document.getElementById('f'),box=document.getElementById('box');
 const lines=[];let bad=0,tot=0;
@@ -25,7 +25,7 @@ const log=s=>{lines.push(s);out.textContent=lines.join('\n')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fitBox(w,h){f.style.width=w+'px';f.style.height=h+'px';const sc=Math.min(1,(innerWidth*.55)/w,(innerHeight-110)/h);box.style.transform=`scale(${sc})`;box.parentNode.style.width=w*sc+'px';box.parentNode.style.height=h*sc+'px'}
 const XCSS=Q.get('css')||'',XJS=Q.get('js')||'';
-function loadGame(){return new Promise(r=>{f.onload=()=>{try{const d=f.contentDocument;if(XCSS){const st=d.createElement('style');st.textContent=XCSS;d.head.appendChild(st)}if(XJS)f.contentWindow.eval(XJS)}catch(e){log('inject error '+e.message)}setTimeout(r,1200)};f.src='Index.html.html?fc='+Date.now()})}
+function loadGame(){return new Promise(r=>{f.onload=()=>{try{const d=f.contentDocument;if(XCSS){const st=d.createElement('style');st.textContent=XCSS;d.head.appendChild(st)}if(XJS)f.contentWindow.eval(XJS)}catch(e){log('inject error '+e.message)}setTimeout(r,1200)};f.src=(Q.get('live')?'../Index.html.html':'Index.html.html')+'?fc='+Date.now()})}
 const G=()=>f.contentWindow;
 const ev=s=>G().eval(s);
 // how much a box needs scrolling
@@ -69,7 +69,7 @@ async function games(size){
  for(const [kid,w] of GW){
   await loadGame();ev(`load('${kid}');${EASE!==null?`save.set=Object.assign(save.set||{},{math:'auto',spell:'auto'});save.ease={math:${EASE},spell:${EASE},read:${EASE},name:${EASE},snd:${EASE}};`:''}world='${w}';document.body.dataset.world=world;setGuide();['players','worlds','welcome','dino','map','room','studio','den'].forEach(i=>$(i).hidden=true);openCorner()`);await sleep(300);
   const gs=[...G().document.querySelectorAll('#corner .gc')].filter(b=>!b.hidden).map(b=>b.dataset.g);
-  for(const g of gs)for(let rp=0;rp<REPS;rp++){try{ev(`startPractice('${g}')`)}catch(e){log('  '+kid+' '+g+': error '+e.message);continue}await sleep(WAIT);report(size,`${kid} ${w} practice ${g}${REPS>1?' #'+(rp+1):''}`,G().document.getElementById('page'));await sleep(1400);const o=over(G().document.getElementById('page'));if(o&&o.v>2)log(`   …and after 2 s it scrolls ${o.v}px`);ev(`$('story').hidden=true;$('corner').hidden=false`)}
+  for(const g of gs)for(let rp=0;rp<REPS;rp++){try{ev(`startPractice('${g}')`)}catch(e){log('  '+kid+' '+g+': error '+e.message);continue}await sleep(WAIT);report(size,`${kid} ${w} practice ${g}${REPS>1?' #'+(rp+1):''}`,G().document.getElementById('page'));for(let c=0;c<CLICKS;c++){const pg=G().document.getElementById('page');if(G().document.getElementById('story').hidden)break;const bs=[...pg.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent&&!/hear|🔊/.test(b.className+b.textContent)&&!b.closest('.adf'));if(!bs.length)break;bs[Math.floor(Math.random()*bs.length)].click();await sleep(1300);report(size,`${kid} ${w} practice ${g}${REPS>1?' #'+(rp+1):''} after tap ${c+1}`,G().document.getElementById('page'))}await sleep(1400);const o=over(G().document.getElementById('page'));if(o&&o.v>2)log(`   …and after 2 s it scrolls ${o.v}px`);ev(`$('story').hidden=true;$('corner').hidden=false`)}
  }
 }
 async function story(size){
