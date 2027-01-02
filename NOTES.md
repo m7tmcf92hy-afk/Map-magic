@@ -136,3 +136,11 @@ Kat saw the Magic Map logo and the player pictures overlapping on the iPads. The
 ## Ronan's treasure games pay more (live Jan 2 2027, offline version mm-split-28)
 
 Kat asked for bigger rewards in the games Ronan plays outside the worlds. In the treasure games corner (🎲 on each world map) and the Tricky words round, Ronan now gets 5 coins a round instead of 2 (`RON_PRAC_COIN` in `js/corner.js`; games that pay by effort still give a little less after mistakes), plus 5 bonus coins on the end screen for finishing (`RON_PRAC_BONUS`, paid once per go, `PRAC.paid`). `addCoins` in `js/core.js` counts what a corner go earned in `PRAC.got`, so the end screen shows the real amount. Livia's corner rounds still pay 2.
+
+## Livia's "I know it" words (test copy only, Jan 2 2027)
+
+Kat asked for a way for Livia to show she already knows a word. In the test copy (`preview/js/`), Livia's heart words and sound lessons show a "⭐ I know it" button under each word (not for Ronan's worlds). Helpers are at the top of the tricky-word code in `progress.js`: `kwMark`, `kwUnmark`, `kwCheck`, and `save.kw[word] = {d: day, src: 'heart'|'sound', ok: 0|1}`.
+
+- Heart words (`heartGame` in `extras.js`): a marked word is swapped for the next unknown heart word, up to 3 a game. It counts as known (`save.hw[word][3]` = 1, or 2 once she gets it right later), and `hwSet` picks a marked, unchecked word as the one review word in her next game. A miss takes the mark off (`hwNote`).
+- Sound lessons (`phonGame` in `games.js`): tap to mark, tap again to take it back. A marked word is taken out of the tricky-word review, and `spxPick` in `story.js` skips marked words as spelling challenges. A miss in a later game takes the mark off (`noteWord` calls `kwCheck`).
+- The progress page has a "Words she says she knows" section, with ✕ to take a word off. If this goes live, add `kw` to nothing in `backup.js`: it sits inside the player's save, so backups already include it.
