@@ -403,7 +403,7 @@ body[data-world=dino] .grp{background:#f3ead6;border-color:#c9a872}
 #worlds h1{font:900 clamp(30px,4.6vw,52px)/1.05 "Cinzel Decorative",Georgia,serif;color:#fff6d6;margin:0;text-align:center;text-shadow:0 3px 0 #b5651d}
 .wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,2.4vw,26px);width:100%;max-width:1100px}
 .wc{position:relative;border:6px solid var(--gold);border-radius:30px;padding:16px 14px 18px;display:grid;justify-items:center;gap:6px;box-shadow:0 10px 0 rgba(0,0,0,.3);color:#3a1a10;text-align:center}
-.wc svg.face{width:min(100%,150px);height:auto;border-radius:50%;background:rgba(255,255,255,.5)}
+.wc svg.face{width:min(100%,150px);height:auto;aspect-ratio:1/1;border-radius:50%;background:rgba(255,255,255,.5)}
 .wc b{font:900 clamp(20px,2.3vw,26px)/1.15 Nunito,sans-serif}
 .wc span{font:800 16px/1.25 Nunito,sans-serif;opacity:.85}
 .wc.eg{background:linear-gradient(#ffe7a8,#f5b866)}
@@ -773,3 +773,62 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 .kwchip{position:relative;padding-right:34px}
 .kwx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:0;background:#0001;color:#555;font:700 13px/24px sans-serif;padding:0}
 @media (max-height:780px) and (min-width:601px){.iknow{font-size:13px;padding:5px 10px}.hwc,.phc{gap:4px}}
+/* Jan 2027: screens fit the iPad with no scrolling (see the fit-to-screen code at the end of js/story.js) */
+#story{grid-template-columns:minmax(0,1fr)}
+.page.fitz{overflow:hidden}
+@media (max-height:820px) and (min-width:601px){
+ .bar{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:6px}.home{width:46px;height:46px}
+ .frieze{height:10px}
+ .nav{padding-top:4px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}.back{width:54px;height:54px;font-size:26px}.tip svg{width:48px;height:48px}
+ .page{padding-top:clamp(10px,1.6vh,22px)}
+}
+.potsc{max-height:min(378px,38vh)}
+.tsvg{width:min(78vw,46vh,440px)}
+/* Jan 2027: friendlier drawing screen. Portrait: for wide pictures (scenes, creatures) the tool strip sits above the picture so the picture can use the whole width. Landscape: for the tall princess picture the tools move to a panel on the right so the picture can use the whole height; for wide pictures the tools below are more compact. */
+@media (max-aspect-ratio:1/1) and (min-width:560px){
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pwrap{flex-direction:column;align-items:center}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .prib{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto;max-height:none;max-width:100%;overflow-x:auto;overflow-y:hidden;align-self:center}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .prib .psep{grid-column:auto;width:3px;height:auto;margin:4px 2px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pwrap>svg{flex:1;min-height:0;width:100%;height:auto}
+}
+@media (min-aspect-ratio:1001/1000) and (min-width:700px){
+ #paint:has(#psvg[viewBox^="-50"]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,360px);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ #paint:has(#psvg[viewBox^="-50"]) .ptop{grid-column:1/-1}
+ #paint:has(#psvg[viewBox^="-50"]) .pwrap{grid-column:1;grid-row:2;min-height:0}
+ #paint:has(#psvg[viewBox^="-50"]) .ptools{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;justify-content:center;background:rgba(255,255,255,.5);border-radius:22px;padding:10px}
+ #paint:has(#psvg[viewBox^="-50"]) .pmodes{flex-wrap:wrap}
+ #paint:has(#psvg[viewBox^="-50"]) .pmodes button{flex:1 1 40%;padding:10px 6px;font-size:18px}
+ #paint:has(#psvg[viewBox^="-50"]) .psz{margin-left:0}
+ #paint:has(#psvg[viewBox^="-50"]) #pstk{max-height:none}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pmodes button{padding:9px 8px;font-size:clamp(16px,2vw,20px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psw{width:clamp(40px,5.2vw,54px);height:clamp(40px,5.2vw,54px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psz button{width:48px;height:48px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) #pstk{max-height:min(24vh,170px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .ptools{gap:6px}
+}
+/* Jan 2027: the guide button at the bottom gets the class "talk" while it speaks, which is also the name of the welcome screen's speech bubble.
+   Keep the bubble's size and position rules off the guide button, so it doesn't jump or push the map's buttons off the screen. */
+.tip.talk{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:none;display:flex;gap:12px}
+/* Jan 2027: phone held sideways: every drawing screen puts its tools in a panel on the right, so the picture gets the whole height */
+@media (orientation:landscape) and (max-height:600px){
+ #paint{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,32vw,300px);grid-template-rows:auto minmax(0,1fr);column-gap:10px;row-gap:6px}
+ #paint .ptop{grid-column:1/-1}#paint .ptop .big{padding:6px 14px;font-size:17px}#paint .ptop b{font-size:18px}
+ #paint .pwrap{grid-column:1;grid-row:2;min-height:0}
+ #paint .ptools{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:6px;background:rgba(255,255,255,.5);border-radius:18px;padding:6px}
+ #paint .pmodes{flex-wrap:wrap;gap:4px}#paint .pmodes button{flex:1 1 40%;padding:6px 4px;font-size:14px}
+ #paint .psw{width:36px;height:36px}#paint .psz{margin-left:0}#paint .psz button{width:40px;height:40px}
+ #paint .pe{width:48px;height:48px;font-size:22px}#paint #pstk{max-height:none}
+ #paint .pbgb{width:72px;height:50px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ #paint:not(:has(#psvg[viewBox^="-50"])) #pstk,#paint:has(#psvg[viewBox^="-50"]) #pstk{max-height:none}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psw,#paint:has(#psvg[viewBox^="-50"]) .psw{width:36px;height:36px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psz button{width:40px;height:40px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pmodes button,#paint:has(#psvg[viewBox^="-50"]) .pmodes button{flex:1 1 40%;padding:6px 4px;font-size:14px}
+ #paint:has(#psvg[viewBox^="-50"]){grid-template-columns:minmax(0,1fr) clamp(200px,32vw,300px);column-gap:10px;row-gap:6px}
+ #paint:has(#psvg[viewBox^="-50"]) .ptools{padding:6px;gap:6px}
+}
+/* Jan 2027: the dress-up stage gives its picture a fixed-height row, so Livia's "96% of the stage" height works and the whole princess shows on an upright iPad (she was cut off at the waist) */
+.stagec{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#doll{max-height:96%;justify-self:center;align-self:end}
+@media (max-width:900px){#room .bar h2{display:none}}

@@ -33,8 +33,8 @@ function paintLayer(sp,cu,items,bodyStr){
  for(const it of items){if(it.t==='s')h+=stkSvg(it);else h+=`<path d="${it.d}" fill="none" stroke="${it.c}" stroke-width="${it.w}" stroke-linecap="round" stroke-linejoin="round"${it.t==='c'?` mask="url(#${u})" style="mix-blend-mode:multiply" opacity=".85"`:''}/>`}
  return h}
 function livPaintBody(){const id=livSym();return `<svg width="160" height="300" viewBox="0 0 160 300" overflow="visible" style="overflow:visible"><use href="#${id}" width="160" height="300"/></svg>`}
-const LSCBG=Object.keys(BGIMG).filter(n=>/^(egypt|mermaid|elven|crystal|greece|spooky|sissi|goldsilver|snow)_/.test(n)&&BGIMG[n]&&BGIMG[n].length>40);
-const RSCBG=Object.keys(BGIMG).filter(n=>/^(dino|sea|reptile|animal|robo|shadow|monkey)_/.test(n)&&BGIMG[n]&&BGIMG[n].length>40);
+const LSCBG=Object.keys(BGIMG).filter(n=>/^(egypt|mermaid|elven|crystal|greece|spooky|sissi|goldsilver|snow)_/.test(n)&&BGIMG[n]);
+const RSCBG=Object.keys(BGIMG).filter(n=>/^(dino|sea|reptile|animal|robo|shadow|monkey)_/.test(n)&&BGIMG[n]);
 const PCATS=[['head','🐲 Heads'],['body','🫃 Bodies'],['legs','🦵 Legs & arms'],['tail','〰️ Tails'],['wings','🪽 Wings'],['spikes','🦏 Horns & spikes']];
 const PCATOF={rexhead:'head',triceratopshead:'head',sharkhead:'head',lionhead:'head',eaglehead:'head',dragonhead:'head',teeth:'head',eyes:'head',tusks:'head',trunk:'head',crown:'head',
  dinobody:'body',longneck:'body',snakebody:'body',shell:'body',armour:'body',

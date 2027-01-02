@@ -39,6 +39,8 @@ const WORLDS={
 function setGuide(){const W=WORLDS[world];document.querySelectorAll('.tip use').forEach(u=>{u.setAttribute('href','#'+W.guide);u.parentNode.setAttribute('viewBox',W.gvb||'80 30 140 140');if(W.gvb){u.setAttribute('width','200');u.setAttribute('height','170')}else{u.setAttribute('width','300');u.setAttribute('height','470')}})}
 const egDone=()=>(save.lv||0)>=4||save.unlockSissi||DEV();
 let unlockAsk=false;
+// Jan 2027: every world thumbnail is the same round size. Wide creature pictures get a square frame with a little space round them.
+function squareFaces(){document.querySelectorAll('#wcards svg.face').forEach(s=>{if(s.dataset.sq)return;const v=(s.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number);if(v.length!==4||v.some(isNaN))return;const [x,y,w,h]=v;if(w===h){s.dataset.sq=1;return}const S=Math.max(w,h)*1.06;s.setAttribute('viewBox',`${(x-(S-w)/2).toFixed(1)} ${(y-(S-h)/2).toFixed(1)} ${S.toFixed(1)} ${S.toFixed(1)}`);s.dataset.sq=1})}
 function openWorlds(){PID++;
  try{speechSynthesis.cancel()}catch(e){}
  ['welcome','map','story','room','studio','corner'].forEach(i=>$(i).hidden=true);$('worlds').hidden=false;$('coins').hidden=false;
@@ -71,7 +73,7 @@ function openWorlds(){PID++;
    <div><button class="wc ks" type="button" data-w="clash"><svg class="face" viewBox="0 30 300 190" aria-hidden="true">${drawDino('kongo3',{})}</svg><b>Monster Clash</b><span>with Captain Kai · ${Math.min(save.mcl||0,WORLDS.clash.levels.length)} of ${WORLDS.clash.levels.length} matches</span></button></div>`;
   if(who!=='ronan'){window.__RC=RC}else{$('wcards').innerHTML=RC;
   $('wcards').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='soon'){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);return}world=w;chime([784,988,1175,1568]);openMap()});
-  return;}
+  squareFaces();return;}
  }
  const open=true;
  $('wcards').innerHTML=(CUSTOM()?'<h2 class="wsec">Princess worlds</h2>':'')+`<div><button class="wc eg" type="button" data-w="egypt">${face('cleoS')}<b>Ancient Egypt</b><span>with Cleopatra · ${save.lv||0} of 4 levels</span></button></div>
@@ -99,6 +101,7 @@ function openWorlds(){PID++;
   else if(w==='spooky'){world='spooky';chime([523,622,784,1047]);openMap()}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');chime([330,262],.1);if(w==='sissi')$('siMsg').textContent='Finish all 4 Egypt levels first!'}
  });
+ squareFaces();
  const u=$('unl');if(u)u.onclick=()=>{if(!unlockAsk){unlockAsk=true;openWorlds()}else{save.unlockSissi=true;keep();unlockAsk=false;chime([784,988,1175]);openWorlds()}};
 }
 function openGrown(){
