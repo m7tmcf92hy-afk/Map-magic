@@ -403,7 +403,7 @@ body[data-world=dino] .grp{background:#f3ead6;border-color:#c9a872}
 #worlds h1{font:900 clamp(30px,4.6vw,52px)/1.05 "Cinzel Decorative",Georgia,serif;color:#fff6d6;margin:0;text-align:center;text-shadow:0 3px 0 #b5651d}
 .wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(14px,2.4vw,26px);width:100%;max-width:1100px}
 .wc{position:relative;border:6px solid var(--gold);border-radius:30px;padding:16px 14px 18px;display:grid;justify-items:center;gap:6px;box-shadow:0 10px 0 rgba(0,0,0,.3);color:#3a1a10;text-align:center}
-.wc svg.face{width:min(100%,150px);height:auto;border-radius:50%;background:rgba(255,255,255,.5)}
+.wc svg.face{width:min(100%,150px);height:auto;aspect-ratio:1/1;border-radius:50%;background:rgba(255,255,255,.5)}
 .wc b{font:900 clamp(20px,2.3vw,26px)/1.15 Nunito,sans-serif}
 .wc span{font:800 16px/1.25 Nunito,sans-serif;opacity:.85}
 .wc.eg{background:linear-gradient(#ffe7a8,#f5b866)}

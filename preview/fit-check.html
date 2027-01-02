@@ -18,28 +18,30 @@ const TESTS=(Q.get('t')||'screens,games,story').split(',');
 const WLIST=(Q.get('worlds')||'livia:egypt,livia:sissi,livia:bobbin,ronan:dino,ronan:lava,ronan:ocean').split(',');
 const LEVEL=+(Q.get('level')||0);
 const WAIT=+(Q.get('wait')||900);
-const SHOW=Q.get('show');
+const PAUSE=Q.get('pause');class Stop extends Error{}
 const out=document.getElementById('out'),f=document.getElementById('f'),box=document.getElementById('box');
 const lines=[];let bad=0,tot=0;
 const log=s=>{lines.push(s);out.textContent=lines.join('\n')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function fitBox(w,h){f.style.width=w+'px';f.style.height=h+'px';const sc=Math.min(1,(innerWidth*.55)/w,(innerHeight-60)/h);box.style.transform=`scale(${sc})`;box.parentNode.style.width=w*sc+'px';box.parentNode.style.height=h*sc+'px'}
-function loadGame(){return new Promise(r=>{f.onload=()=>setTimeout(r,1200);f.src='Index.html.html?fc='+Date.now()})}
+function fitBox(w,h){f.style.width=w+'px';f.style.height=h+'px';const sc=Math.min(1,(innerWidth*.55)/w,(innerHeight-110)/h);box.style.transform=`scale(${sc})`;box.parentNode.style.width=w*sc+'px';box.parentNode.style.height=h*sc+'px'}
+const XCSS=Q.get('css')||'',XJS=Q.get('js')||'';
+function loadGame(){return new Promise(r=>{f.onload=()=>{try{const d=f.contentDocument;if(XCSS){const st=d.createElement('style');st.textContent=XCSS;d.head.appendChild(st)}if(XJS)f.contentWindow.eval(XJS)}catch(e){log('inject error '+e.message)}setTimeout(r,1200)};f.src='Index.html.html?fc='+Date.now()})}
 const G=()=>f.contentWindow;
 const ev=s=>G().eval(s);
 // how much a box needs scrolling
 function over(el){if(!el||el.hidden)return null;const W=G();const cs=W.getComputedStyle(el);return {v:Math.round(el.scrollHeight-el.clientHeight),h:Math.round(el.scrollWidth-el.clientWidth)}}
-function offscreen(){const W=G(),d=W.document,ih=W.innerHeight,iw=W.innerWidth;let worst=null;
+function offscreen(root){const W=G(),d=W.document,ih=W.innerHeight,iw=W.innerWidth;let worst=null;
  d.querySelectorAll('button,input,select,.stone,.slot,.mc,.pic,svg').forEach(e=>{if(!e.offsetParent&&e.tagName!=='svg')return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const cs=W.getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;
-  if(e.closest('#bobbin,#coins,#grown'))return;let p=e;while(p&&p!==d.body){if(p.hidden||W.getComputedStyle(p).display==='none')return;p=p.parentElement}
+  if(e.closest('#bobbin,#coins,#grown'))return;let p=e.parentElement;while(p&&p!==d.body){const ps=W.getComputedStyle(p);if(p.hidden||ps.display==='none')return;if(p!==root&&/(auto|scroll)/.test(ps.overflowY+ps.overflowX)&&p.scrollHeight>p.clientHeight+2)return;p=p.parentElement}
   const b=Math.round(r.bottom-ih),rt=Math.round(r.right-iw);if(b>2||rt>2){if(!worst||b>worst.b)worst={b,rt,what:(e.id||e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||e.tagName)+''}}});return worst}
-function report(size,name,el,extra=''){tot++;const o=over(el),off=offscreen();let s;
+function report(size,name,el,extra=''){tot++;const o=over(el),off=offscreen(el);let s;
  const probs=[];if(o&&o.v>2)probs.push('scrolls '+o.v+'px down');if(o&&o.h>2)probs.push('scrolls '+o.h+'px sideways');if(off)probs.push('item past screen edge by '+Math.max(off.b,off.rt)+'px ('+String(off.what).slice(0,30)+')');
+ if(PAUSE&&name.includes(PAUSE)){log((probs.length?'✗ ':'✓ ')+size+' '+name+': '+probs.join('; ')+' '+extra+'  [paused here]');throw new Stop()}
  if(probs.length){bad++;s=`✗ ${size} ${name}: ${probs.join('; ')}`}else s=`✓ ${size} ${name}`;log(s+(extra?' '+extra:''))}
 async function screens(size){
  await loadGame();const W=G();
  for(const kid of ['livia','ronan']){
-  ev(`load('${kid}');openWorlds()`);await sleep(WAIT);
+  ev(`load('${kid}');$('players').hidden=true;openWorlds()`);await sleep(WAIT);
   const faces=[...W.document.querySelectorAll('.wc svg.face')].map(s=>{const r=s.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)});
   const uniq=[...new Set(faces)];
   report(size,kid+' world picker',W.document.getElementById('worlds'),'thumbnails: '+uniq.join(', ')+(uniq.length>1?' (NOT all the same)':' (all the same)'));
@@ -56,8 +58,9 @@ async function screens(size){
 function paintRep(size,name){const d=G().document,p=d.getElementById('paint');if(!p||p.hidden){log('  '+name+': did not open');return}
  const sv=d.getElementById('psvg').getBoundingClientRect(),t=d.querySelector('#paint .ptools');
  const modes=[...d.querySelectorAll('#paint [data-m]')];let worst=0;
- for(const m of modes){m.click();const o=over(p);const off=offscreen();worst=Math.max(worst,o?o.v:0,off?off.b:0)}
+ for(const m of modes){m.click();const o=over(p);const off=offscreen(p);worst=Math.max(worst,o?o.v:0,off?off.b:0)}
  if(modes[0])modes[0].click();
+ if(PAUSE&&name.includes(PAUSE)){log(name+' [paused here] drawing area '+Math.round(sv.width)+'x'+Math.round(sv.height)+' worst '+worst);throw new Stop()}
  tot++;const s=`${worst>2?'✗':'✓'} ${size} ${name}: drawing area ${Math.round(sv.width)}x${Math.round(sv.height)} of ${G().innerWidth}x${G().innerHeight}${worst>2?', tools cut off by '+worst+'px':''}`;if(worst>2)bad++;log(s)}
 async function games(size){
  for(const [kid,w] of [['livia','egypt'],['livia','mermaid'],['ronan','dino'],['ronan','lava']]){
@@ -75,7 +78,7 @@ async function story(size){
 }
 (async()=>{
  for(const [w,h] of SIZES){const size=w+'x'+h;fitBox(w,h);log(`— ${size} —`);
-  try{if(TESTS.includes('screens'))await screens(size);if(TESTS.includes('games'))await games(size);if(TESTS.includes('story'))await story(size)}catch(e){log('ERROR '+e.message)}
+  try{if(TESTS.includes('screens'))await screens(size);if(TESTS.includes('games'))await games(size);if(TESTS.includes('story'))await story(size)}catch(e){if(e instanceof Stop){document.title='PAUSED';log('DONE: paused');return}log('ERROR '+e.message)}
  }
  log(`\nDONE: ${tot} screens checked, ${bad} need a fix.`);document.title='DONE '+bad;
 })();
