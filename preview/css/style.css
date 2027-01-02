@@ -784,3 +784,25 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 }
 .potsc{max-height:min(378px,38vh)}
 .tsvg{width:min(78vw,46vh,440px)}
+/* Jan 2027: friendlier drawing screen. Portrait: for wide pictures (scenes, creatures) the tool strip sits above the picture so the picture can use the whole width. Landscape: for the tall princess picture the tools move to a panel on the right so the picture can use the whole height; for wide pictures the tools below are more compact. */
+@media (max-aspect-ratio:1/1) and (min-width:560px){
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pwrap{flex-direction:column;align-items:center}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .prib{grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto;max-height:none;max-width:100%;overflow-x:auto;overflow-y:hidden;align-self:center}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .prib .psep{grid-column:auto;width:3px;height:auto;margin:4px 2px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pwrap>svg{flex:1;min-height:0;width:100%;height:auto}
+}
+@media (min-aspect-ratio:1001/1000) and (min-width:700px){
+ #paint:has(#psvg[viewBox^="-50"]){display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,30vw,360px);grid-template-rows:auto minmax(0,1fr);column-gap:14px}
+ #paint:has(#psvg[viewBox^="-50"]) .ptop{grid-column:1/-1}
+ #paint:has(#psvg[viewBox^="-50"]) .pwrap{grid-column:1;grid-row:2;min-height:0}
+ #paint:has(#psvg[viewBox^="-50"]) .ptools{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;justify-content:center;background:rgba(255,255,255,.5);border-radius:22px;padding:10px}
+ #paint:has(#psvg[viewBox^="-50"]) .pmodes{flex-wrap:wrap}
+ #paint:has(#psvg[viewBox^="-50"]) .pmodes button{flex:1 1 40%;padding:10px 6px;font-size:18px}
+ #paint:has(#psvg[viewBox^="-50"]) .psz{margin-left:0}
+ #paint:has(#psvg[viewBox^="-50"]) #pstk{max-height:none}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .pmodes button{padding:9px 8px;font-size:clamp(16px,2vw,20px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psw{width:clamp(40px,5.2vw,54px);height:clamp(40px,5.2vw,54px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .psz button{width:48px;height:48px}
+ #paint:not(:has(#psvg[viewBox^="-50"])) #pstk{max-height:min(24vh,170px)}
+ #paint:not(:has(#psvg[viewBox^="-50"])) .ptools{gap:6px}
+}
