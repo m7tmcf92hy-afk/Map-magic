@@ -125,7 +125,7 @@ Kat asked for Ronan's game to focus more on blending sounds and building words, 
 - Sound-alike words (`homoGame` in `js/games.js`, Livia): the fill-the-gap sentences are gone, and so is the there / their / they're set, which only had sentences. Each pair now has a picture round for the first word and a "Which spelling means this?" round for the second, with its meaning shown and read out. `save.homo.there` stays in old saves and is ignored.
 - Build the word (`wordBuildGame` in `js/games.js`, Ronan): hear a word, then tap its sounds in order to build it. Tiles are whole sounds (`gsplit` keeps ck, sh, ai, igh and the rest together), with 1 or 2 spare tiles from sounds he has learned, never a sound-alike (`SAME`). A wrong tile says its sound and the word again; after two misses the right tile glows. 4 words, mostly from his current ladder stage. `vary()` adds it to every level in Ronan's worlds, after the first counting or adding game.
 
-## Auto level: games follow each child's skill (live Jan 1 2027, offline version mm-split-22)
+## Auto level: games follow each child's skill (live Jan 1 2027, offline version mm-split-31)
 
 Kat asked for the games to get harder when a child is cruising and easier when they keep getting things wrong. Each player's save keeps `save.ease` per skill, from -2 (much harder) to 2 (much easier): `math`, `spell`, `read`, `name`, and since Jan 2027 `snd` (Sounds: sound lessons, Sound Hunt, Sound it out, Build the word). Games read it with `E(skill)` and report at the end with `adapt(skill, mistakes)` (or `gWin(msg, skill, mistakes)`), both in `js/core.js`.
 
@@ -133,11 +133,11 @@ The rule in `adapt()`: a game with no mistakes counts toward a step up, and two 
 
 What each level changes: reading picture game 2 / 3 / 4 pictures; sound lesson 2 words instead of 3 when easier; Sound it out and Sound Hunt 2 / 3 / 4 choices; Build the word 1 / 2 / 3 spare tiles (one fewer for long words). Maths and spelling games already scaled numbers and tiles. New games should read `E()` and report with `adapt()` or `gWin()` the same way.
 
-## Who's-playing screen layout (live Jan 2 2027, offline version mm-split-25)
+## Who's-playing screen layout (live Jan 2 2027, offline version mm-split-31)
 
 Kat saw the Magic Map logo and the player pictures overlapping on the iPads. The block marked "who's-playing screen (Jan 2027)" at the end of `css/style.css` stacks the logo, heading, cards and Add button in a flex column (with `::before`/`::after` spacers for centring that still scrolls when too tall) and gives the logo and card pictures set heights, because iPad Safari can mis-size SVGs with `height:auto`. A landscape rule shrinks them so the screen fits on an iPad held sideways.
 
-## Ronan's treasure games pay more (live Jan 2 2027, offline version mm-split-28)
+## Ronan's treasure games pay more (live Jan 2 2027, offline version mm-split-31)
 
 Kat asked for bigger rewards in the games Ronan plays outside the worlds. In the treasure games corner (🎲 on each world map) and the Tricky words round, Ronan now gets 5 coins a round instead of 2 (`RON_PRAC_COIN` in `js/corner.js`; games that pay by effort still give a little less after mistakes), plus 5 bonus coins on the end screen for finishing (`RON_PRAC_BONUS`, paid once per go, `PRAC.paid`). `addCoins` in `js/core.js` counts what a corner go earned in `PRAC.got`, so the end screen shows the real amount. Livia's corner rounds still pay 2.
 
@@ -148,3 +148,7 @@ Kat asked for a way for Livia to show she already knows a word. In the test copy
 - Heart words (`heartGame` in `extras.js`): a marked word is swapped for the next unknown heart word, up to 3 a game. It counts as known (`save.hw[word][3]` = 1, or 2 once she gets it right later), and `hwSet` picks a marked, unchecked word as the one review word in her next game. A miss takes the mark off (`hwNote`).
 - Sound lessons (`phonGame` in `games.js`): tap to mark, tap again to take it back. A marked word is taken out of the tricky-word review, and `spxPick` in `story.js` skips marked words as spelling challenges. A miss in a later game takes the mark off (`noteWord` calls `kwCheck`).
 - The progress page has a "Words she says she knows" section, with ✕ to take a word off. `backup.js` needs no change: `kw` sits inside the player's save, which backups already include.
+
+## Countdown numbers and lighter tracing (live Jan 2 2027, offline version mm-split-31)
+
+Kat heard the voice say "count down from 100" when the game started at 90. In `countGame` (`js/story.js`), the auto level can change the start number, but Livia's levels have fixed tips and win messages that name the original number. When the start number changes, `fixTip` keeps the tip's sentences without numbers and adds "Count down from N!" (with a tens warning), and `fixNum` swaps the number in `countWin` and `winText`. Kat also found tracing the 6 laggy: `traceGame` (`js/progress.js`) now works out the finger-to-picture conversion once per touch, skips tiny moves, redraws the line at most once per screen refresh and pauses the green dot's pulse while the finger is down.

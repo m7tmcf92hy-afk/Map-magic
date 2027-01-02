@@ -8,8 +8,11 @@ function countGame(pg){
  const rows=[[9],[7,8],[4,5,6],[0,1,2,3]];
  pg.innerHTML=`<div class="cd"><div><p class="prompt" id="cq">Count down from ${N}${ST>1?' in tens':''}!</p><div class="tray">${shuf.map(n=>PIN?`<button class="stone pin" type="button" data-n="${n}" aria-label="${n}">${pieceSvg(PIN,n)}</button>`:`<button class="stone" type="button" data-n="${n}">${n}</button>`).join('')}</div></div>
   <div class="pyr${PIN?' pinbox box-'+PIN:''}" id="pyr"><span class="sun"></span>${rows.map(r=>`<div class="row">${r.map(i=>`<div class="slot${i===9?' cap':''}${PIN?' ps':''}" data-i="${i}">${PIN?pieceSvg(PIN,'',true):''}</div>`).join('')}</div>`).join('')}</div></div>`;
- $('tip').textContent=RON()?(ST>1?'Count down in tens! 100, 90, 80... Find 100 first.':`Count down from ${N}! Find ${N} first.`):typeof LL.countTip==='function'?LL.countTip(N):LL.countTip;
- if(RON())later(()=>say(ST>1?'Count down in tens, from 100!':`Count down from ${N}!`,.85),400);
+ // Jan 2027: a level's tip names its own start number (e.g. "Count down from 100"), but the auto level can change N (100 -> 90). Then keep the story sentences without numbers and say the real start number.
+ const fixTip=t=>{t=String(t||'');if(N===N0)return t;const keep=(t.match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(x=>x&&!/\d/.test(x)),top=Math.floor((N-1)/10)*10;return [...keep,`Count down from ${N}!${N%10&&top>N-9&&top>0?` Watch out when you get to ${top}!`:''}`].join(' ')};
+ const fixNum=t=>typeof t==='string'&&N!==N0?t.replace(new RegExp('\\b'+N0+'\\b','g'),String(N)):t;
+ $('tip').textContent=RON()?(ST>1?`Count down in tens! ${N}, ${N-10}, ${N-20}... Find ${N} first.`:`Count down from ${N}! Find ${N} first.`):typeof LL.countTip==='function'?LL.countTip(N):fixTip(LL.countTip);
+ if(RON())later(()=>say(ST>1?`Count down in tens, from ${N}!`:`Count down from ${N}!`,.85),400);
  let next=0,miss=0,tm=0;const EM=E('math');
  const notes=[523,587,659,698,784,880,988,1047,1175,1319];
  pg.querySelectorAll('.stone').forEach(b=>b.onclick=()=>{
@@ -29,9 +32,9 @@ function countGame(pg){
  function win(){
   adapt('math',tm>=4?3:tm>=3?2:tm?1:0);$('cq').textContent=`${N} down to ${N-9*ST}. You did it!`;
   chime([784,988,1175,1568,1976]);coinRain(14);
-  $('pyr').insertAdjacentHTML('beforeend',`<div class="win"><svg viewBox="0 0 120 90"><rect x="10" y="38" width="100" height="48" rx="6" fill="#a8622c"/><path d="M10 40 Q60 0 110 40Z" fill="#c4783a"/><rect x="10" y="36" width="100" height="8" fill="#ffcf4a"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffcf4a"/><circle cx="30" cy="30" r="7" fill="#ffcf4a"/><circle cx="60" cy="22" r="8" fill="#2ec4b6"/><circle cx="88" cy="30" r="7" fill="#e0405a"/></svg>${LL.winText||'The secret door opens!<br>Treasure!'}</div>`);
+  $('pyr').insertAdjacentHTML('beforeend',`<div class="win"><svg viewBox="0 0 120 90"><rect x="10" y="38" width="100" height="48" rx="6" fill="#a8622c"/><path d="M10 40 Q60 0 110 40Z" fill="#c4783a"/><rect x="10" y="36" width="100" height="8" fill="#ffcf4a"/><rect x="52" y="44" width="16" height="18" rx="3" fill="#ffcf4a"/><circle cx="30" cy="30" r="7" fill="#ffcf4a"/><circle cx="60" cy="22" r="8" fill="#2ec4b6"/><circle cx="88" cy="30" r="7" fill="#e0405a"/></svg>${fixNum(LL.winText)||'The secret door opens!<br>Treasure!'}</div>`);
   if(!done.has(at)){done.add(at);addCoins(effortCoins(Math.max(0,tm-2)),600)}
-  $('tip').textContent=tm>=6?'You did it! Next time, think before you tap to win more coins.':LL.countWin;
+  $('tip').textContent=tm>=6?'You did it! Next time, think before you tap to win more coins.':fixNum(LL.countWin);
   $('next').hidden=false;
  }
 }
