@@ -19,7 +19,20 @@ const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(
 const ST=(sv=save)=>{sv.st=sv.st||{};const s=sv.st;s.snd=s.snd||{};s.mth=s.mth||{};s.nm=s.nm||{};s.days=s.days||{};s.trc=s.trc||{};s.lit=s.lit||{};sv.tw=sv.tw||{};sv.mastered=sv.mastered||[];return s};
 const DAYMS=864e5,BOX=[1,3,7];
 const played=()=>{const s=ST();s.days[today()]=(s.days[today()]||0)+1};
-function noteWord(w,missed){if(!w||DEV())return;w=String(w).toLowerCase().replace(/[^a-z']/g,'');if(!w)return;ST();const tw=save.tw,now=Date.now(),e=tw[w];
+// ---------- "I know it" words (Livia, Jan 2027) ----------
+// Words she taps "I know it" on, in the heart words and sound lessons. save.kw[word]={d:day marked,src:'heart'|'sound',ok:0|1}.
+// ok becomes 1 once she gets the word right in a later game; a miss takes the mark off again, so a guess never sticks.
+const KW=(sv=save)=>{sv.kw=sv.kw||{};return sv.kw};
+const kwKey=w=>String(w||'').replace(/[^A-Za-z']/g,'');
+const kwHas=w=>!!KW()[kwKey(w)];
+const kwWhen=d=>{if(!d)return '';if(d===today())return 'today';if(d===today(new Date(Date.now()-DAYMS)))return 'yesterday';return new Date(d+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+function kwMark(w,src){const k=kwKey(w);if(!k||DEV())return;ST();KW()[k]={d:today(),src,ok:0};const l=k.toLowerCase();
+ if(save.tw[l]){delete save.tw[l];if(!save.mastered.includes(l))save.mastered.push(l)}
+ if(src==='heart'&&typeof hwS==='function'){const v=hwS()[k]||[0,0,1];v[2]=1;v[3]=1;hwS()[k]=v}
+ played();keep()}
+function kwUnmark(w,sv=save){const k=kwKey(w);delete KW(sv)[k];const v=sv.hw&&sv.hw[k];if(v&&v[3])v[3]=0}
+function kwCheck(w,ok){if(DEV())return;const K=KW(),k=Object.keys(K).find(x=>x.toLowerCase()===kwKey(w).toLowerCase());if(!k)return;if(ok)K[k].ok=1;else kwUnmark(k)}
+function noteWord(w,missed){if(!w||DEV())return;kwCheck(w,!missed);w=String(w).toLowerCase().replace(/[^a-z']/g,'');if(!w)return;ST();const tw=save.tw,now=Date.now(),e=tw[w];
  if(missed)tw[w]={b:0,due:now+DAYMS*.8,miss:((e&&e.miss)||0)+1};
  else if(e&&e.due<=now){e.b++;if(e.b>=BOX.length){delete tw[w];if(!save.mastered.includes(w))save.mastered.push(w)}else e.due=now+BOX[e.b]*DAYMS*.95}
  played();keep()}
@@ -143,7 +156,10 @@ function openProgress(){
   h+=sec('Days played',days(o)+mins(o));
   {const ez=o.ease||{},lv=k=>{const e=ez[k]||0;return `<span class="pchip" style="--c:${e<0?'#2e7ad8':e>0?'#e8a020':'#2ea86a'}"><b>${{math:'Maths',spell:'Spelling',read:'Reading',name:'Names',snd:'Sounds'}[k]}</b> ${EASEW(e)}</span>`};h+=sec('Level right now',`<div class="pchips">${(ron?['math','read','snd','name']:['math','spell','read','snd']).map(lv).join('')}</div><p class="pnote">Each game gets harder after two games with no mistakes, and easier after a game with three or more mistakes (or two games in a row with two). One slip never changes it. You can fix maths or spelling in Settings.</p>`)}
   h+=sec('Worlds',ws.map(w=>{const W=WORLDS[w];if(!W)return '';const t=W.levels.length,d=Math.min(o[WKEY[w]]||0,t);return `<div class="pwb"><span class="pwn">${esc(W.mapTitle)}</span><span class="pwt"><span class="pwf" style="width:${100*d/t}%"></span></span><span class="pwc">${d}/${t}</span></div>`}).join('')+`<p class="pnote">${o.coins||0} coins · ${(o.items||[]).length} prizes</p>`);
-  if(!ron){const HW=hwList('livia'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&hw[w][0]>=4&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps; new ones are added as she learns them.</p>')}
+  if(!ron){const HW=hwList('livia'),hw=o.hw||{},k=HW.filter(w=>hw[w]&&(hw[w][0]>=4||hw[w][3]>=1)&&hw[w][2]!==0),l=HW.filter(w=>hw[w]&&!k.includes(w));h+=sec('Heart words',(k.length||l.length?`<div class="pchips">${k.map(w=>`<span class="pchip" style="--c:#2ea86a"><b>${esc(w)}</b> ♥ known</span>`).join('')}${l.map(w=>`<span class="pchip" style="--c:#e8a020"><b>${esc(w)}</b> learning</span>`).join('')}</div>`:'<p class="pnote">Not started yet.</p>')+'<p class="pnote">A word counts as known after 4 correct taps, or when she taps "I know it"; new ones are added as she learns them.</p>')}
+  if(!ron){const K=o.kw||{},ks=Object.entries(K).sort((a,b)=>String(b[1].d).localeCompare(String(a[1].d)));
+   h+=sec('⭐ Words she says she knows',(ks.length?`<div class="pchips">${ks.map(([w,e])=>`<span class="pchip kwchip" style="--c:${e.ok?'#2ea86a':'#3a8ad8'}"><b>${esc(w)}</b> ${e.src==='heart'?'♥ heart word':'🔤 sound lesson'}<em>${e.ok?'checked ✓':'not checked yet'} · ${esc(kwWhen(e.d))}</em><button type="button" class="kwx" data-kwx="${esc(w)}" aria-label="Take ${esc(w)} off the list">✕</button></span>`).join('')}</div>`:`<p class="pnote">None yet. In heart words and sound lessons she can tap "⭐ I know it" under a word she already knows.</p>`)
+    +`<p class="pnote">These words come up less: a heart word she knows is swapped for a new one (up to 3 a game) and comes back now and then to check, and a sound lesson word stops coming back as a tricky word or spelling challenge. Green means she got it right in a later game. If she gets it wrong, the mark comes off by itself. Tap ✕ to take a word off if she tapped it by mistake.</p>`)}
   if(ron||cus){{const R=o.rph2||{s:0,w:0},k=Math.min(R.s||0,RPH.length-1);h+=sec('Phonics ladder',`<div class="pladder">${RPH.map((p,i)=>`<span class="${i<k?'k':i===k?'c':''}">${esc(p.pat)}</span>`).join('')}</div><p class="pnote">One sound lesson at the start of each dino and monster level, in the NSW school order. It starts with sounding out three-letter words (like cat and pig) made from the first letters, adding a few letters at each step. Green: learned. Orange: learning now (${esc(RPH[k].pat)}, ${R.w||0} of 2 good lessons done). Grey: still to come.</p>${RPH.slice(k+1,k+5).length?`<h5 class="psg">🔜 Coming up next</h5><div class="pchips">${RPH.slice(k+1,k+5).map(q=>`<span class="pchip psup"><b>${esc(q.pat)}</b>${q.cvc?`<em>words like ${q.words.slice(0,3).map(esc).join(', ')}</em>`:''}</span>`).join('')}</div>`:''}`)}
    if(ron&&Object.keys(s.snd).length)h+=sndGlance(o,true,true);
    const nm=Object.entries(s.nm).sort((a,b)=>(pc(a[1])??101)-(pc(b[1])??101)).slice(0,10);
@@ -166,7 +182,7 @@ function openProgress(){
  const o=document.createElement('div');o.id='prog';o.className='ovl';let tab=who||'livia';const TABS=[...(hasSave('livia')||hasSave('ronan')||!PL().length?[['livia','Livia'],['ronan','Ronan']]:[]),...PL().map(p=>[p.id,p.name])];if(!TABS.some(t=>t[0]===tab))tab=TABS[0][0];
  const paint=()=>{o.innerHTML=`<div class="ovc"><div class="ovh"><h2>Progress</h2><button type="button" class="ovx" aria-label="Close">✕</button></div><div class="ptabs">${TABS.map(([k,l])=>`<button type="button" data-t="${esc(k)}" class="${tab===k?'on':''}">${esc(l)}</button>`).join('')}</div><div class="ovb"><p class="pcloud">${cl}</p>${body(tab)}</div></div>`};
  paint();document.body.appendChild(o);
- o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const cp=e.target.closest('.lcopy');if(cp){const t=cp.dataset.copy;const done=()=>{cp.textContent='Copied ✓'};try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(err){}return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;paint()}};
+ o.onclick=e=>{if(e.target===o||e.target.closest('.ovx')){o.remove();return}const cp=e.target.closest('.lcopy');if(cp){const t=cp.dataset.copy;const done=()=>{cp.textContent='Copied ✓'};try{navigator.clipboard.writeText(t).then(done,()=>{})}catch(err){}return}const kx=e.target.closest('[data-kwx]');if(kx){const w=kx.dataset.kwx;if(tab===who){kwUnmark(w);keep()}else{try{const o2=JSON.parse(localStorage.getItem('lw.'+tab)||'{}');kwUnmark(w,o2);o2.t=Date.now();localStorage.setItem('lw.'+tab,JSON.stringify(o2));cloudLater(tab)}catch(err){}}paint();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;paint()}};
 }
 $('toReview').onclick=()=>{chime([784,988]);startReview()};
 $('toStick').onclick=openStickers;

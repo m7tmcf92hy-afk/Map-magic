@@ -98,9 +98,12 @@ function phonGame(pg){
  if(LVL().phon&&LVL().phon.cvc)return phonCvc(pg,LVL().phon);
  const LL=LVL(),P0=LL.phon,SPL=P0.pat.includes('_'),P=SPL?Object.assign({},P0,{pat:P0.pat.replace('_','-')}):P0,mark=w=>SPL?esc(w).replace(new RegExp('('+P0.pat[0]+')([^aeiou]+)(e)','i'),(m,a,b,c)=>`<span class="ph">${a}</span>${b}<span class="ph">${c}</span>`):esc(w).replace(new RegExp(P.pat,'i'),m=>`<span class="ph">${m}</span>`);
  pg.innerHTML=`<div class="ad"><p class="prompt">${GN()}'s sound lesson</p><div class="phbig">${P.pat}</div><p class="phrule">${P.rule}</p>
-  <div class="phwords">${P.words.map(w=>`<button class="phw" type="button" data-w="${w}">${mark(w)}</button>`).join('')}</div>
+  <div class="phwords">${P.words.map(w=>RON()?`<button class="phw" type="button" data-w="${w}">${mark(w)}</button>`:`<span class="phc"><button class="phw" type="button" data-w="${w}">${mark(w)}</button><button class="iknow${kwHas(w)?' on':''}" type="button" data-k="${esc(w)}">${kwHas(w)?'✓ I know it':'⭐ I know it'}</button></span>`).join('')}</div>
   <div class="pbtns"><button class="hear ic" id="phs" type="button" aria-label="Hear the sound">🔊</button><button class="big ic" id="phgo" type="button" aria-label="Next">➜</button></div></div>`;
- $('tip').textContent=`Today's sound is ${P.pat}! Tap each word to hear it, then tap the arrow.`;
+ $('tip').textContent=RON()?`Today's sound is ${P.pat}! Tap each word to hear it, then tap the arrow.`:`Today's sound is ${P.pat}! Tap each word to hear it. If you already know a word, tap "I know it".`;
+ // Livia: "I know it" under each lesson word (tap again to take it back). It stops the word coming back as a tricky word or a spelling challenge.
+ pg.querySelectorAll('.iknow').forEach(b=>b.onclick=()=>{const w=b.dataset.k;if(kwHas(w)){kwUnmark(w);keep();b.classList.remove('on');b.textContent='⭐ I know it';return}
+  kwMark(w,'sound');b.classList.add('on');b.textContent='✓ I know it';okFx(b);chime([784,988,1175]);$('tip').textContent=`Great, you know ${w}!`;say(`Great! You know ${w}!`,.85)});
  $('phs').onclick=()=>say(P.sound,.8);
  later(()=>say(P.rule,.9,false,true),300);
  pg.querySelectorAll('.phw').forEach(b=>b.onclick=()=>{say(b.dataset.w,.75);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
