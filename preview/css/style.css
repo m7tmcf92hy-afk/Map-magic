@@ -809,3 +809,14 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 /* Jan 2027: the guide button at the bottom gets the class "talk" while it speaks, which is also the name of the welcome screen's speech bubble.
    Keep the bubble's size and position rules off the guide button, so it doesn't jump or push the map's buttons off the screen. */
 .tip.talk{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:none;display:flex;gap:12px}
+/* Jan 2027: phone held sideways: every drawing screen puts its tools in a panel on the right, so the picture gets the whole height */
+@media (orientation:landscape) and (max-height:600px){
+ #paint{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,32vw,300px);grid-template-rows:auto minmax(0,1fr);column-gap:10px;row-gap:6px}
+ #paint .ptop{grid-column:1/-1}#paint .ptop .big{padding:6px 14px;font-size:17px}#paint .ptop b{font-size:18px}
+ #paint .pwrap{grid-column:1;grid-row:2;min-height:0}
+ #paint .ptools{grid-column:2;grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;gap:6px;background:rgba(255,255,255,.5);border-radius:18px;padding:6px}
+ #paint .pmodes{flex-wrap:wrap;gap:4px}#paint .pmodes button{flex:1 1 40%;padding:6px 4px;font-size:14px}
+ #paint .psw{width:36px;height:36px}#paint .psz{margin-left:0}#paint .psz button{width:40px;height:40px}
+ #paint .pe{width:48px;height:48px;font-size:22px}#paint #pstk{max-height:none}
+ #paint .pbgb{width:72px;height:50px}
+}
