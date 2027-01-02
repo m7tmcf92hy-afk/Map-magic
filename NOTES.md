@@ -141,7 +141,7 @@ Kat saw the Magic Map logo and the player pictures overlapping on the iPads. The
 
 Kat asked for bigger rewards in the games Ronan plays outside the worlds. In the treasure games corner (🎲 on each world map) and the Tricky words round, Ronan now gets 5 coins a round instead of 2 (`RON_PRAC_COIN` in `js/corner.js`; games that pay by effort still give a little less after mistakes), plus 5 bonus coins on the end screen for finishing (`RON_PRAC_BONUS`, paid once per go, `PRAC.paid`). `addCoins` in `js/core.js` counts what a corner go earned in `PRAC.got`, so the end screen shows the real amount. Livia's corner rounds still pay 2.
 
-## Livia's "I know it" words (live Jan 2 2027, offline version mm-split-30)
+## Livia's "I know it" words (live Jan 2 2027, offline version mm-split-31)
 
 Kat asked for a way for Livia to show she already knows a word. Live on her yes, in `js/` and the test copy. Livia's heart words and sound lessons show a "⭐ I know it" button under each word (not for Ronan's worlds). Helpers are at the top of the tricky-word code in `progress.js`: `kwMark`, `kwUnmark`, `kwCheck`, and `save.kw[word] = {d: day, src: 'heart'|'sound', ok: 0|1}`.
 
