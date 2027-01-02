@@ -34,9 +34,12 @@ function offscreen(root){const W=G(),d=W.document,ih=W.innerHeight,iw=W.innerWid
  d.querySelectorAll('button,input,select,.stone,.slot,.mc,.pic,svg').forEach(e=>{if(!e.offsetParent&&e.tagName!=='svg')return;const r=e.getBoundingClientRect();if(!r.width||!r.height)return;const cs=W.getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;
   if(e.closest('#bobbin,#coins,#grown'))return;let p=e.parentElement;while(p&&p!==d.body){const ps=W.getComputedStyle(p);if(p.hidden||ps.display==='none')return;if(p!==root&&/(auto|scroll)/.test(ps.overflowY+ps.overflowX)&&p.scrollHeight>p.clientHeight+2)return;p=p.parentElement}
   const b=Math.round(r.bottom-ih),rt=Math.round(r.right-iw);if(b>2||rt>2){if(!worst||b>worst.b)worst={b,rt,what:(e.id||e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className||e.tagName)+''}}});return worst}
+function probe(root){const W=G(),iw=W.innerWidth,ih=W.innerHeight,out=[];if(!root)return;
+ root.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.right>iw+2||r.bottom>ih+2){let p=e,ok=true;while(p&&p!==root){if(W.getComputedStyle(p).display==='none')ok=false;p=p.parentElement}if(ok)out.push(`${e.tagName.toLowerCase()}#${e.id}.${(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)||''} [${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}]`)}});
+ log('  probe (things past the edge): '+(out.slice(0,12).join(' | ')||'none'))}
 function report(size,name,el,extra=''){tot++;if(el&&el.style&&el.style.scale&&el.style.scale!=='1')extra+=' (shrunk to '+Math.round(el.style.scale*100)+'%)';const o=over(el),off=offscreen(el);let s;
  const probs=[];if(o&&o.v>2)probs.push('scrolls '+o.v+'px down');if(o&&o.h>2)probs.push('scrolls '+o.h+'px sideways');if(off)probs.push('item past screen edge by '+Math.max(off.b,off.rt)+'px ('+String(off.what).slice(0,30)+')');
- if(PAUSE&&name.includes(PAUSE)){log((probs.length?'✗ ':'✓ ')+size+' '+name+': '+probs.join('; ')+' '+extra+'  [paused here]');throw new Stop()}
+ if(PAUSE&&name.includes(PAUSE)){log((probs.length?'✗ ':'✓ ')+size+' '+name+': '+probs.join('; ')+' '+extra+'  [paused here]');probe(el);throw new Stop()}
  if(probs.length){bad++;s=`✗ ${size} ${name}: ${probs.join('; ')}`}else s=`✓ ${size} ${name}`;log(s+(extra?' '+extra:''))}
 async function screens(size){
  await loadGame();const W=G();
@@ -60,7 +63,7 @@ function paintRep(size,name){const d=G().document,p=d.getElementById('paint');if
  const modes=[...d.querySelectorAll('#paint [data-m]')];let worst=0;
  for(const m of modes){m.click();const o=over(p);const off=offscreen(p);worst=Math.max(worst,o?o.v:0,off?off.b:0)}
  if(modes[0])modes[0].click();
- if(PAUSE&&name.includes(PAUSE)){log(name+' [paused here] drawing area '+Math.round(sv.width)+'x'+Math.round(sv.height)+' worst '+worst);throw new Stop()}
+ if(PAUSE&&name.includes(PAUSE)){probe(p);log(name+' [paused here] drawing area '+Math.round(sv.width)+'x'+Math.round(sv.height)+' worst '+worst);throw new Stop()}
  tot++;const s=`${worst>2?'✗':'✓'} ${size} ${name}: drawing area ${Math.round(sv.width)}x${Math.round(sv.height)} of ${G().innerWidth}x${G().innerHeight}${worst>2?', tools cut off by '+worst+'px':''}`;if(worst>2)bad++;log(s)}
 async function games(size){
  for(const [kid,w] of [['livia','egypt'],['livia','mermaid'],['ronan','dino'],['ronan','lava']]){
