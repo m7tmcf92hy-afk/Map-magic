@@ -213,3 +213,7 @@ A new world with a fierce top form needs its family added to `BRAVE_FAM`, and a 
 - Egypt: new background `egypt_nile_bank` (mm_4f563de7a1.webp, a sandy front bank made from Kat's Nile and desert paintings) for pages where people stand by the Nile (p4, p5, r5). The sailing pages r1 to r4 show Kat's painted reed boat (`prop_boat`) on open water, with people standing inside it: `BOATF` in worlds/egypt.js draws the hull's front again over them. Old drawn floor patches removed in Egypt p1 and Greece gk4; the crystal fish in cv14 now swims in the lake.
 - Test tool: preview/ground-check.html?kid=livia&worlds=egypt,sissi (add &cmp=1 for before and after, &line=1 for red lines at the shadows, &wear={...} to dress Livia). It changes no saves.
 - Going live also needs mm_4f563de7a1.webp added to FILES in sw.js.
+
+## Palace tables (live Jan 2 2027, offline version mm-split-40)
+
+Kat painted five tables for Livia's palace rooms: `fur_table_tea`, `fur_table_banquet`, `fur_table_dressing`, `fur_table_marble` and `fur_table_flowers` in `PROPIMG` (`js/pictures.js`), right after `fur_table`. They're new furniture, not swaps: Livia's Things list (`LSCPROPS` in `js/den.js`) shows every `fur_` picture, so a new `fur_` painting needs only its `PROPIMG` line and its `sw.js` entry. Kat's originals are in the project's files under props/palace-tables.
