@@ -74,8 +74,12 @@ function traceGame(pg){
  const R=2;let r=0;const s0=ST();
  const pickCh=()=>{const nums='0123456789'.split(''),lets='abcdefghijklmnopqrstuvwxyz'.split('');const pool=Math.random()<.5?nums:lets;const seen=s0.trc;return shuf(pool).sort((a,b)=>(seen[a]||0)-(seen[b]||0))[0]};
  const round=()=>{
-  const ch=pickCh(),strokes=TRC[ch].map(dens),hit=strokes.map(s=>s.map(()=>false)),prog=strokes.map(()=>-1);let cur=0,ink=[],drawing=false,off=0,oops=0;const isN=/\d/.test(ch);
+  const ch=pickCh(),strokes=TRC[ch].map(dens),hit=strokes.map(s=>s.map(()=>false)),prog=strokes.map(()=>-1),nHit=strokes.map(()=>0);let cur=0,ink=[],inkD='',inkRaf=0,inv=null,drawing=false,off=0,oops=0;const isN=/\d/.test(ch);
   const pth=s=>'M'+s.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  // Jan 2027: lighter drawing so long strokes (like the 6) don't lag on the iPad: the finger-to-picture conversion is worked out once per touch, tiny moves aren't added to the line, and the line is redrawn at most once per screen refresh.
+  const clearInk=()=>{ink=[];inkD='';cancelAnimationFrame(inkRaf);inkRaf=0;$('tink').setAttribute('d','')};
+  const addInk=p=>{const q=ink[ink.length-1];if(q&&Math.hypot(p[0]-q[0],p[1]-q[1])<.9)return;ink.push(p);inkD+=(inkD?' L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);if(!inkRaf)inkRaf=requestAnimationFrame(()=>{inkRaf=0;const el=$('tink');if(el&&ink.length)el.setAttribute('d',inkD)})};
+  const pulse=on=>{const c=svg.querySelector('.tpulse');if(c)c.style.animationPlayState=on?'':'paused'};
   pg.innerHTML=`<div class="ad trc"><p class="prompt">${isN?'Trace the number':'Trace the letter'} <b class="tch">${ch}</b></p><svg class="tsvg" viewBox="-5 0 110 112" id="tsvg"><rect x="-5" y="0" width="110" height="112" rx="10" fill="#fffaf0"/><path d="M0 40 H100 M0 82 H100" stroke="#cfe3f5" stroke-width="1" stroke-dasharray="3 3"/><g id="ttrack"></g><path id="tink" fill="none" stroke="#2ec4b6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g id="tstart"></g></svg><div class="adf"><button class="hear ic" id="hearT" type="button" aria-label="Hear it">🔊</button><span>${r+1} of ${R}</span></div></div>`;
   const svg=$('tsvg'),name=isN?NUMW[+ch]:ch;
   const draw=()=>{$('ttrack').innerHTML=strokes.map((s,i)=>`<path d="${pth(s)}" fill="none" stroke="${i<cur?'#ffcf4a':'#e8dcc6'}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`+(i===cur?`<path d="${pth(s)}" fill="none" stroke="#b9a98c" stroke-width="1.6" stroke-dasharray="3 4"/>`:'')).join('')+strokes.map((s,i)=>i<cur?`<path d="${pth(s)}" fill="none" stroke="#e89a1c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:'').join('');
@@ -84,17 +88,17 @@ function traceGame(pg){
   draw();
   $('tip').textContent=r===0?`Put your finger on the green dot and follow the path!`:`Start at the green dot!`;
   $('hearT').onclick=()=>say(name,.8);later(()=>say(name,.8,false,true),500);
-  const pt=e=>{const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [p.x,p.y]};
-  const fail=()=>{drawing=false;hit[cur]=hit[cur].map(()=>false);prog[cur]=-1;off=0;oops++;later(()=>{ink=[];$('tink').setAttribute('d','')},300);chime([330,262],.1);$('tip').textContent=oops>1?'Slowly! Put your finger on the green dot and follow the path.':'Oops! Stay on the path. Start at the green dot.';say(oops>1?'Slowly! Follow the path.':'Oops! Stay on the path.',.85)};
-  const test=p=>{if(cur>=strokes.length)return;const s=strokes[cur],h=hit[cur];let any=false,near=99;for(let i=0;i<s.length;i++){const d=Math.hypot(s[i][0]-p[0],s[i][1]-p[1]);if(d<near)near=d;if(!h[i]&&d<11&&i<=prog[cur]+4&&(prog[cur]>=0||i<=2)){h[i]=true;any=true;if(i>prog[cur])prog[cur]=i}}
+  const pt=e=>{if(!inv){const m=svg.getScreenCTM();if(!m)return null;inv=m.inverse()}const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(inv);return [p.x,p.y]};
+  const fail=()=>{drawing=false;hit[cur]=hit[cur].map(()=>false);nHit[cur]=0;prog[cur]=-1;off=0;oops++;pulse(true);later(clearInk,300);chime([330,262],.1);$('tip').textContent=oops>1?'Slowly! Put your finger on the green dot and follow the path.':'Oops! Stay on the path. Start at the green dot.';say(oops>1?'Slowly! Follow the path.':'Oops! Stay on the path.',.85)};
+  const test=p=>{if(cur>=strokes.length)return;const s=strokes[cur],h=hit[cur];let any=false,near=99;for(let i=0;i<s.length;i++){const d=Math.hypot(s[i][0]-p[0],s[i][1]-p[1]);if(d<near)near=d;if(!h[i]&&d<11&&i<=prog[cur]+4&&(prog[cur]>=0||i<=2)){h[i]=true;nHit[cur]++;any=true;if(i>prog[cur])prog[cur]=i}}
    if(near>17){off++;if(off>8&&off>ink.length*.3){fail();return}}
-   if(any&&h.filter(Boolean).length>=s.length*.82&&h[h.length-1]&&h[0]){cur++;off=0;chime([660+cur*120],.12);ink=[];$('tink').setAttribute('d','');draw();
+   if(any&&nHit[cur]>=s.length*.82&&h[h.length-1]&&h[0]){cur++;off=0;chime([660+cur*120],.12);clearInk();draw();
     if(cur>=strokes.length){drawing=false;const rc=svg.getBoundingClientRect();sparkle(rc.left+rc.width/2,rc.top+rc.height/2,20);chime([784,988,1175,1568]);
      s0.trc[ch]=(s0.trc[ch]||0)+1;noteStat('trc',ch,true);$('tip').textContent=isN?`Yes! That is ${name}! Clever boy!`:`Yes! That is the letter ${ch}! Clever boy!`;say(isN?`${name}!`:`${ch}!`,.8);r++;
      if(r<R)later(round,1800);else gWin('Super tracing! Tap Next.')}}};
-  svg.onpointerdown=e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(er){}drawing=true;off=0;const p=pt(e);if(!p)return;ink=[p];test(p)};
-  svg.onpointermove=e=>{if(!drawing)return;const p=pt(e);if(!p)return;ink.push(p);$('tink').setAttribute('d',pth(ink));test(p)};
-  svg.onpointerup=svg.onpointercancel=()=>{drawing=false;if(cur<strokes.length){const h=hit[cur];if(h.filter(Boolean).length<h.length*.82){hit[cur]=h.map(()=>false);prog[cur]=-1;later(()=>{ink=[];$('tink').setAttribute('d','')},350);$('tip').textContent='Nearly! Start at the green dot and follow the path all the way.'}}};
+  svg.onpointerdown=e=>{e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(er){}drawing=true;off=0;inv=null;const p=pt(e);if(!p)return;clearInk();pulse(false);addInk(p);test(p)};
+  svg.onpointermove=e=>{if(!drawing)return;const p=pt(e);if(!p)return;addInk(p);test(p)};
+  svg.onpointerup=svg.onpointercancel=()=>{drawing=false;inv=null;pulse(true);if(cur<strokes.length){const h=hit[cur];if(nHit[cur]<h.length*.82){hit[cur]=h.map(()=>false);nHit[cur]=0;prog[cur]=-1;later(clearInk,350);$('tip').textContent='Nearly! Start at the green dot and follow the path all the way.'}}};
  };
  round();
 }
