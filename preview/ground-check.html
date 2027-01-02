@@ -30,7 +30,7 @@ function run(){
  for(const w of worlds){const L=W.eval(`WORLDS[${JSON.stringify(w)}]&&WORLDS[${JSON.stringify(w)}].levels`);if(!L){items.push({w,err:'no world'});continue}
   L.forEach((lv,i)=>{if(lvOnly!=null&&String(i)!==lvOnly)return;(lv.pages||[]).forEach((p,j)=>{if(p.game||!p.a)return;items.push({w,i,j,a:p.a})});if(lv.endArt)items.push({w,i,j:'end',a:lv.endArt})})}
  const show=items.slice(pg*per,pg*per+per);
- const ov=d.createElement('div');ov.id='gcov';ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start;font:12px system-ui';
+ const ov=d.createElement('div');ov.id='gcov';ov.setAttribute('aria-hidden','true');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start;font:12px system-ui';
  d.body.appendChild(ov);
  const head=d.createElement('div');head.style.cssText='width:100%;font-weight:bold';head.textContent=`${window.__gcErr||''} new shadows: ${String(W.groundShade).includes('gbaseOf')} ${worlds.join(', ')}: pictures ${pg*per+1}-${pg*per+show.length} of ${items.length}`;ov.appendChild(head);
  const cmp=Q.get('cmp')==='1';const list=[];for(const it of show){if(cmp)list.push(Object.assign({old:1},it));list.push(it)}
