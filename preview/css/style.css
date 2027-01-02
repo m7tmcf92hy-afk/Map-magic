@@ -806,3 +806,6 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
  #paint:not(:has(#psvg[viewBox^="-50"])) #pstk{max-height:min(24vh,170px)}
  #paint:not(:has(#psvg[viewBox^="-50"])) .ptools{gap:6px}
 }
+/* Jan 2027: the guide button at the bottom gets the class "talk" while it speaks, which is also the name of the welcome screen's speech bubble.
+   Keep the bubble's size and position rules off the guide button, so it doesn't jump or push the map's buttons off the screen. */
+.tip.talk{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;transform:none;display:flex;gap:12px}
