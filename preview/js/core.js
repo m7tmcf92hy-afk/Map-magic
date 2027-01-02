@@ -23,14 +23,22 @@ function load(name){
  {const it=save.items=save.items||[];if(!save.sealMig){if((save.ol||0)>=5){save.ol=(save.ol||0)+1;if(!it.includes('dino-eseal'))it.push('dino-eseal')}save.sealMig=1}if(it.includes('bt-belt')&&!it.includes('dino-refrex'))it.push('dino-refrex');if(it.includes('lg-cup')&&!it.includes('dino-champ'))it.push('dino-champ');if((save.xl||0)>=12&&!it.includes('dino-refrex'))it.push('dino-refrex');if((save.lgl||0)>=8&&!it.includes('dino-champ'))it.push('dino-champ')}
  const nm=name,old=Array.isArray(save.pics)?save.pics:[];picsGet(nm,arr=>{if(who!==nm)return;const seen=new Set(arr.map(picsKey));const all=arr.concat(old.filter(p=>!seen.has(picsKey(p))));save.pics=all;if(old.length)picsPut(nm,all,ok=>{if(ok)keep()})});
 }
+// Livia in the worlds wears what she wears in the dress-up room. Since Jan 2027 her treasures are placed exactly as the room places them
+// (accGeo in dressup.js): shoes sit on her feet and peek out under the hem, capes have their front piece over her, and In front / Behind is kept.
 function livSym(){let base='livS2';try{const d=save&&save.wear&&save.wear.dress;if(who!=='ronan'&&d&&document.getElementById('livP_'+d))base='livP_'+d;
- const A=who!=='ronan'&&save.wear&&save.wear.acc&&!Array.isArray(save.wear.acc)?save.wear.acc:{},ks=A?Object.keys(A).filter(k=>PARTIMG[k]&&ACC.find(a=>a.id===k)):[];
+ const A=who!=='ronan'&&save.wear&&save.wear.acc&&!Array.isArray(save.wear.acc)?save.wear.acc:{},ks=A?Object.keys(A).filter(k=>A[k]&&PARTIMG[k]&&ACC.find(a=>a.id===k)):[];
  const hr=hairNow();if(!ks.length&&!hr)return base;if(base==='livS2')base='livP_def';
- const key=base+'|'+hr+'|'+ks.map(k=>[k,A[k].x,A[k].y,A[k].w,A[k].f?1:0,A[k].r||0].join(',')).join(';');let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;const id='livA_'+(h>>>0).toString(36);
+ const D=base.replace('livP_',''),geo=typeof accGeo==='function';
+ const key='g2|'+base+'|'+hr+'|'+ks.map(k=>[k,A[k].x,A[k].y,A[k].w,A[k].f?1:0,A[k].r||0,A[k].z||0].join(',')).join(';');let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;const id='livA_'+(h>>>0).toString(36);
  if(!document.getElementById(id)){let box=document.getElementById('livAcc');if(!box){document.body.insertAdjacentHTML('beforeend','<svg id="livAcc" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>');box=document.getElementById('livAcc')}
-  const im=(k)=>{const p=A[k],I=PARTIMG[k],w=p.w,hh=w*I.r,[X,Y]=accXY(ACC.find(a=>a.id===k),p,base.replace('livP_',''));return `<g transform="translate(${X} ${Y}) rotate(${p.r||0}) scale(${p.f?-1:1} 1)"><image href="${I.u}" x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}"/></g>`};
-  const back=ks.filter(k=>ACC.find(a=>a.id===k).b).map(im).join(''),front=ks.filter(k=>!ACC.find(a=>a.id===k).b).map(im).join('');
-  box.querySelector('defs').insertAdjacentHTML('beforeend',`<g id="${id}">${back}<use href="#${base}" width="160" height="300"/>${hairLayer(base.replace('livP_',''))}${front}</g>`)}
+  const gi=(p,X,Y,u,w,hh)=>`<g transform="translate(${X} ${Y}) rotate(${p.r||0}) scale(${p.f?-1:1} 1)"><image href="${u}" x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}"/></g>`;
+  const im=(k)=>{const p=A[k],a=ACC.find(x=>x.id===k),I=PARTIMG[k];
+   if(geo){const g=accGeo(a,p,D);if(!g)return '';const [X,Y,w,hh,hem]=g,s=gi(p,X,Y,I.u,w,hh);return hem==null?s:`<clipPath id="${id}_c_${k}"><rect x="-80" y="${hem}" width="340" height="90"/></clipPath><g clip-path="url(#${id}_c_${k})">${s}</g>`}
+   const w=p.w,hh=w*I.r,[X,Y]=accXY(a,p,D);return gi(p,X,Y,I.u,w,hh)};
+  const isBack=k=>{const a=ACC.find(x=>x.id===k),q=A[k];return typeof accBack==='function'?accBack(a,q):!!a.b};
+  const fronts=typeof CAPEFRONT!=='undefined'&&geo?ks.filter(k=>CAPEFRONT[k]&&!A[k].z).map(k=>{const p=A[k],g=accGeo(ACC.find(x=>x.id===k),p,D);return g?gi(p,g[0],g[1],CAPEFRONT[k],g[2],g[3]):''}).join(''):'';
+  const back=ks.filter(isBack).map(im).join(''),front=ks.filter(k=>!isBack(k)).map(im).join('');
+  box.querySelector('defs').insertAdjacentHTML('beforeend',`<g id="${id}">${back}<use href="#${base}" width="160" height="300"/>${hairLayer(D)}${fronts}${front}</g>`)}
  return id}catch(e){}return base}
 function livPic(){}
 

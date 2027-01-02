@@ -11,8 +11,12 @@
 // wear={"dress":"def","acc":{"sandals":{"x":80,"y":279,"w":46}}} dresses Livia)
 const Q=new URLSearchParams(location.search);
 const f=document.getElementById('f');
-f.onload=()=>setTimeout(run,900);
+f.onload=()=>setTimeout(prep,900);
 f.src='Index.html.html?gc='+Date.now();
+// cmp=1 draws each picture twice: before (the live game's code) and after (the test copy's code)
+async function prep(){if(Q.get('cmp')==='1'){try{const W=f.contentWindow;const sc=await (await fetch('../js/scenes.js?'+Date.now())).text(),co=await (await fetch('../js/core.js?'+Date.now())).text();
+ const g=sc.slice(sc.indexOf('function groundShade('),sc.indexOf('function decoClean(')).replace('function groundShade(','function groundShadeOld(').replace("'#gshdG'","'#gshdO'").replace(/id="gshdG"/,'id="gshdO"').replace(/url\(#gshdG\)/g,'url(#gshdO)');
+ const l=co.slice(co.indexOf('function livSym('),co.indexOf('function livPic(')).replace('function livSym(','function livSymOld(');W.eval(g+'\n'+l)}catch(e){document.title='cmp error '+e.message}}run()}
 function run(){
  const W=f.contentWindow,d=f.contentDocument;
  const worlds=(Q.get('worlds')||'sissi').split(','),kid=Q.get('kid')||'livia',tw=+(Q.get('w')||300),per=+(Q.get('per')||12),pg=+(Q.get('pg')||0),line=Q.get('line')==='1';
@@ -25,12 +29,13 @@ function run(){
  const ov=d.createElement('div');ov.id='gcov';ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start;font:12px system-ui';
  d.body.appendChild(ov);
  const head=d.createElement('div');head.style.cssText='width:100%;font-weight:bold';head.textContent=`${worlds.join(', ')}: pictures ${pg*per+1}-${pg*per+show.length} of ${items.length}`;ov.appendChild(head);
- for(const it of show){const box=d.createElement('div');box.style.cssText=`width:${tw}px`;
+ const cmp=Q.get('cmp')==='1';const list=[];for(const it of show){if(cmp)list.push(Object.assign({old:1},it));list.push(it)}
+ for(const it of list){const box=d.createElement('div');box.style.cssText=`width:${tw}px`;
   if(it.err){box.textContent=it.w+': '+it.err;ov.appendChild(box);continue}
-  let html='';try{html=W.eval(`world=${JSON.stringify(it.w)};document.body.dataset.world=world;cur=${it.i};art[${JSON.stringify(it.a)}]().replace(/#livS2?"/g,'#'+livSym()+'"')`)}catch(e){html='';box.textContent='error '+e.message}
-  box.innerHTML=`<svg viewBox="0 0 600 420" style="width:${tw}px;height:${tw*.7}px;display:block;border:1px solid #999">${html}</svg><div>${it.w} L${it.i+1} p${it.j==='end'?'end':it.j+1} ${it.a}</div>`;ov.appendChild(box);
+  let html='';try{html=W.eval(`world=${JSON.stringify(it.w)};document.body.dataset.world=world;cur=${it.i};art[${JSON.stringify(it.a)}]().replace(/#livS2?"/g,'#'+${it.old?'livSymOld':'livSym'}()+'"')`)}catch(e){html='';box.textContent='error '+e.message}
+  box.innerHTML=`<svg viewBox="0 0 600 420" style="width:${tw}px;height:${tw*.7}px;display:block;border:1px solid #999">${html}</svg><div>${cmp?(it.old?'BEFORE ':'AFTER '):''}${it.w} L${it.i+1} p${it.j==='end'?'end':it.j+1} ${it.a}</div>`;ov.appendChild(box);
   const sv=box.querySelector('svg');
-  for(const fn of ['swapArt','bgFix','decoClean','livWrap','groundShade']){try{if(fn==='bgFix')W.bgFix(sv,it.a);else W[fn](sv)}catch(e){}}
+  for(const fn of ['swapArt','bgFix','decoClean','livWrap',it.old?'groundShadeOld':'groundShade']){try{if(fn==='bgFix')W.bgFix(sv,it.a);else W[fn](sv)}catch(e){}}
   const bg=sv.querySelector(':scope>image[data-bg]');box.lastChild.textContent+=' '+(bg?bg.dataset.bg:'(drawn)');
   if(line)sv.querySelectorAll(':scope>.gshd').forEach(e=>{const y=+e.getAttribute('cy'),cx=+e.getAttribute('cx'),rx=+e.getAttribute('rx');sv.insertAdjacentHTML('beforeend',`<line x1="${cx-rx}" x2="${cx+rx}" y1="${y}" y2="${y}" stroke="red" stroke-width="2"/>`)});
  }
