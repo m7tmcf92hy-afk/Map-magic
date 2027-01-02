@@ -831,3 +831,4 @@ body[data-world=starsky] .mc{background:linear-gradient(135deg,#2a2f7a,#8a6ad8);
 /* Jan 2027: the dress-up stage gives its picture a fixed-height row, so Livia's "96% of the stage" height works and the whole princess shows on an upright iPad (she was cut off at the waist) */
 .stagec{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 #doll{max-height:96%;justify-self:center;align-self:end}
+@media (max-width:900px){#room .bar h2{display:none}}
